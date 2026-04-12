@@ -1,0 +1,3684 @@
+// ---------------------------------------------------------------------------
+// Copyright Vector Informatik GmbH 2020. All rights reserved.
+//
+// This file is provided by Vector Informatik GmbH (https://www.vector.com) for
+// use with PC-lint Plus. Redistribution is permitted but any redistribution
+// must preserve this notice and, if the redistributed file has been modified,
+// provide notice that the file has been modified from the original.
+// ---------------------------------------------------------------------------
+
+// au-autosar.lnt -- Author options - AUTOSAR C++ 17-03
+
+-save -e9259
+/*
+    This options file can be used to explicitly activate those
+    checks advocated AUTOSAR for C++ code.
+
+    You can use this file directly when analyzing your programs as in:
+
+    pclp au-autosar.lnt hello.c
+
+    Vector Informatik GmbH relies on the document, "Guidelines for the use of
+    the C++14 language in critical and safety-related systems" copyright
+    2017 by AUTOSAR, as the primary source for this file. Vector Informatik GmbH
+    makes no warranty as to the completeness or applicability of this
+    options file and reserves the right to amend or alter the official
+    contents of such at any time.
+
+    "AUTOSAR" is a registered trademark of AUTOSAR GbR.
+
+    Headline text is extracted from "Guidelines for the use of the C++14 language
+    in critical and safety-related systems AUTOSAR AP Release 17-03" (available at
+    https://www.autosar.org/fileadmin/standards/R17-03_R1.1.0/AP/AUTOSAR_RS_CPP14Guidelines.pdf).
+
+ */
+-restore
+
+/* version check */ -cond('%PCLP_NO_LNT_VERSION_CHECK%' != '1' && (%LINT_MAJOR_VERSION% != 2025 || %LINT_PATCH_LEVEL% != 1),
+    +fatal_error("This version of PC-lint Plus is not compatible with this
+                 configuration file. This configuration file is intended
+                 for PC-lint Plus 2025 SP1. It is recommended that the usage
+                 of a configuration file aligns with the intended version.
+                 To check the version of PC-lint Plus, use the -version option.")
+)
+
+/* ISO/IEC 14882:2014 */
+-std=c++14
+
+/* Add an indication to message 900 that this file was employed */
+    -append(900,[AUTOSAR17])
+
+
+/* Rule M0-1-1 (required, implementation, automated) */
+/* A project shall not contain unreachable code. */
+
+    /* 527 - statement is unreachable due to unconditional transfer of control */
+    +e527
+    +elib(527)
+    -append(527,[AUTOSAR17 Rule M0-1-1])
+
+    /* 681 - loop is likely not entered */
+    +e681
+    +elib(681)
+    -append(681,[AUTOSAR17 Rule M0-1-1])
+
+    /* 827 - loop can only be reached via goto due to unconditional transfer of
+            control */
+    +e827
+    +elib(827)
+    -append(827,[AUTOSAR17 Rule M0-1-1])
+
+    /* 685 - relational operator always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[AUTOSAR17 Rule M0-1-1])
+
+    /* 774 - boolean condition always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[AUTOSAR17 Rule M0-1-1])
+
+    /* 944 - left/right operand always evaluates to true/false */
+    +e944
+    +elib(944)
+    -append(944,[AUTOSAR17 Rule M0-1-1])
+
+/* Rule M0-1-2 (required, implementation, automated) */
+/* A project shall not contain infeasible paths. */
+
+    /* 685 - relational operator always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[AUTOSAR17 Rule M0-1-2])
+
+    /* 774 - boolean condition always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[AUTOSAR17 Rule M0-1-2])
+
+    /* 827 - loop can only be reached via goto due to unconditional transfer of
+            control */
+    +e827
+    +elib(827)
+    -append(827,[AUTOSAR17 Rule M0-1-2])
+
+    /* 944 - left/right operand always evaluates to true/false */
+    +e944
+    +elib(944)
+    -append(944,[AUTOSAR17 Rule M0-1-2])
+
+/* Rule M0-1-3 (required, implementation, automated) */
+/* A project shall not contain unused variables. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[AUTOSAR17 Rule M0-1-3])
+
+    /* 529 - local variable not subsequently referenced */
+    +e529
+    +elib(529)
+    -append(529,[AUTOSAR17 Rule M0-1-3])
+
+    /* 714 - external symbol was defined but not referenced */
+    +e714
+    +elib(714)
+    -append(714,[AUTOSAR17 Rule M0-1-3])
+
+    /* 752 - local declarator not referenced */
+    +e752
+    +elib(752)
+    -append(752,[AUTOSAR17 Rule M0-1-3])
+
+    /* 757 - global declarator not referenced */
+    +e757
+    +elib(757)
+    -append(757,[AUTOSAR17 Rule M0-1-3])
+
+    /* 1715 - static member symbol not referenced */
+    +e1715
+    +elib(1715)
+    -append(1715,[AUTOSAR17 Rule M0-1-3])
+
+/* Rule M0-1-4 (required, implementation, automated) */
+/* A project shall not contain non-volatile POD variables having only one use. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[AUTOSAR17 Rule M0-1-4])
+
+    /* 529 - local variable not subsequently referenced */
+    +e529
+    +elib(529)
+    -append(529,[AUTOSAR17 Rule M0-1-4])
+
+    /* 550 - local variable not subsequently accessed */
+    +e550
+    +elib(550)
+    -append(550,[AUTOSAR17 Rule M0-1-4])
+
+    /* 551 - static variable not accessed */
+    +e551
+    +elib(551)
+    -append(551,[AUTOSAR17 Rule M0-1-4])
+
+    /* 552 - external variable not accessed */
+    +e552
+    +elib(552)
+    -append(552,[AUTOSAR17 Rule M0-1-4])
+
+/* Rule M0-1-5 (required, implementation, automated) */
+/* A project shall not contain unused type declarations. */
+
+    /* 751 - local typedef not referenced */
+    +e751
+    +elib(751)
+    -append(751,[AUTOSAR17 Rule M0-1-5])
+
+    /* 753 - local tag not referenced */
+    +e753
+    +elib(753)
+    -append(753,[AUTOSAR17 Rule M0-1-5])
+
+    /* 756 - global typedef not referenced */
+    +e756
+    +elib(756)
+    -append(756,[AUTOSAR17 Rule M0-1-5])
+
+    /* 758 - global tag not referenced */
+    +e758
+    +elib(758)
+    -append(758,[AUTOSAR17 Rule M0-1-5])
+
+/* Rule A0-1-1 (required, implementation, automated) */
+/* A project shall not contain instances of non-volatile variables being given values that are not subsequently used. */
+
+    /* 438 - last value assigned to symbol not used */
+    +e438
+    +elib(438)
+    -append(438,[AUTOSAR17 Rule A0-1-1])
+
+    /* 838 - previous value assigned to symbol not used */
+    +e838
+    +elib(838)
+    -append(838,[AUTOSAR17 Rule A0-1-1])
+
+/* Rule A0-1-2 (required, implementation, automated) */
+/* The value returned by a function having a non-void return type that is not an overloaded operator shall be used. */
+
+    /* 534 - ignoring return value of function */
+    +e534
+    +elib(534)
+    -append(534,[AUTOSAR17 Rule A0-1-2])
+
+/* Rule M0-1-8 (required, implementation, automated) */
+/* All functions with void return type shall have external side effect(s). */
+
+    /* 9175 - function has void return type and no external side-effects */
+    +e9175
+    +elib(9175)
+    -append(9175,[AUTOSAR17 Rule M0-1-8])
+
+/* Rule M0-1-9 (required, implementation, automated) */
+/* There shall be no dead code. */
+
+    /* 438 - last value assigned to symbol not used */
+    +e438
+    +elib(438)
+    -append(438,[AUTOSAR17 Rule M0-1-9])
+
+    /* 587 - predicate can be pre-determined and always evaluates to true/false */
+    +e587
+    +elib(587)
+    -append(587,[AUTOSAR17 Rule M0-1-9])
+
+    /* 685 - relational operator always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[AUTOSAR17 Rule M0-1-9])
+
+    /* 774 - boolean condition always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[AUTOSAR17 Rule M0-1-9])
+
+    /* 838 - previous value assigned to symbol not used */
+    +e838
+    +elib(838)
+    -append(838,[AUTOSAR17 Rule M0-1-9])
+
+    /* 944 - left/right operand always evaluates to true/false */
+    +e944
+    +elib(944)
+    -append(944,[AUTOSAR17 Rule M0-1-9])
+
+    /* 948 - operator always evaluates to true/false */
+    +e948
+    +elib(948)
+    -append(948,[AUTOSAR17 Rule M0-1-9])
+
+/* Rule M0-1-10 (advisory, implementation, automated) */
+/* Every defined function should be called at least once. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[AUTOSAR17 Rule M0-1-10])
+
+    /* 714 - external symbol was defined but not referenced */
+    +e714
+    +elib(714)
+    -append(714,[AUTOSAR17 Rule M0-1-10])
+
+    /*1714 - member function not referenced */
+    +e1714
+    +elib(1714)
+    -append(1714,[AUTOSAR17 Rule M0-1-10])
+
+    /* default constructor not referenced */
+    +e1914
+    +elib(1914)
+    -append(1914,[AUTOSAR17 Rule M0-1-10])
+
+/* Rule A0-1-3 (required, implementation, automated) */
+/* Every static function or private method of a class shall be used. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[AUTOSAR17 Rule A0-1-3])
+
+/* Rule M0-1-11 (required, implementation, automated) */
+/* There shall be no unused parameters (named or unnamed) in non-virtual functions. */
+
+    /* 715 - named parameter not subsequently referenced */
+    +estring(715,non-virtual)
+    +elib(715)
+    -append(715(non-virtual),[AUTOSAR17 Rule M0-1-11])
+
+    /* 9215 - unnamed function parameter */
+    +estring(9215,non-virtual)
+    +elib(9215)
+    -append(9215(non-virtual),[AUTOSAR17 Rule M0-1-11])
+
+/* Rule M0-1-12 (required, implementation, automated) */
+/* There shall be no unused parameters (named or unnamed) in the set of parameters for a virtual function and all the functions that override it. */
+
+    /* not currently supported */
+
+/* Rule M0-2-1 (required, implementation, automated) */
+/* An object shall not be assigned to an overlapping object. */
+
+    /* 464 - buffer arguments in call to function overlap */
+    +e464
+    +elib(464)
+    -append(464,[AUTOSAR17 Rule M0-2-1])
+
+    /* 2507 - assignment between overlapping objects is not well defined */
+    +e2507
+    +elib(2507)
+    -append(2507,[AUTOSAR17 Rule M0-2-1])
+
+/* Rule M0-3-1 (required, implementation/verification, non-automated) */
+/* Minimization of run-time failures shall be ensured by the use of at least one of: (a) static analysis tools/techniques; (b) dynamic analysis tools/techniques; (c) explicit coding of checks to handle run-time faults. */
+
+    /*  Static Analysis is provided by using PC-lint Plus */
+
+/* Rule M0-3-2 (required, implementation, non-automated) */
+/* If a function generates error information, then that error information shall be tested. */
+
+    /* not currently supported */
+
+/* Rule M0-4-1 (required, implementation, non-automated) */
+/* Use of scaled-integer or fixed-point arithmetic shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule M0-4-2 (required, implementation, non-automated) */
+/* Use of floating-point arithmetic shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule A0-4-1 (required, infrastructure/toolchain, non-automated) */
+/* Floating-point implementation shall comply with IEEE 754 standard. */
+
+    /* not statically checkable */
+
+/* Rule A0-4-2 (required, implementation, automated) */
+/* Type long double shall not be used. */
+
+    /* 586 - type is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(basetype, long double)
+    -append(586(long double),[AUTOSAR17 Rule A0-4-2])
+
+/* Rule A0-4-3 (required, toolchain, automated) */
+/* The implementations in the chosen compiler shall strictly comply with the C++14 Language Standard. */
+
+    /* not statically checkable */
+
+/* Rule A1-1-1 (required, implementation, automated) */
+/* All code shall conform to ISO/IEC 14882:2014 - Programming Language C++ and shall not use deprecated features. */
+
+    /* 1407 - incrementing expression of type bool */
+    +e1407
+    +elib(1407)
+    -append(1407,[AUTOSAR17 Rule A1-1-1])
+
+    /* 586 - keyword is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(keyword, register)
+    -append(586(register),[AUTOSAR17 Rule A1-1-1])
+
+    /* 1906 - exception specification for function */
+    +e1906
+    +elib(1906)
+    -append(1906,[AUTOSAR17 Rule A1-1-1])
+
+    /* 586 - function random_shuffle is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function,std::random_shuffle)
+    -append(586(std::random_shuffle),[AUTOSAR17 Rule A1-1-1])
+
+    /* 586 - function adaptors are deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function,std::ptr_fun)
+    -append(586(std::ptr_fun),[AUTOSAR17 Rule A1-1-1])
+    -deprecate(function,std::mem_fun)
+    -append(586(std::mem_fun),[AUTOSAR17 Rule A1-1-1])
+    -deprecate(function,std::mem_fun_ref)
+    -append(586(std::mem_fun_ref),[AUTOSAR17 Rule A1-1-1])
+
+    /* 586 - functions bind1st and bind2nd are deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function,std::bind1st)
+    -append(586(std::bind1st),[AUTOSAR17 Rule A1-1-1])
+    -deprecate(function,std::bind2nd)
+    -append(586(std::bind2nd),[AUTOSAR17 Rule A1-1-1])
+
+/* Rule M1-0-2 (required, implementation, non-automated) */
+/* Multiple compilers shall only be used if they have a common, defined interface. */
+
+    /* not statically checkable */
+
+/* Rule A1-1-2 (required, toolchain, non-automated) */
+/* A warning level of the compilation process shall be set in compliance with project policies. */
+
+    /* not statically checkable */
+
+/* Rule A1-1-3 (required, implementation, automated) */
+/* An optimization option that disregards strict standard compliance shall not be turned on in the chosen compiler. */
+
+    /* not statically checkable */
+
+/* Rule A1-2-1 (required, implementation, non-automated) */
+/* When using a compiler toolchain (including preprocessor, compiler itself, linker, C++ standard libraries) in safety-related software, the tool confidence level (TCL) shall be determined. In case of TCL2 or TCL3, the compiler shall undergo a "Qualification of a software tool", as per ISO 26262-8.11.4.6 [5]. */
+
+    /* not statically checkable */
+
+/* Rule A1-4-1 (required, implementation, non-automated) */
+/* Code metrics and their valid boundaries shall be defined. */
+
+    /* not currently supported */
+
+/* Rule A1-4-2 (required, implementation, non-automated) */
+/* All code shall comply with defined boundaries of code metrics. */
+
+    /* not currently supported */
+
+/* Rule A2-2-1 (required, implementation, automated) */
+/* Only those characters specified in the C++ Language Standard basic source character set shall be used in the source code. */
+
+    /* not currently supported */
+
+/* Rule A2-5-1 (required, implementation, automated) */
+/* Trigraphs shall not be used. */
+
+    -ftg            /* disable trigraph expansion */
+
+    /* 584 - trigraph sequence detected */
+    +e584
+    +elib(584)
+    -append(584,[AUTOSAR17 Rule A2-5-1])
+
+    /* 739 - trigraph sequence in string literal */
+    +e739
+    +elib(739)
+    -append(739,[AUTOSAR17 Rule A2-5-1])
+
+/* Rule A2-6-1 (required, implementation, automated) */
+/* Digraphs shall not be used. */
+
+    /* 9102 - possible digraph sequence */
+    +e9102
+    +elib(9102)
+    -append(9102,[AUTOSAR17 Rule A2-6-1])
+
+/* Rule A2-8-1 (required, implementation, automated) */
+/* The character \ shall not occur as a last character of a C++ comment. */
+
+    /* 427 - / / comment continued via back-slash */
+    +e427
+    +elib(427)
+    -append(427,[AUTOSAR17 Rule A2-8-1])
+
+/* Rule A2-8-2 (required, implementation, non-automated) */
+/* Sections of code shall not be "commented out". */
+
+    /* While this rule is not statically checkable,
+     * the following options are provided to assist:
+     */
+
+    /* comment may contain commented-out code */
+    +e9155
+    +elib(9155)
+    -append(9155,[AUTOSAR17 Rule A2-8-2])
+
+-save -e9059
+/* Rule A2-8-3 (required, implementation, automated) */
+/* All declarations of "user-defined" types, static and non-static data members, functions and methods shall be preceded by documentation using "///" comments and "@tag" tags. */
+-restore
+
+    /* not currently supported */
+
+/* Rule A2-8-4 (required, implementation, automated) */
+/* C-style comments shall not be used. */
+
+    /* 1904 - old-style c comment */
+    +e1904
+    +elib(1904)
+    -append(1904,[AUTOSAR17 Rule A2-8-4])
+
+/* Rule A2-9-1 (required, implementation, automated) */
+/* A header file name shall be identical to a type name declared in it if it declares a type. */
+
+    /* not currently supported */
+
+/* Rule M2-10-1 (required, implementation, automated) */
+/* Different identifiers shall be typographically unambiguous. */
+
+    /* not currently supported */
+
+/* Rule A2-11-1 (required, implementation, automated) */
+/* An identifier declared in an inner scope shall not hide an identifier declared in an outer scope. */
+
+    /* 578 - declaration hides symbol */
+    +e578
+    +elib(578)
+    -append(578,[AUTOSAR17 Rule A2-11-1])
+
+/* Rule M2-10-3 (required, implementation, automated) */
+/* A typedef name (including qualification, if any) shall be a unique identifier. */
+
+    /* 9276 - typedef identifier is reused */
+    +e9276
+    +elib(9276)
+    -append(9276,[AUTOSAR17 Rule M2-10-3])
+
+    /* Reuses of identifiers will be reported for enum constants, template type parameters, non-type template parameters, and function parameters */
+    /* This is enabled under Rule A2-11-5 */
+    /* +misra_interpret(any, strict identifier uniqueness) */
+
+/* Rule A2-11-2 (required, implementation, automated) */
+/* A "using" name shall be a unique identifier within a namespace. */
+
+    /* not currently supported */
+
+/* Rule A2-11-3 (required, implementation, automated) */
+/* A "user-defined" type name shall be a unique identifier within a namespace. */
+
+    /* not currently supported */
+
+/* Rule A2-11-4 (required, implementation, automated) */
+/* The identifier name of a non-member object with static storage duration or static function shall not be reused within a namespace. */
+
+    /* not currently supported */
+
+/* Rule A2-11-5 (advisory, implementation, automated) */
+/* An identifier name of a non-member object or function with static storage duration should not be reused. */
+
+    /* 9103 - identifier with static storage is reused */
+    +e9103
+    +elib(9103)
+    -append(9103,[AUTOSAR17 Rule A2-11-5])
+
+    /* Reuses of identifiers will be reported for enum constants, template type parameters, non-type template parameters, and function parameters */
+    +misra_interpret(any, strict identifier uniqueness)
+
+/* Rule M2-10-6 (required, implementation, automated) */
+/* If an identifier refers to a type, it shall not also refer to an object or a function in the same scope. */
+
+    /* 18 - redefinition of symbol as different kind of symbol */
+    +e18
+    +elib(18)
+    -append(18,[AUTOSAR17 Rule M2-10-6])
+
+/* Rule A2-14-1 (required, implementation, automated) */
+/* Only those escape sequences that are defined in ISO/IEC 14882:2014 shall be used. */
+
+    /* 606 - non-ANSI escape sequence */
+    +e606
+    +elib(606)
+    -append(606,[AUTOSAR17 Rule A2-14-1])
+
+/* Rule M2-13-2 (required, implementation, automated) */
+/* Octal constants (other than zero) and octal escape sequences (other than "\0" ) shall not be used. */
+
+    /* 9001 - octal constant used */
+    +e9001
+    +elib(9001)
+    -append(9001,[AUTOSAR17 Rule M2-13-2])
+
+    /* 9104 - octal escape sequence used */
+    +e9104
+    +elib(9104)
+    -append(9104,[AUTOSAR17 Rule M2-13-2])
+
+/* Rule M2-13-3 (required, implementation, automated) */
+/* A "U" suffix shall be applied to all octal or hexadecimal integer literals of unsigned type. */
+
+    /* 9105 - unsigned octal and hexadecimal literals require a 'U' suffix */
+    +e9105
+    +elib(9105)
+    -append(9105,[AUTOSAR17 Rule M2-13-3])
+
+/* Rule M2-13-4 (required, implementation, automated) */
+/* Literal suffixes shall be upper case. */
+
+    /* 9106 - lower case literal suffix */
+    +e9106
+    +elib(9106)
+    -append(9106,[AUTOSAR17 Rule M2-13-4])
+
+/* Rule A2-14-2 (required, implementation, automated) */
+/* String literals with different encoding prefixes shall not be concatenated. */
+
+    /* 1107 - invalid concatenation of wide string literals of different kinds */
+    +e1107
+    +elib(1107)
+    -append(1107,[AUTOSAR17 Rule A2-14-2])
+
+/* Rule A2-14-3 (required, implementation, automated) */
+/* Type wchar_t shall not be used. */
+
+    /* 586 - type is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(type, wchar_t)
+    -append(586(wchar_t),[AUTOSAR17 Rule A2-14-3])
+
+/* Rule A3-1-1 (required, implementation, automated) */
+/* It shall be possible to include any header file in multiple translation units without violating the One Definition Rule. */
+
+    /* 9107 - header cannot be included in more than one translation unit because
+              of the definition of symbol */
+    +e9107
+    +elib(9107)
+    -append(9107,[AUTOSAR17 Rule A3-1-1])
+
+/* Rule A3-1-2 (required, implementation, automated) */
+/* Header files, that are defined locally in the project, shall have a file name extension of one of: ".h", ".hpp" or ".hxx". */
+
+    /* not currently supported */
+
+/* Rule A3-1-3 (advisory, implementation, automated) */
+/* Implementation files, that are defined locally in the project, should have a file name extension of ".cpp". */
+
+    /* not currently supported */
+
+/* Rule M3-1-2 (required, implementation, automated) */
+/* Functions shall not be declared at block scope. */
+
+    /* 9108 - function declared at block scope */
+    +e9108
+    +elib(9108)
+    -append(9108,[AUTOSAR17 Rule M3-1-2])
+
+    /* 1798 - block scope declaration of function is taken to mean a member of an enclosing namespace but does not introduce a name */
+    +e1798
+    +elib(1798)
+    -append(1798,[AUTOSAR17 Rule M3-1-2])
+
+/* Rule A3-1-4 (required, implementation, automated) */
+/* When an array with external linkage is declared, its size shall be stated explicitly. */
+
+    /* 9067 - extern array declared without size or initializer */
+    +e9067
+    +elib(9067)
+    -append(9067,[AUTOSAR17 Rule A3-1-4])
+
+/* Rule M3-2-1 (required, implementation, automated) */
+/* All declarations of an object or function shall have compatible types. */
+
+    /* 18 - redefinition of symbol as different kind of symbol */
+    +e18
+    +elib(18)
+    -append(18,[AUTOSAR17 Rule M3-2-1])
+
+    /* 31 - redefinition of symbol */
+    +e31
+    +elib(31)
+    -append(31,[AUTOSAR17 Rule M3-2-1])
+
+/* Rule M3-2-2 (required, implementation, automated) */
+/* The One Definition Rule shall not be violated. */
+
+    /* 15 - symbol redeclared with different type */
+    +e15
+    +elib(15)
+    -append(15,[AUTOSAR17 Rule M3-2-2])
+
+    /* 31 - redefinition of symbol */
+    +e31
+    +elib(31)
+    -append(31,[AUTOSAR17 Rule M3-2-2])
+
+/* Rule M3-2-3 (required, implementation, automated) */
+/* A type, object or function that is used in multiple translation units shall be declared in one and only one file. */
+
+    /* 9004 - object/function previously declared */
+    +e9004
+    +elib(9004)
+    -append(9004,[AUTOSAR17 Rule M3-2-3])
+
+/* Rule M3-2-4 (required, implementation, automated) */
+/* An identifier with external linkage shall have exactly one definition. */
+
+    /* 2467 - multiple definitions of function */
+    +e2467
+    +elib(2467)
+    -append(2467,[AUTOSAR17 Rule M3-2-4])
+
+    /* 2469 - multiple definitions of variable */
+    +e2469
+    +elib(2469)
+    -append(2469,[AUTOSAR17 Rule M3-2-4])
+
+/* Rule A3-3-1 (required, implementation, automated) */
+/* Objects or functions with external linkage (including members of named namespaces) shall be declared in a header file. */
+
+    /* not currently supported */
+
+/* Rule A3-3-2 (required, implementation, automated) */
+/* Non-POD type objects with static storage duration shall not be used. */
+
+    /* 1756 - variable has static/thread storage duration and non-POD type */
+    +e1756
+    +elib(1756)
+    -append(1756,[AUTOSAR17 Rule A3-3-2])
+
+/* Rule M3-3-2 (required, implementation, automated) */
+/* If a function has internal linkage then all re-declarations shall include the static storage class specifier. */
+
+    /* 401 - not previously declared static */
+    +e401
+    +elib(401)
+    -append(401,[AUTOSAR17 Rule M3-3-2])
+
+    /* 839 - storage class of symbol assumed static */
+    +e839
+    +elib(839)
+    -append(839,[AUTOSAR17 Rule M3-3-2])
+
+/* Rule M3-4-1 (required, implementation, automated) */
+/* An identifier declared to be an object or type shall be defined in a block that minimizes its visibility. */
+
+    /* 9003 - could define global variable 'Symbol' within function */
+    +e9003
+    +elib(9003)
+    -append(9003,[AUTOSAR17 Rule M3-4-1])
+
+/* Rule M3-9-1 (required, implementation, automated) */
+/* The types used for an object, a function return type, or a function parameter shall be token-for-token identical in all declarations and re-declarations. */
+
+    /* 9073 - parameter 'Integer' of function 'Symbol' has type alias name
+       difference with previous declaration ('Type' vs 'Type') */
+    +e9073
+    +elib(9073)
+    -append(9073,[AUTOSAR17 Rule M3-9-1])
+
+    /* 9094 - return type of function 'Symbol' has type alias name difference
+       with previous declaration ('Type' vs 'Type') */
+    +e9094
+    +elib(9094)
+    -append(9094,[AUTOSAR17 Rule M3-9-1])
+
+    /* 9168 - variable has type alias name difference with previous
+       declaration */
+    +e9168
+    +elib(9168)
+    -append(9168,[AUTOSAR17 Rule M3-9-1])
+
+/* Rule A3-9-1 (required, implementation, automated) */
+/* Fixed width integer types from <cstdint>, indicating the size and signedness, shall be used in place of the basic numerical types */
+
+    /* 586 - type is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(type, signed char)
+    -append(586(signed char),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, unsigned char)
+    -append(586(unsigned char),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, int)
+    -append(586(int),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, unsigned int)
+    -append(586(unsigned int),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, short)
+    -append(586(short),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, unsigned short)
+    -append(586(unsigned short),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, long)
+    -append(586(long),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, unsigned long)
+    -append(586(unsigned long),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, long long)
+    -append(586(long long),[AUTOSAR17 Rule A3-9-1])
+
+    -deprecate(type, unsigned long long)
+    -append(586(unsigned long long),[AUTOSAR17 Rule A3-9-1])
+
+/* Rule M3-9-3 (required, implementation, automated) */
+/* The underlying bit representations of floating-point values shall not be used. */
+
+    /* 9110 - bit representation of a floating point type used */
+    +e9110
+    +elib(9110)
+    -append(9110,[AUTOSAR17 Rule M3-9-3])
+
+    /* 2499 - memcmp of floating data */
+    +e2499
+    +elib(2499)
+    -append(2499,[AUTOSAR17 Rule M3-9-3])
+
+    /* 2498 - memcmp of floating data within structure/union */
+    +e2498
+    +elib(2498)
+    -append(2498,[AUTOSAR17 Rule M3-9-3])
+
+/* Rule M4-5-1 (required, implementation, automated) */
+/* Expressions with type bool shall not be used as operands to built-in operators other than the assignment operator =, the logical operators &&, ||, !, the equality operators == and ! =, the unary & operator, and the conditional operator. */
+
+    /* 9111 - boolean expression used with non-permitted operator */
+    +e9111
+    +elib(9111)
+    -append(9111,[AUTOSAR17 Rule M4-5-1])
+
+/* Rule A4-5-1 (required, implementation, automated) */
+/* Expressions with type enum or enum class shall not be used as operands to built-in and overloaded operators other than the subscript operator [ ], the assignment operator =, the equality operators == and ! =, the unary & operator, and the relational operators <, <=, >, >=. */
+
+    /* not currently supported */
+
+/* Rule M4-5-3 (required, implementation, automated) */
+/* Expressions with type (plain) char and wchar_t shall not be used as operands to built-in operators other than the assignment operator =, the equality operators == and ! =, and the unary & operator. */
+
+    /* 9112 - plain character expression used with non-permitted operator */
+    +e9112
+    +elib(9112)
+    -append(9112,[AUTOSAR17 Rule M4-5-3])
+
+/* Rule A4-7-1 (required, implementation, automated) */
+/* An integer expression shall not lead to data loss. */
+
+    /* not currently supported */
+
+/* Rule M4-10-1 (required, implementation, automated) */
+/* NULL shall not be used as an integer value. */
+
+    /* not currently supported */
+
+/* Rule A4-10-1 (required, implementation, automated) */
+/* Only nullptr literal shall be used as the null-pointer-constant. */
+
+    /* 910 - implicit conversion of null pointer constant to pointer */
+    +e910
+    +elib(910)
+    -append(910,[AUTOSAR17 Rule A4-10-1])
+
+/* Rule M4-10-2 (required, implementation, automated) */
+/* Literal zero (0) shall not be used as the null-pointer-constant. */
+
+    /* 910 - implicit conversion of null pointer constant to pointer */
+    +e910
+    +elib(910)
+    -append(910,[AUTOSAR17 Rule M4-10-2])
+
+/* Rule A5-0-1 (required, implementation, automated) */
+/* The value of an expression shall be the same under any order of evaluation that the standard permits. */
+
+    /* 564 - variable depends on order of evaluation */
+    +e564
+    +elib(564)
+    -append(564,[AUTOSAR17 Rule A5-0-1])
+
+/* Rule M5-0-2 (advisory, implementation, partially automated) */
+/* Limited dependence should be placed on C++ operator precedence rules in expressions. */
+
+    /* 9113 - dependence placed on C++ operator precedence */
+    +e9113
+    +elib(9113)
+    -append(9113,[AUTOSAR17 Rule M5-0-2])
+
+/* Rule M5-0-3 (required, implementation, automated) */
+/* A cvalue expression shall not be implicitly converted to a different underlying type. */
+
+    /* 9114 - implicit conversion of integer cvalue expression */
+    +e9114
+    +elib(9114)
+    -append(9114,[AUTOSAR17 Rule M5-0-3])
+
+    /* 9116 - implicit conversion of floating point cvalue expression */
+    +e9116
+    +elib(9116)
+    -append(9116,[AUTOSAR17 Rule M5-0-3])
+
+/* Rule M5-0-4 (required, implementation, automated) */
+/* An implicit integral conversion shall not change the signedness of the underlying type. */
+
+    /* 9117 - implicit conversion changes signedness */
+    +e9117
+    +elib(9117)
+    -append(9117,[AUTOSAR17 Rule M5-0-4])
+
+/* Rule M5-0-5 (required, implementation, automated) */
+/* There shall be no implicit floating-integral conversions. */
+
+    /* 9115 - implicit conversion from integer to floating point type */
+    +e9115
+    +elib(9115)
+    -append(9115,[AUTOSAR17 Rule M5-0-5])
+
+    /* 9118 - implicit conversion from floating point to integer type */
+    +e9118
+    +elib(9118)
+    -append(9118,[AUTOSAR17 Rule M5-0-5])
+
+/* Rule M5-0-6 (required, implementation, automated) */
+/* An implicit integral or floating-point conversion shall not reduce the size of the underlying type. */
+
+    /* 9119 - implicit conversion of integer to smaller type */
+    +e9119
+    +elib(9119)
+    -append(9119,[AUTOSAR17 Rule M5-0-6])
+
+    /* 9120 - implicit conversion of floating point to smaller type */
+    +e9120
+    +elib(9120)
+    -append(9120,[AUTOSAR17 Rule M5-0-6])
+
+/* Rule M5-0-7 (required, implementation, automated) */
+/* There shall be no explicit floating-integral conversions of a cvalue expression. */
+
+    /* 9121 - cast of cvalue expression from integer to floating point type */
+    +e9121
+    +elib(9121)
+    -append(9121,[AUTOSAR17 Rule M5-0-7])
+
+    /* 9122 - cast of cvalue expression from floating point to integer type */
+    +e9122
+    +elib(9122)
+    -append(9122,[AUTOSAR17 Rule M5-0-7])
+
+/* Rule M5-0-8 (required, implementation, automated) */
+/* An explicit integral or floating-point conversion shall not increase the size of the underlying type of a cvalue expression. */
+
+    /* 9123 - cast of integer cvalue expression to larger type */
+    +e9123
+    +elib(9123)
+    -append(9123,[AUTOSAR17 Rule M5-0-8])
+
+    /* 9124 - cast of floating point cvalue expression to larger type */
+    +e9124
+    +elib(9124)
+    -append(9124,[AUTOSAR17 Rule M5-0-8])
+
+/* Rule M5-0-9 (required, implementation, automated) */
+/* An explicit integral conversion shall not change the signedness of the underlying type of a cvalue expression. */
+
+    /* 9125 - cast of integer cvalue expression changes signedness */
+    +e9125
+    +elib(9125)
+    -append(9125,[AUTOSAR17 Rule M5-0-9])
+
+/* Rule M5-0-10 (required, implementation, automated) */
+/* If the bitwise operators ~and << are applied to an operand with an underlying type of unsigned char or unsigned short, the result shall be immediately cast to the underlying type of the operand. */
+
+    /* 9126 - result of operator applied to underlying type must be cast */
+    +e9126
+    +elib(9126)
+    -append(9126,[AUTOSAR17 Rule M5-0-10])
+
+/* Rule M5-0-11 (required, implementation, automated) */
+/* The plain char type shall only be used for the storage and use of character values. */
+
+    /* 9128 - plain char type mixed with type other than plain char */
+    +e9128
+    +elib(9128)
+    -append(9128,[AUTOSAR17 Rule M5-0-11])
+
+/* Rule M5-0-12 (required, implementation, automated) */
+/* Signed char and unsigned char type shall only be used for the storage and use of numeric values. */
+
+    /* not currently supported */
+
+/* Rule A5-0-2 (required, implementation, automated) */
+/* The condition of an if-statement and the condition of an iteration statement shall have type bool. */
+
+    /* 9177 - condition of if/for/while/do statement has non-Boolean type */
+    +e9177
+    +elib(9177)
+    -append(9177,[AUTOSAR17 Rule A5-0-2])
+
+/* Rule M5-0-14 (required, implementation, automated) */
+/* The first operand of a conditional-operator shall have type bool. */
+
+    /* 9178 - predicate of conditional operator has non-Boolean type */
+    +e9178
+    +elib(9178)
+    -append(9178,[AUTOSAR17 Rule M5-0-14])
+
+/* Rule M5-0-15 (required, implementation, automated) */
+/* Array indexing shall be the only form of pointer arithmetic. */
+
+    /* 947 - pointer subtraction */
+    +e947
+    +elib(947)
+    -append(947,[AUTOSAR17 Rule M5-0-15])
+
+    /* 9016 - performing pointer arithmetic via addition/subtraction */
+    +e9016
+    +elib(9016)
+    -append(9016,[AUTOSAR17 Rule M5-0-15])
+
+    /* 9264 - array subscript applied to variable declared with non-array type */
+    +e9264
+    +elib(9264)
+    -append(9264,[AUTOSAR17 Rule M5-0-15])
+
+/* Rule M5-0-16 (required, implementation, automated) */
+/* A pointer operand and any pointer resulting from pointer arithmetic using that operand shall both address elements of the same array. */
+
+    /* 415 - likely out of bounds pointer access */
+    +e415
+    +elib(415)
+    -append(415,[AUTOSAR17 Rule M5-0-16])
+
+    /* 416 - likely creating out-of-bounds pointer */
+    +e416
+    +elib(416)
+    -append(416,[AUTOSAR17 Rule M5-0-16])
+
+    /* 661 - potential out of bounds pointer access */
+    +e661
+    +elib(661)
+    -append(661,[AUTOSAR17 Rule M5-0-16])
+
+    /* 662 - possibly creating out-of-bounds pointer */
+    +e662
+    +elib(662)
+    -append(662,[AUTOSAR17 Rule M5-0-16])
+
+/* Rule M5-0-17 (required, implementation, automated) */
+/* Subtraction between pointers shall only be applied to pointers that address elements of the same array. */
+
+    /* 947 - pointer subtraction */
+    +e947
+    +elib(947)
+    -append(947,[AUTOSAR17 Rule M5-0-17])
+
+/* Rule M5-0-18 (required, implementation, automated) */
+/* >, >=, <, <= shall not be applied to objects of pointer type, except where they point to the same array. */
+
+    /* 946 - relational operator applied to pointers */
+    +e946
+    +elib(946)
+    -append(946,[AUTOSAR17 Rule M5-0-18])
+
+/* Rule A5-0-3 (required, implementation, automated) */
+/* The declaration of objects shall contain no more than two levels of pointer indirection. */
+
+    /* 9025 - more than two levels of pointer indirection */
+    +e9025
+    +elib(9025)
+    -append(9025,[AUTOSAR17 Rule A5-0-3])
+
+/* Rule M5-0-20 (required, implementation, automated) */
+/* Non-constant operands to a binary bitwise operator shall have the same underlying type. */
+
+    /* 9172 - bitwise operator 'Operator' used with non-const operands of
+              differing underlying types */
+    +e9172
+    +elib(9172)
+    -append(9172,[AUTOSAR17 Rule M5-0-20])
+
+/* Rule M5-0-21 (required, implementation, automated) */
+/* Bitwise operators shall only be applied to operands of unsigned underlying type. */
+
+    /* 9130 - bitwise operator applied to signed underlying type */
+    +e9130
+    +elib(9130)
+    -append(9130,[AUTOSAR17 Rule M5-0-21])
+
+/* Rule A5-1-1 (required, implementation, partially automated) */
+/* Literal values shall not be used apart from type initialization, otherwise symbolic names shall be used instead. */
+
+    /* 9201 - literal value used outside of type initialization */
+    +e9201
+    +elib(9201)
+    -append(9201,[AUTOSAR17 Rule A5-1-1])
+
+    /* 9201 can be suppressed for logging mechanisms using the -ecall and -emacro options */
+
+/* Rule A5-1-2 (required, implementation, automated) */
+/* Variables shall not be implicitly captured in a lambda expression. */
+
+    /* 1970 - implicit lambda capture */
+    +e1970
+    +elib(1970)
+    -append(1970,[AUTOSAR17 Rule A5-1-2])
+
+/* Rule A5-1-3 (required, implementation, automated) */
+/* Parameter list (possibly empty) shall be included in every lambda expression. */
+
+    /* 9424 - parameter list omitted from lambda expression */
+    +e9424
+    +elib(9424)
+    -append(9424,[AUTOSAR17 Rule A5-1-3])
+
+/* Rule A5-1-4 (required, implementation, automated) */
+/* A lambda expression object shall not outlive any of its reference-captured objects. */
+
+    /* not currently supported */
+
+/* Rule A5-1-5 (advisory, implementation, non-automated) */
+/* If a lambda expression is used in the same scope in which it has been defined, the lambda should capture objects by reference. */
+
+    /* not currently supported */
+
+/* Rule A5-1-6 (advisory, implementation, automated) */
+/* Return type of a non-void return type lambda expression should be explicitly specified. */
+
+    /* 3903 - lambda return type not explicitly specified */
+    +e3903
+    +elib(3903)
+    -append(3903,[AUTOSAR17 Rule A5-1-6])
+
+/* Rule A5-1-7 (required, implementation, automated) */
+/* The underlying type of lambda expression shall not be used. */
+
+    /* 9426 - lambda used as operand to decltype or typeid */
+    +e9426
+    +elib(9426)
+    -append(9426,[AUTOSAR17 Rule A5-1-7])
+
+/* Rule A5-1-8 (advisory, implementation, automated) */
+/* Lambda expressions should not be defined inside another lambda expression. */
+
+    /* 9442 - nested lambda expression */
+    +e9442
+    +elib(9442)
+    -append(9442,[AUTOSAR17 Rule A5-1-8])
+
+/* Rule M5-2-1 (required, implementation, automated) */
+/* Each operand of a logical &&, || shall be a postfix expression. */
+
+    /* 9131 - left/right side of logical operator is not a postfix expression */
+    +e9131
+    +elib(9131)
+    -append(9131,[AUTOSAR17 Rule M5-2-1])
+
+/* Rule M5-2-2 (required, implementation, automated) */
+/* A pointer to a virtual base class shall only be cast to a pointer to a derived class by means of dynamic_cast. */
+
+    /* 1774 - only dynamic_cast can indicate a failure by returning null */
+    +e1774
+    +elib(1774)
+    -append(1774,[AUTOSAR17 Rule M5-2-2])
+
+    /* 1939 - casting from base class to derived class */
+    +e1939
+    +elib(1939)
+    -append(1939,[AUTOSAR17 Rule M5-2-2])
+
+/* Rule M5-2-3 (advisory, implementation, automated) */
+/* Casts from a base class to a derived class should not be performed on polymorphic types. */
+
+    /* 9171 - downcast of polymorphic type 'Type' to type 'Type' */
+    +e9171
+    +elib(9171)
+    -append(9171,[AUTOSAR17 Rule M5-2-3])
+
+/* Rule A5-2-1 (advisory, implementation, automated) */
+/* dynamic_cast should not be used. */
+
+    /* 586 - keyword is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(keyword, dynamic_cast)
+    -append(586(dynamic_cast),[AUTOSAR17 Rule A5-2-1])
+
+/* Rule A5-2-2 (required, implementation, automated) */
+/* Traditional C-style casts shall not be used. */
+
+    /* 1924 - use of c-style cast (except to void) */
+    +e1924
+    +elib(1924)
+    -append(1924,[AUTOSAR17 Rule A5-2-2])
+
+    /* 1954 - use of c-style cast (to void) */
+    +e1954
+    +elib(1954)
+    -append(1954,[AUTOSAR17 Rule A5-2-2])
+
+/* Rule A5-2-3 (required, implementation, automated) */
+/* A cast shall not remove any const or volatile qualification from the type of a pointer or reference. */
+
+    /* 9005 - cast drops qualifier */
+    +estring(9005,const,volatile)
+    +elib(9005)
+    -append(9005(const),[AUTOSAR17 Rule A5-2-3])
+    -append(9005(volatile),[AUTOSAR17 Rule A5-2-3])
+
+/* Rule M5-2-6 (required, implementation, automated) */
+/* A cast shall not convert a pointer to a function to any other pointer type, including a pointer to function type. */
+
+    /* 611 - cast between pointer to function type and pointer to object type */
+    +e611
+    +elib(611)
+    -append(611,[AUTOSAR17 Rule M5-2-6])
+
+/* Rule A5-2-4 (required, implementation, automated) */
+/* reinterpret_cast shall not be used. */
+
+    /* 586 - keyword is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(keyword, reinterpret_cast)
+    -append(586(reinterpret_cast),[AUTOSAR17 Rule A5-2-4])
+
+/* Rule M5-2-8 (required, implementation, automated) */
+/* An object with integer type or pointer to void type shall not be converted to an object with pointer type. */
+
+    /* 9010 - conversion from integer to pointer */
+    +e9010
+    +elib(9010)
+    -append(9010,[AUTOSAR17 Rule M5-2-8])
+
+    /* 9079 - conversion from pointer to void to pointer */
+    +e9079
+    +elib(9079)
+    -append(9079,[AUTOSAR17 Rule M5-2-8])
+
+/* Rule M5-2-9 (required, implementation, automated) */
+/* A cast shall not convert a pointer type to an integral type. */
+
+    /* 9091 - cast from pointer to integer type */
+    +e9091
+    +elib(9091)
+    -append(9091,[AUTOSAR17 Rule M5-2-9])
+
+/* Rule M5-2-10 (required, implementation, automated) */
+/* The increment (++) and decrement (--) operators shall not be mixed with other operators in an expression. */
+
+    /* 9049 - increment/decrement operation combined with other operation with
+              side-effects */
+    +e9049
+    +elib(9049)
+    -append(9049,[AUTOSAR17 Rule M5-2-10])
+
+/* Rule M5-2-11 (required, implementation, automated) */
+/* The comma operator, && operator and the || operator shall not be overloaded. */
+
+    /* 1753 - overloading operator 'Operator' precludes short-circuit evaluation */
+    +e1753
+    +elib(1753)
+    -append(1753,[AUTOSAR17 Rule M5-2-11])
+
+/* Rule A5-2-5 (required, implementation, automated) */
+/* An array shall not be accessed beyond its range. */
+
+    /* 415 - likely out of bounds pointer access */
+    +e415
+    +elib(415)
+    -append(415,[AUTOSAR17 Rule A5-2-5])
+
+    /* 416 - likely creating out-of-bounds pointer */
+    +e416
+    +elib(416)
+    -append(416,[AUTOSAR17 Rule A5-2-5])
+
+    /* 661 - potential out of bounds pointer access */
+    +e661
+    +elib(661)
+    -append(661,[AUTOSAR17 Rule A5-2-5])
+
+    /* 662 - possibly creating out-of-bounds pointer */
+    +e662
+    +elib(662)
+    -append(662,[AUTOSAR17 Rule A5-2-5])
+
+/* Rule M5-2-12 (required, implementation, automated) */
+/* An identifier with array type passed as a function argument shall not decay to a pointer. */
+
+    /* 9132 - array type passed to function expecting a pointer */
+    +e9132
+    +elib(9132)
+    -append(9132,[AUTOSAR17 Rule M5-2-12])
+
+/* Rule M5-3-1 (required, implementation, automated) */
+/* Each operand of the ! operator, the logical && or the logical || operators shall have type bool. */
+
+    /* 9133 - boolean expression required for operator 'Operator' */
+    +e9133
+    +elib(9133)
+    -append(9133,[AUTOSAR17 Rule M5-3-1])
+
+/* Rule M5-3-2 (required, implementation, automated) */
+/* The unary minus operator shall not be applied to an expression whose underlying type is unsigned. */
+
+    /* 9134 - unary minus applied to operand with unsigned underlying type */
+    +e9134
+    +elib(9134)
+    -append(9134,[AUTOSAR17 Rule M5-3-2])
+
+/* Rule M5-3-3 (required, implementation, automated) */
+/* The unary & operator shall not be overloaded. */
+
+    /* 9135 - unary operator & overloaded */
+    +e9135
+    +elib(9135)
+    -append(9135,[AUTOSAR17 Rule M5-3-3])
+
+/* Rule M5-3-4 (required, implementation, automated) */
+/* Evaluation of the operand to the sizeof operator shall not contain side effects. */
+
+    /* 9006 - 'sizeof' used on expression with side effect */
+    +e9006
+    +elib(9006)
+    -append(9006,[AUTOSAR17 Rule M5-3-4])
+
+/* Rule A5-3-1 (required, implementation, non-automated) */
+/* Evaluation of the operand to the typeid operator shall not contain side effects. */
+
+    /* 9414 - typeid' used on expression with side effect */
+    +e9414
+    +elib(9414)
+    -append(9414,[AUTOSAR17 Rule A5-3-1])
+
+/* Rule A5-5-1 (required, implementation, automated) */
+/* The right hand operand of the integer division or remainder operators shall not be equal to zero. */
+
+    /* 414 - possible division by zero */
+    +e414
+    +elib(414)
+    -append(414,[AUTOSAR17 Rule A5-5-1])
+
+/* Rule M5-8-1 (required, implementation, partially automated) */
+/* The right hand operand of a shift operator shall lie between zero and one less than the width in bits of the underlying type of the left hand operand. */
+
+    /* 9136 - the shift value is at least the precision of the AUTOSAR
+              underlying type of the left hand side */
+    +e9136
+    +elib(9136)
+    -append(9136,[AUTOSAR17 Rule M5-8-1])
+
+/* Rule A5-10-1 (required, implementation, automated) */
+/* A pointer to member virtual function shall only be tested for equality with null-pointer-constant. */
+
+    /* not currently supported */
+
+/* Rule M5-14-1 (required, implementation, automated) */
+/* The right hand operand of a logical &&, || operators shall not contain side effects. */
+
+    /* side effects on right hand of logical operator */
+    +e9007
+    +elib(9007)
+    -append(9007,[AUTOSAR17 Rule M5-14-1])
+
+/* Rule A5-16-1 (required, implementation, automated) */
+/* The ternary conditional operator shall not be used as a sub-expression. */
+
+    /* not currently supported */
+
+/* Rule M5-17-1 (required, implementation, non-automated) */
+/* The semantic equivalence between a binary operator and its assignment operator form shall be preserved. */
+
+    /* not currently supported */
+
+/* Rule M5-18-1 (required, implementation, automated) */
+/* The comma operator shall not be used. */
+
+    /* 9008 - comma operator used */
+    +e9008
+    +elib(9008)
+    -append(9008,[AUTOSAR17 Rule M5-18-1])
+
+/* Rule M5-19-1 (required, implementation, automated) */
+/* Evaluation of constant unsigned integer expressions shall not lead to wrap-around. */
+
+    /* not currently supported */
+
+/* Rule M6-2-1 (required, implementation, automated) */
+/* Assignment operators shall not be used in sub-expressions. */
+
+    /* 720 - boolean test of assignment */
+    +e720
+    +elib(720)
+    -append(720,[AUTOSAR17 Rule M6-2-1])
+
+    /* 820 - boolean test of parenthesized assignment */
+    +e820
+    +elib(820)
+    -append(820,[AUTOSAR17 Rule M6-2-1])
+
+    /* 9084 - result of assignment operator used */
+    +e9084
+    +elib(9084)
+    -append(9084,[AUTOSAR17 Rule M6-2-1])
+
+/* Rule M6-2-2 (required, implementation, partially automated) */
+/* Floating-point expressions shall not be directly or indirectly tested for equality or inequality. */
+
+    /* 777 - testing floating point values for equality */
+    +e777
+    +elib(777)
+    -append(777,[AUTOSAR17 Rule M6-2-2])
+
+    /* 9252 - testing floating point for equality using exact value */
+    +e9252
+    +elib(9252)
+    -append(9252,[AUTOSAR17 Rule M6-2-2])
+
+/* Rule M6-2-3 (required, implementation, automated) */
+/* Before preprocessing, a null statement shall only occur on a line by itself; it may be followed by a comment, provided that the first character following the null statement is a white-space character. */
+
+    /* 9138 - null statement not on line by itself */
+    +e9138
+    +elib(9138)
+    -append(9138,[AUTOSAR17 Rule M6-2-3])
+
+/* Rule M6-3-1 (required, implementation, automated) */
+/* The statement forming the body of a switch, while, do ...  statement shall be a compound statement. */
+
+    /* 9012 - body should be a compound statement */
+    +e9012
+    +elib(9012)
+    -append(9012,[AUTOSAR17 Rule M6-3-1])
+
+/* Rule M6-4-1 (required, implementation, automated) */
+/* An if ( condition ) construct shall be followed by a compound statement. The else keyword shall be followed by either a compound statement, or another if statement. */
+
+    /* 9012 - body should be a compound statement */
+    +e9012
+    +elib(9012)
+    -append(9012,[AUTOSAR17 Rule M6-4-1])
+
+/* Rule M6-4-2 (required, implementation, automated) */
+/* All if ... else if constructs shall be terminated with an else clause. */
+
+    /* 9013 - no 'else' at end of 'if ... else if' chain */
+    +e9013
+    +elib(9013)
+    -append(9013,[AUTOSAR17 Rule M6-4-2])
+
+/* Rule M6-4-3 (required, implementation, automated) */
+/* A switch statement shall be a well-formed switch statement. */
+
+    /* 9042 - departure from MISRA switch syntax */
+    +e9042
+    +elib(9042)
+    -append(9042,[AUTOSAR17 Rule M6-4-3])
+
+/* Rule M6-4-4 (required, implementation, automated) */
+/* A switch-label shall only be used when the most closely-enclosing compound statement is the body of a switch statement */
+
+    /* 9055 - most closely enclosing compound statement of this case/default
+              label is not a switch statement */
+    +e9055
+    +elib(9055)
+    -append(9055,[AUTOSAR17 Rule M6-4-4])
+
+/* Rule M6-4-5 (required, implementation, automated) */
+/* An unconditional throw or break statement shall terminate every non-empty switch-clause. */
+
+    /* 9090 - switch case lacks unconditional break or throw */  
+    +e9090
+    +elib(9090)
+    -append(9090,[AUTOSAR17 Rule M6-4-5])
+
+/* Rule M6-4-6 (required, implementation, automated) */
+/* The final clause of a switch statement shall be the default-clause. */
+
+    /* 744 - switch statement has no default */
+    +e744
+    +elib(744)
+    -append(744,[AUTOSAR17 Rule M6-4-6])
+
+    /* 787 - enum constant not used within switch */
+    +e787
+    +elib(787)
+    -append(787,[AUTOSAR17 Rule M6-4-6])
+
+    /* 9139 - case label follows default in switch statement */
+    +e9139
+    +elib(9139)
+    -append(9139,[AUTOSAR17 Rule M6-4-6])
+
+/* Rule M6-4-7 (required, implementation, automated) */
+/* The condition of a switch statement shall not have bool type. */
+
+    /* 483 - switching on a boolean value */
+    +e483
+    +elib(483)
+    -append(483,[AUTOSAR17 Rule M6-4-7])
+
+/* Rule A6-4-1 (required, implementation, automated) */
+/* A switch statement shall have at least two case-clauses, distinct from the default label. */
+
+    /* 9181 - switch contains fewer than two non-default switch cases */
+    +e9181
+    +elib(9181)
+    -append(9181,[AUTOSAR17 Rule A6-4-1])
+
+/* Rule A6-5-1 (required, implementation, automated) */
+/* A for-loop that loops through all elements of the container and does not use its loop-counter shall not be used. */
+
+    /* not currently supported */
+
+/* Rule A6-5-2 (required, implementation, automated) */
+/* A for loop shall contain a single loop-counter which shall not have floating-point type. */
+
+    /* 9191 - multiple for loop counters */
+    +e9191
+    +elib(9191)
+    -append(9191,[AUTOSAR17 Rule A6-5-2])
+
+    /* 9192 - no for loop counter */
+    +e9192
+    +elib(9192)
+    -append(9192,[AUTOSAR17 Rule A6-5-2])
+
+    /* 9009 - floating point loop counter */
+    +e9009
+    +elib(9009)
+    -append(9009,[AUTOSAR17 Rule A6-5-2])
+
+/* Rule M6-5-2 (required, implementation, automated) */
+/* If loop-counter is not modified by -- or ++, then, within condition, the loop-counter shall only be used as an operand to <=, <, > or >=. */
+
+    /* 2840 - for loop counter checked for equality but modified other than by ++ or -- */
+    +e2840
+    +elib(2840)
+    -append(2840,[AUTOSAR17 Rule M6-5-2])
+
+/* Rule M6-5-3 (required, implementation, automated) */
+/* The loop-counter shall not be modified within condition or statement. */
+
+    /* 850 - for statement index variable modified in body */
+    +e850
+    +elib(850)
+    -append(850,[AUTOSAR17 Rule M6-5-3])
+
+/* Rule M6-5-4 (required, implementation, automated) */
+/* The loop-counter shall be modified by one of: --, ++, - = n, or + = n; where n remains constant for the duration of the loop. */
+
+    /* 9193 - loop-counter not modified by constant additive operation */
+    +e9193
+    +elib(9193)
+    -append(9193,[AUTOSAR17 Rule M6-5-4])
+
+/* Rule M6-5-5 (required, implementation, automated) */
+/* A loop-control-variable other than the loop-counter shall not be modified within condition or expression. */
+
+    /* 9194 - non loop-counter variable modified in for condition or expression */
+    +e9194
+    +elib(9194)
+    -append(9194,[AUTOSAR17 Rule M6-5-5])
+
+    /* 9195 - non loop-counter variable possibly modified in for condition or expression */
+    +e9195
+    +elib(9195)
+    -append(9195,[AUTOSAR17 Rule M6-5-5])
+
+/* Rule M6-5-6 (required, implementation, automated) */
+/* A loop-control-variable other than the loop-counter which is modified in statement shall have type bool. */
+
+    /* 9196 - non loop-counter variable modified in for body isn't bool */
+    +e9196
+    +elib(9196)
+    -append(9196,[AUTOSAR17 Rule M6-5-6])
+
+/* Rule A6-6-1 (required, implementation, automated) */
+/* The goto statement shall not be used. */
+
+    /* 801 - goto statement used */
+    +e801
+    +elib(801)
+    -append(801,[AUTOSAR17 Rule A6-6-1])
+
+/* Rule M6-6-1 (required, implementation, automated) */
+/* Any label referenced by a goto statement shall be declared in the same block, or in a block enclosing the goto statement. */
+
+    /* switch case body not enclosed by compound statement not treated as block */
+    -fsb
+
+    /* 9041 - goto appears in block 'String' which is not nested in
+       block 'String' which contains label 'Symbol' */
+    +e9041
+    +elib(9041)
+    -append(9041,[AUTOSAR17 Rule M6-6-1])
+
+/* Rule M6-6-2 (required, implementation, automated) */
+/* The goto statement shall jump to a label declared later in the same function body. */
+
+    /* 107 - label not defined */
+    +e107
+    +elib(107)
+    -append(107,[AUTOSAR17 Rule M6-6-2])
+
+    /* 9064 - goto references earlier label */
+    +e9064
+    +elib(9064)
+    -append(9064,[AUTOSAR17 Rule M6-6-2])
+
+/* Rule M6-6-3 (required, implementation, automated) */
+/* The continue statement shall only be used within a well-formed for loop. */
+
+    /* 9140 - continue used outside of well-formed for loop */
+    +e9140
+    +elib(9140)
+    -append(9140,[AUTOSAR17 Rule M6-6-3])
+
+/* Rule A7-1-1 (required, implementation, automated) */
+/* Constexpr or const specifiers shall be used for immutable data declaration. */
+
+    /* Enable "could be made const" messages for unreferenced variables */
+    +fuv
+
+    /* 843 - static storage duration variable could be const */
+    +e843
+    +elib(843)
+    -append(843,[AUTOSAR17 Rule A7-1-1])
+
+    /* 952 - parameter of function could be const */
+    +e952
+    +elib(952)
+    -append(952,[AUTOSAR17 Rule A7-1-1])
+
+    /* 953 - local variable could be const */
+    +e953
+    +elib(953)
+    -append(953,[AUTOSAR17 Rule A7-1-1])
+
+/* Rule A7-1-2 (required, implementation, automated) */
+/* The constexpr specifier shall be used for values that can be determined at compile time. */
+
+    /* Enable "could be made const" messages for unreferenced variables */
+    +fuv
+
+    /* 1803 - variable could be constexpr */
+    +e1803
+    +elib(1803)
+    -append(1803,[AUTOSAR17 Rule A7-1-2])
+
+/* Rule M7-1-2 (required, implementation, automated) */
+/* A pointer or reference parameter in a function shall be declared as pointer to const or reference to const if the corresponding object is not modified. */
+
+    /* Enable "could be made const" messages for unreferenced variables */
+    +fuv
+
+    /* Report parameters even if exclusively cast to void */
+    -fcv
+
+    /* 818 - parameter of function could be pointer to const */
+    +e818
+    +elib(818)
+    -append(818,[AUTOSAR17 Rule M7-1-2])
+
+    /* 1764 - reference parameter could be reference to const */
+    +e1764
+    +elib(1764)
+    -append(1764,[AUTOSAR17 Rule M7-1-2])
+
+/* Rule A7-1-3 (required, implementation, automated) */
+/* CV-qualifiers shall be placed on the right hand side of the type that is a typedef or a using name. */
+
+    /* 9183 - qualifier precedes typedef type */
+    +e9183
+    +elib(9183)
+    -append(9183,[AUTOSAR17 Rule A7-1-3])
+
+/* Rule A7-1-4 (required, implementation, automated) */
+/* The register keyword shall not be used. */
+
+    /* 586 - keyword is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(keyword, register)
+    -append(586(register),[AUTOSAR17 Rule A7-1-4])
+
+/* Rule A7-1-5 (required, implementation, automated) */
+/* The auto specifier shall not be used apart from following cases: (1) to declare that a variable has the same type as return type of a function call, (2) to declare that a variable has the same type as initializer of non-fundamental type, (3) to declare parameters of a generic lambda expression, (4) to declare a function template using trailing return type syntax. */
+
+    /* 1955 - potentially confusing use of the 'auto' specifier */
+    +e1955
+    +elib(1955)
+    -append(1955,[AUTOSAR17 Rule A7-1-5])
+
+/* Rule A7-1-6 (required, implementation, automated) */
+/* The typedef specifier shall not be used. */
+
+    /* 9416 - typedef used to define name */
+    +e9416
+    +elib(9416)
+    -append(9416,[AUTOSAR17 Rule A7-1-6])
+
+/* Rule A7-1-7 (required, implementation, automated) */
+/* Each identifier shall be declared on a separate line */
+
+    /* 9146 - multiple declarators in a declaration */
+    +e9146
+    +elib(9146)
+    -append(9146,[AUTOSAR17 Rule A7-1-7])
+
+/* Rule A7-1-8 (required, implementation, automated) */
+/* A non-type specifier shall be placed before a type specifier in a declaration. */
+
+    /* 618 - storage class specified after a type */
+    +e618
+    +elib(618)
+    -append(618,[AUTOSAR17 Rule A7-1-8])
+
+    /* 2618 - non-type specifier appears after a type */
+    +e2618
+    +elib(2618)
+    -append(2618,[AUTOSAR17 Rule A7-1-8])
+
+/* Rule A7-2-1 (required, implementation, automated) */
+/* An expression with enum underlying type shall only have values corresponding to the enumerators of the enumeration. */
+
+    /* 2706 - value not in enumeration */
+    +e2706
+    +elib(2706)
+    -append(2706,[AUTOSAR17 Rule A7-2-1])
+
+    /* 2906 - type not in enumeration */
+    +e2906
+    +elib(2906)
+    -append(2906,[AUTOSAR17 Rule A7-2-1])
+
+/* Rule A7-2-2 (required, implementation, automated) */
+/* Enumeration underlying base type shall be explicitly defined. */
+
+    /* 9418 - enum does not have an explicitly specified underlying type */
+    +e9418
+    +elib(9418)
+    -append(9418,[AUTOSAR17 Rule A7-2-2])
+
+/* Rule A7-2-3 (required, implementation, automated) */
+/* Enumerations shall be declared as scoped enum classes. */
+
+    /* 9419 - enum is not a scoped enumeration */
+    +e9419
+    +elib(9419)
+    -append(9419,[AUTOSAR17 Rule A7-2-3])
+
+/* Rule A7-2-4 (required, implementation, automated) */
+/* In an enumeration, either (1) none, (2) the first or (3) all enumerators shall be initialized. */
+
+    /* 9148 - '=' should initialize either all enum members or only the first */
+    +e9148
+    +elib(9148)
+    -append(9148,[AUTOSAR17 Rule A7-2-4])
+
+/* Rule M7-3-1 (required, implementation, automated) */
+/* The global namespace shall only contain main, namespace declarations and extern "C" declarations. */
+
+    /* 9141 - global declaration of symbol */
+    +e9141
+    +elib(9141)
+    -append(9141,[AUTOSAR17 Rule M7-3-1])
+
+    /* 9162 - use of static_assert/using declaration at global scope */
+    +e9162
+    +elib(9162)
+    -append(9162,[AUTOSAR17 Rule M7-3-1])
+
+/* Rule M7-3-2 (required, implementation, automated) */
+/* The identifier main shall not be used for a function other than the global function main. */
+
+    /* 9142 - function main declared outside the global namespace */
+    +e9142
+    +elib(9142)
+    -append(9142,[AUTOSAR17 Rule M7-3-2])
+
+/* Rule M7-3-3 (required, implementation, automated) */
+/* There shall be no unnamed namespaces in header files. */
+
+    /* 1751 - anonymous namespace declared in a header file */
+    +e1751
+    +elib(1751)
+    -append(1751,[AUTOSAR17 Rule M7-3-3])
+
+/* Rule M7-3-4 (required, implementation, automated) */
+/* Using-directives shall not be used. */
+
+    /* 9144 - using directive used */
+    +e9144
+    +elib(9144)
+    -append(9144,[AUTOSAR17 Rule M7-3-4])
+
+/* Rule M7-3-5 (required, implementation, automated) */
+/* Multiple declarations for an identifier in the same namespace shall not straddle a using-declaration for that identifier. */
+
+    /* 3717 - declaration will not be found through a prior using-declaration */
+    +e3717
+    +elib(3717)
+    -append(3717,[AUTOSAR17 Rule M7-3-5])
+
+/* Rule M7-3-6 (required, implementation, automated) */
+/* Using-directives and using-declarations (excluding class scope or function scope using-declarations) shall not be used in header files. */
+
+    /* 9145 - using declaration/directive in header */
+    +e9145
+    +elib(9145)
+    -append(9145,[AUTOSAR17 Rule M7-3-6])
+
+/* Rule A7-4-1 (required, implementation, automated) */
+/* The asm declaration shall not be used. */
+
+    /* 586 - keyword is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(keyword, asm)
+    -append(586(asm),[AUTOSAR17 Rule A7-4-1])
+
+/* Rule M7-4-1 (required, implementation, non-automated) */
+/* All usage of assembler shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule M7-4-2 (required, implementation, automated) */
+/* Assembler instructions shall only be introduced using the asm declaration. */
+
+    /* These options are provided to help catch common alternative inline assembly methods. Modification may
+     * be necessary to support specific compilers. */
+
+    /* 586 - preprocesor word is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(ppw, asm)
+    -append(586(asm),[AUTOSAR17 Rule M7-4-2])
+    -deprecate(ppw, endasm)
+    -append(586(endasm),[AUTOSAR17 Rule M7-4-2])
+
+    -deprecate(keyword, _asm)
+    -append(586(_asm),[AUTOSAR17 Rule M7-4-2])
+    -deprecate(keyword, __asm)
+    -append(586(__asm),[AUTOSAR17 Rule M7-4-2])
+    -deprecate(keyword, __asm__)
+    -append(586(__asm__),[AUTOSAR17 Rule M7-4-2])
+
+    /* Overriding the pragma behavior will cause the messages to not be emitted. */
+    +pragma(asm,macro)
+    +pragma(endasm,macro)
+    -deprecate(macro,__asm_pragma)
+    -dpragma_asm(x)=__asm_pragma
+    -dpragma_endasm(x)=__asm_pragma
+    -d__asm_pragma=
+
+    /* 975 - unknown pragma */
+    +estring(975,asm)
+    +estring(975,endasm)
+    +elib(975)
+
+    -append(975(asm),[AUTOSAR17 Rule M7-4-2])
+    -append(975(endasm),[AUTOSAR17 Rule M7-4-2])
+
+/* Rule M7-4-3 (required, implementation, automated) */
+/* Assembly language shall be encapsulated and isolated. */
+
+    /* 9220 - assembly language instruction is not encapsulated in a function */
+    +e9220
+    +elib(9220)
+    -append(9220,[AUTOSAR17 Rule M7-4-3])
+
+    /* 9221 - function mixes assembly code with non-assembly code */
+    +e9221
+    +elib(9221)
+    -append(9221,[AUTOSAR17 Rule M7-4-3])
+
+/* Rule M7-5-1 (required, implementation, non-automated) */
+/* A function shall not return a reference or a pointer to an automatic variable (including parameters), defined within the function. */
+
+    /* 604 - returning address of auto variable */
+    +e604
+    +elib(604)
+    -append(604,[AUTOSAR17 Rule M7-5-1])
+
+/* Rule M7-5-2 (required, implementation, non-automated) */
+/* The address of an object with automatic storage shall not be assigned to another object that may persist after the first object has ceased to exist. */
+
+    /* 789 - assigning address of auto variable to static */
+    +e789
+    +elib(789)
+    -append(789,[AUTOSAR17 Rule M7-5-2])
+
+/* Rule A7-5-1 (required, implementation, automated) */
+/* A function shall not return a reference or a pointer to a parameter that is passed by reference to const. */
+
+    /* 1780 - returning address of reference to a const parameter */
+    +e1780
+    +elib(1780)
+    -append(1780,[AUTOSAR17 Rule A7-5-1])
+
+    /* 3780 - returning reference of const reference parameter */
+    +estring(3780,const)
+    +elib(3780)
+    -append(3780(const),[AUTOSAR17 Rule A7-5-1])
+
+/* Rule A7-5-2 (required, implementation, automated) */
+/* Functions shall not call themselves, either directly or indirectly. */
+
+    /* 9070 - function is recursive */
+    +e9070
+    +elib(9070)
+    -append(9070,[AUTOSAR17 Rule A7-5-2])
+
+/* Rule M8-0-1 (required, implementation, automated) */
+/* An init-declarator-list or a member-declarator-list shall consist of a single init-declarator or member-declarator respectively. */
+
+    /* 9146 - multiple declarators in a declaration */
+    +e9146
+    +elib(9146)
+    -append(9146,[AUTOSAR17 Rule M8-0-1])
+
+/* Rule A8-2-1 (required, implementation, automated) */
+/* When declaring function templates, the trailing return type syntax shall be used if the return type depends on the type of parameters. */
+
+    /* 9206 - dependent return type does not use trailing return type or return type deduction */
+    +e9206
+    +elib(9206)
+    -append(9206,[AUTOSAR17 Rule A8-2-1])
+
+/* Rule M8-3-1 (required, implementation, automated) */
+/* Parameters in an overriding virtual function shall either use the same default arguments as the function they override, or else shall not specify any default arguments. */
+
+    /* 1735 - parameter of virtual function has default argument */
+    +e1735
+    +elib(1735)
+    -append(1735,[AUTOSAR17 Rule M8-3-1])
+
+/* Rule A8-4-1 (required, implementation, automated) */
+/* Functions shall not be defined using the ellipsis notation. */
+
+    /* 9165 - function defined with a variable number of arguments */
+    +e9165
+    +elib(9165)
+    -append(9165,[AUTOSAR17 Rule A8-4-1])
+
+/* Rule M8-4-2 (required, implementation, automated) */
+/* The identifiers used for the parameters in a re-declaration of a function shall be identical to those in the declaration. */
+
+    /* 9072 - parameter of function has different name than previous
+              declaration */
+    +e9072
+    +elib(9072)
+    -append(9072,[AUTOSAR17 Rule M8-4-2])
+
+    /* 9272 - parameter of function has different name than overridden
+              function */
+    +e9272
+    +elib(9272)
+    -append(9272,[AUTOSAR17 Rule M8-4-2])
+
+/* Rule A8-4-2 (required, implementation, automated) */
+/* All exit paths from a function with non-void return type shall have an explicit return statement with an expression. */
+
+    /* 533 - function should return a value */
+    +e533
+    +elib(533)
+    -append(533,[AUTOSAR17 Rule A8-4-2])
+
+/* Rule M8-4-4 (required, implementation, automated) */
+/* A function identifier shall either be used to call the function or it shall be preceded by &. */
+
+    /* 9147 - implicit function-to-pointer decay */
+    +e9147
+    +elib(9147)
+    -append(9147,[AUTOSAR17 Rule M8-4-4])
+
+/* Rule M8-5-1 (required, implementation, automated) */
+/* All variables shall have a defined value before they are used. */
+
+    /* 530 - likely using an uninitialized value */
+    +e530
+    +elib(530)
+    -append(530,[AUTOSAR17 Rule M8-5-1])
+
+/* Rule A8-5-1 (required, implementation, automated) */
+/* In an initialization list, the order of initialization shall be following: (1) virtual base classes in depth and left to right order of the inheritance graph, (2) direct base classes in left to right order of inheritance list, (3) non-static data members in the order they were declared in the class definition. */
+
+    /* 1729 - initializer inversion */
+    +e1729
+    +elib(1729)
+    -append(1729,[AUTOSAR17 Rule A8-5-1])
+
+/* Rule M8-5-2 (required, implementation, automated) */
+/* Braces shall be used to indicate and match the structure in the non-zero initialization of arrays and structures. */
+
+    /* 940 - omitted braces within initializer */
+    +e940
+    +elib(940)
+    -append(940,[AUTOSAR17 Rule M8-5-2])
+
+/* Rule A8-5-2 (required, implementation, automated) */
+/* Braced-initialization {}, without equals sign, shall be used for variable initialization. */
+
+    /* 9453 - variable direct-list-initialization required */
+    +e9453
+    +elib(9453)
+    -append(9453,[AUTOSAR17 Rule A8-5-2])
+
+/* Rule A8-5-3 (required, implementation, automated) */
+/* A variable of type auto shall not be initialized using {} or ={} braced- initialization. */
+
+    /* 9415 - 'auto' variable initialized using list initialization */
+    +e9415
+    +elib(9415)
+    -append(9415,[AUTOSAR17 Rule A8-5-3])
+
+/* Rule A8-5-4 (advisory, implementation, non-automated) */
+/* A constructor taking parameter of type std::initializer_list shall only be defined in classes that internally store a collection of objects. */
+
+    /* not statically checkable */
+
+/* Rule M9-3-1 (required, implementation, automated) */
+/* Const member functions shall not return non-const pointers or references to class-data. */
+
+    /* 1537 - const member functions returns non-const pointer to class member */
+    +e1537
+    +elib(1537)
+    -append(1537,[AUTOSAR17 Rule M9-3-1])
+
+    /* 3537 - const member functions returns non-const reference to class member */
+    +e3537
+    +elib(3537)
+    -append(3537,[AUTOSAR17 Rule M9-3-1])
+
+/* Rule A9-3-1 (required, implementation, automated) */
+/* Member functions shall not return non-const "raw" pointers or references to private or protected data owned by the class. */
+
+    /* not currently supported */
+
+/* Rule M9-3-3 (required, implementation, automated) */
+/* If a member function can be made static then it shall be made static, otherwise if it can be made const then it shall be made const. */
+
+    /* 1762 - member function could be made const */
+    +e1762
+    +elib(1762)
+    -append(1762,[AUTOSAR17 Rule M9-3-3])
+
+/* Rule M9-5-1 (required, implementation, automated) */
+/* Unions shall not be used. */
+
+    /* 9018 - union declared */
+    +e9018
+    +elib(9018)
+    -append(9018,[AUTOSAR17 Rule M9-5-1])
+
+/* Rule M9-6-1 (required, implementation, non-automated) */
+/* When the absolute positioning of bits representing a bit-field is required, then the behavior and packing of bit-fields shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule A9-6-1 (required, implementation, automated) */
+/* Bit-fields shall be either unsigned integral, or enumeration (with underlying type of unsigned integral type). */
+
+    /* 9420 - bitfield does not have unsigned integer or explicitly unsigned enumeration type */
+    +e9420
+    +elib(9420)
+    -append(9420,[AUTOSAR17 Rule A9-6-1])
+
+/* Rule A10-1-1 (required, implementation, automated) */
+/* Class shall not be derived from more than one base class which is not an interface class. */
+
+    /* 9432 - class has multiple non-interface bases */
+    +e9432
+    +elib(9432)
+    -append(9432,[AUTOSAR17 Rule A10-1-1])
+
+/* Rule M10-1-1 (advisory, implementation, automated) */
+/* Classes should not be derived from virtual bases. */
+
+    /* 9174 - 'Type' is a virtual base class of 'Symbol' */
+    +e9174
+    +elib(9174)
+    -append(9174,[AUTOSAR17 Rule M10-1-1])
+
+/* Rule M10-1-2 (required, implementation, automated) */
+/* A base class shall only be declared virtual if it is used in a diamond hierarchy. */
+
+    /* 1749 - base class virtual specifier is unnecessary */
+    +e1749
+    +elib(1749)
+    -append(1749,[AUTOSAR17 Rule M10-1-2])
+
+/* Rule M10-1-3 (required, implementation, automated) */
+/* An accessible base class shall not be both virtual and non-virtual in the same hierarchy. */
+
+    /* 1748 - non-virtual base class symbol included twice in class symbol */
+    +e1748
+    +elib(1748)
+    -append(1748,[AUTOSAR17 Rule M10-1-3])
+
+/* Rule M10-2-1 (advisory, implementation, automated) */
+/* All accessible entity names within a multiple inheritance hierarchy should be unique. */
+
+    /* 9249 - non-unique identifier in multiple inheritance hierarchy */
+    +e9249
+    +elib(9249)
+    -append(9249,[AUTOSAR17 Rule M10-2-1])
+
+/* Rule A10-2-1 (required, implementation, automated) */
+/* Non-virtual member functions shall not be redefined in derived classes. */
+
+    /* 1511 - member hides non-virtual member */
+    +e1511
+    +elib(1511)
+    -append(1511,[AUTOSAR17 Rule A10-2-1])
+
+/* Rule A10-3-1 (required, implementation, automated) */
+/* Virtual function declaration shall contain exactly one of the three specifiers: (1) virtual, (2) override, (3) final. */
+
+    /* 9422 - virtual function should specify exactly one of 'virtual', 'override', or 'final' */
+    +e9422
+    +elib(9422)
+    -append(9422,[AUTOSAR17 Rule A10-3-1])
+
+/* Rule A10-3-2 (required, implementation, automated) */
+/* Each overriding virtual function shall be declared with the override or final specifier. */
+
+    /* 9421 - virtual function overrides and is not marked with 'override' or 'final' */
+    +e9421
+    +elib(9421)
+    -append(9421,[AUTOSAR17 Rule A10-3-2])
+
+/* Rule A10-3-3 (required, implementation, automated) */
+/* Virtual functions shall not be introduced in a final class. */
+
+    /* 1779 - virtual function  introduced in class which is marked as 'final' */
+    +e1779
+    +elib(1779)
+    -append(1779,[AUTOSAR17 Rule A10-3-3])
+
+/* Rule A10-3-5 (required, implementation, automated) */
+/* A user-defined assignment operator shall not be virtual. */
+
+    /* 9407 - copy assignment operator should not be virtual */
+    +e9407
+    +elib(9407)
+    -append(9407,[AUTOSAR17 Rule A10-3-5])
+
+    /* 9410 - move assignment operator should not be virtual */
+    +e9410
+    +elib(9410)
+    -append(9410,[AUTOSAR17 Rule A10-3-5])
+
+    /* 9438 - assignment operator should not be virtual */
+    +e9438
+    +elib(9438)
+    -append(9438,[AUTOSAR17 Rule A10-3-5])
+
+/* Rule M10-3-3 (required, implementation, automated) */
+/* A virtual function shall only be overridden by a pure virtual function if it is itself declared as pure virtual. */
+
+    /* 9170 - pure function 'Symbol' overrides non-pure function 'Symbol' */
+    +e9170
+    +elib(9170)
+    -append(9170,[AUTOSAR17 Rule M10-3-3])
+
+/* Rule M11-0-1 (required, implementation, automated) */
+/* Member data in non-POD class types shall be private. */
+
+    /* 9150 - non-private data member within a non-POD structure */
+    +e9150
+    +elib(9150)
+    -append(9150,[AUTOSAR17 Rule M11-0-1])
+
+/* Rule A11-0-1 (advisory, implementation, automated) */
+/* A non-POD type should be defined as class. */
+
+    /* 9437 - non-POD struct should be defined as a class */
+    +e9437
+    +elib(9437)
+    -append(9437,[AUTOSAR17 Rule A11-0-1])
+
+/* Rule A11-0-2 (required, implementation, automated) */
+/* A type defined as struct shall: (1) provide only public data members, (2) not provide any special member functions or methods, (3) not be a base of another struct or class, (4) not inherit from another struct or class. */
+
+    /* 9242 - struct has a non-public data member */
+    +e9242
+    +elib(9242)
+    -append(9242,[AUTOSAR17 Rule A11-0-2])
+
+    /* 9243 - struct has a static data member */
+    +e9243
+    +elib(9243)
+    -append(9243,[AUTOSAR17 Rule A11-0-2])
+
+    /* 9244 - struct has a method */
+    +e9244
+    +elib(9244)
+    -append(9244,[AUTOSAR17 Rule A11-0-2])
+
+    /* 9245 - struct has a base class */
+    +e9245
+    +elib(9245)
+    -append(9245,[AUTOSAR17 Rule A11-0-2])
+
+    /* 9246 - struct used as a base class */
+    +e9246
+    +elib(9246)
+    -append(9246,[AUTOSAR17 Rule A11-0-2])
+
+/* Rule A11-3-1 (required, implementation, automated) */
+/* Friend declarations shall not be used. */
+
+    /* 9435 - declared as friend in class */
+    +e9435
+    +elib(9435)
+    -append(9435,[AUTOSAR17 Rule A11-3-1])
+
+/* Rule A12-0-1 (required, implementation, automated) */
+/* If a class defines any special member function "=default", "=delete" or with a function definition, then all of the special member functions shall be defined. */
+
+    /* 3713 - Rule of Five */
+    +e3713
+    +elib(3713)
+    -append(3713,[AUTOSAR17 Rule A12-0-1])
+
+    /* 3913 - Rule of Five only move missing */
+    +e3913
+    +elib(3913)
+    -append(3913,[AUTOSAR17 Rule A12-0-1])
+
+/* Rule A12-1-1 (required, implementation, automated) */
+/* Constructors shall explicitly initialize all virtual base classes, all direct non-virtual base classes and all non-static data members. */
+
+    /* 1401 - non-static data member not initialized by constructor */
+    +e1401
+    +elib(1401)
+    -append(1401,[AUTOSAR17 Rule A12-1-1])
+
+    /* 1928 - base class absent from initializer list for constructor */
+    +e1928
+    +elib(1928)
+    -append(1928,[AUTOSAR17 Rule A12-1-1])
+
+/* Rule M12-1-1 (required, implementation, automated) */
+/* An object's dynamic type shall not be used from the body of its constructor or destructor. */
+
+    /* 1506 - call to virtual function within a constructor/destructor */
+    +e1506
+    +elib(1506)
+    -append(1506,[AUTOSAR17 Rule M12-1-1])
+
+/* Rule A12-1-2 (required, implementation, automated) */
+/* Both NSDMI and a non-static member initializer in a constructor shall not be used in the same type. */
+
+    /* 1947 - initializes members in both the class body and constructor */
+    +e1947
+    +elib(1947)
+    -append(1947,[AUTOSAR17 Rule A12-1-2])
+
+/* Rule A12-1-3 (required, implementation, automated) */
+/* If all user-defined constructors of a class initialize data members with constant values that are the same across all constructors, then data members shall be initialized using NSDMI instead. */
+
+    /* not currently supported */
+
+/* Rule A12-1-4 (required, implementation, automated) */
+/* All constructors that are callable with a single argument of fundamental type shall be declared explicit. */
+
+    /* 9169 - constructor can be used for implicit conversions to fundamental type */
+    +e9169
+    +elib(9169)
+    -append(9169,[AUTOSAR17 Rule A12-1-4])
+
+/* Rule A12-4-1 (required, implementation, automated) */
+/* Destructor of a base class shall be public virtual, public override or protected non-virtual. */
+
+    /* 1801 - base class has a destructor that is not public virtual, public override, or protected non-virtual */
+    +e1801
+    +elib(1801)
+    -append(1801,[AUTOSAR17 Rule A12-4-1])
+
+/* Rule A12-4-2 (advisory, implementation, automated) */
+/* If a public destructor of a class is non-virtual, then the class should be declared final. */
+
+    /* 9441 - non-final class symbol has a public non-virtual destructor */
+    +e9441
+    +elib(9441)
+    -append(9441,[AUTOSAR17 Rule A12-4-2])
+
+/* Rule A12-6-1 (required, implementation, automated) */
+/* All class data members that are initialized by the constructor shall be initialized using member initializers. */
+
+    /* not currently supported */
+
+/* Rule A12-7-1 (required, implementation, automated) */
+/* If the behavior of a user-defined special member function is identical to implicitly defined special member function, then it shall be defined "=default" or be left undefined. */
+
+    /* not currently supported */
+
+/* Rule A12-8-1 (required, implementation, automated) */
+/* Move and copy constructors shall only move and respectively copy base classes and data members of a class, without any side effects. */
+
+    /* not currently supported */
+
+/* Rule A12-8-2 (advisory, implementation, automated) */
+/* User-defined copy and move assignment operators should use user-defined no-throw swap function. */
+
+    /* not currently supported */
+
+/* Rule A12-8-3 (required, implementation, partially automated) */
+/* Moved-from object shall not be read-accessed. */
+
+    /* 1424 - object has been previously moved but is used */
+    +e1424
+    +elib(1424)
+    -append(1424,[AUTOSAR17 Rule A12-8-3])
+
+    /* 1765 - object has been previously self-moved but is used */
+    +e1765
+    +elib(1765)
+    -append(1765,[AUTOSAR17 Rule A12-8-3])
+
+/* Rule A12-8-4 (required, implementation, automated) */
+/* Move constructor shall not initialize its class members and base classes using copy semantics. */
+
+    /* not currently supported */
+
+/* Rule A12-8-5 (required, implementation, automated) */
+/* A copy assignment and a move assignment operators shall handle self-assignment. */
+
+    /* 1529 - assignment operator should check for self-assignment */
+    +e1529
+    +elib(1529)
+    -append(1529,[AUTOSAR17 Rule A12-8-5])
+
+/* Rule A12-8-6 (required, implementation, automated) */
+/* Copy and move constructors and copy assignment and move assignment operators shall be declared protected or defined "=delete" in base class. */
+
+    /* 1957 - base class has a non-protected and non-deleted copy/move constructor/assignment operator */
+    +e1957
+    +elib(1957)
+    -append(1957,[AUTOSAR17 Rule A12-8-6])
+
+/* Rule A12-8-7 (advisory, implementation, automated) */
+/* Assignment operators should be declared with the ref-qualifier &. */
+
+    /* 9185 - assignment operator declared without lvalue ref-qualifier */
+    +e9185
+    +elib(9185)
+    -append(9185,[AUTOSAR17 Rule A12-8-7])
+
+/* Rule A13-1-1 (required, implementation, automated) */
+/* User-defined literals shall not be used. */
+
+    /* 9433 - literal operator function declared */
+    +e9433
+    +elib(9433)
+    -append(9433,[AUTOSAR17 Rule A13-1-1])
+
+    /* 9434 - user-defined literal with suffix used */
+    +e9434
+    +elib(9434)
+    -append(9434,[AUTOSAR17 Rule A13-1-1])
+
+/* Rule A13-1-2 (required, implementation, automated) */
+/* User defined suffixes of the user defined literal operators shall start with underscore followed by one or more letters. */
+
+    /* 3714 - user-defined suffix doesn't start with single underscore */
+    +e3714
+    +elib(3714)
+    -append(3714,[AUTOSAR17 Rule A13-1-2])
+
+    /* 9514 - user-defined suffix has non-letter after underscore */
+    +e9514
+    +elib(9514)
+    -append(9514,[AUTOSAR17 Rule A13-1-2])
+
+/* Rule A13-1-3 (required, implementation, automated) */
+/* User defined literals operators shall only perform conversion of passed parameters. */
+
+    /* 9266 - user-defined literal operator returns void */
+    +e9266
+    +elib(9266)
+    -append(9266,[AUTOSAR17 Rule A13-1-3])
+
+    /* 9267 - user-defined literal operator has side-effects */
+    +e9267
+    +elib(9267)
+    -append(9267,[AUTOSAR17 Rule A13-1-3])
+
+/* Rule A13-2-1 (required, implementation, automated) */
+/* An assignment operator shall return a reference to "this". */
+
+    /* 9447 - assignment operator should return type */
+    +e9447
+    +elib(9447)
+    -append(9447,[AUTOSAR17 Rule A13-2-1])
+
+    /* 9448 - assignment operator should return value */
+    +e9448
+    +elib(9448)
+    -append(9448,[AUTOSAR17 Rule A13-2-1])
+
+/* Rule A13-2-2 (required, implementation, automated) */
+/* A binary arithmetic operator and a bitwise operator shall return a "prvalue". */
+
+    /* 9143 - overloaded binary operator returns reference/pointer/qualified/qualified pointer type */
+    +e9143
+    +elib(9143)
+    -append(9143,[AUTOSAR17 Rule A13-2-2])
+
+/* Rule A13-2-3 (required, implementation, automated) */
+/* A relational operator shall return a boolean value. */
+
+    /* 9186 - non-Boolean return type for comparison function */
+    +e9186
+    +elib(9186)
+    -append(9186,[AUTOSAR17 Rule A13-2-3])
+
+/* Rule A13-3-1 (required, implementation, automated) */
+/* A function that contains "forwarding reference" as its argument shall not be overloaded. */
+
+    /* not currently supported */
+
+/* Rule A13-5-1 (required, implementation, automated) */
+/* If "operator[]" is to be overloaded with a non-const version, const version shall also be implemented. */
+
+    /* 9187 - non-const overloaded subscript operator declared without a corresponding const version */
+    +e9187
+    +elib(9187)
+    -append(9187,[AUTOSAR17 Rule A13-5-1])
+
+/* Rule A13-6-1 (required, implementation, automated) */
+/* Digit sequences separators ' shall only be used as follows: (1) for decimal, every 3 digits, (2) for hexadecimal, every 2 digits, (3) for binary, every 4 digits. */
+
+    /* 9440 - Digit sequence separators in STRING TYPE literal 'STRING' should be every INTEGER digits */
+    +e9440
+    +elib(9440)
+    -append(9440,[AUTOSAR17 Rule A13-6-1])
+
+/* Rule A14-1-1 (advisory, implementation, non-automated) */
+/* A template should check if a specific template argument is suitable for this template. */
+
+    /* not statically checkable */
+
+/* Rule M14-5-2 (required, implementation, automated) */
+/* A copy constructor shall be declared when there is a template constructor with a single parameter that is a generic parameter. */
+
+    /* 1789 - constructor template cannot be a copy constructor */
+    +e1789
+    +elib(1789)
+    -append(1789,[AUTOSAR17 Rule M14-5-2])
+
+/* Rule M14-5-3 (required, implementation, automated) */
+/* A copy assignment operator shall be declared when there is a template assignment operator with a parameter that is a generic parameter. */
+
+    /* 1797 - assignment operator template declared in class with no user-declared copy assignment operator */
+    +e1797
+    +elib(1797)
+    -append(1797,[AUTOSAR17 Rule M14-5-3])
+
+/* Rule M14-6-1 (required, implementation, automated) */
+/* In a class template with a dependent base, any name that may be found in that dependent base shall be referred to using a qualified-id or this->. */
+
+    /* 9250 - unqualified name lookup in class template with dependent base class */
+    +e9250
+    +elib(9250)
+    -append(9250,[AUTOSAR17 Rule M14-6-1])
+
+/* Rule A14-7-1 (required, implementation, automated) */
+/* A type used as a template argument shall provide all members that are used by the template. */
+
+    /* not currently supported */
+
+/* Rule M14-7-3 (required, implementation, automated) */
+/* All partial and explicit specializations for a template shall be declared in the same file as the declaration of their primary template. */
+
+    /* 1576 - explicit specialization is not in the same file as specialized
+              function template */
+    +e1576
+    +elib(1576)
+    -append(1576,[AUTOSAR17 Rule M14-7-3])
+
+/* Rule M14-8-1 (required, implementation, automated) */
+/* Overloaded function templates shall not be explicitly specialized. */
+
+    /* not currently supported */
+
+/* Rule A14-8-1 (advisory, implementation, automated) */
+/* The set of function overloads should not contain function templates, functions specializations and non-template overloading functions. */
+
+    /* 9153 - viable set contains both function and template */
+    +e9153
+    +elib(9153)
+    -append(9153,[AUTOSAR17 Rule A14-8-1])
+
+/* Rule A15-0-1 (required, implementation, non-automated) */
+/* A function shall not exit with an exception if it is able to complete its task. */
+
+    /* not statically checkable */
+
+/* Rule A15-0-2 (required, implementation, partially automated) */
+/* At least the basic guarantee for exception safety shall be provided for all operations. In addition, each function may offer either the strong guarantee or the nothrow guarantee */
+
+    /* not currently supported */
+
+/* Rule A15-0-3 (required, implementation, non-automated) */
+/* Exception safety guarantee of a called function shall be considered. */
+
+    /* not statically checkable */
+
+/* Rule A15-0-4 (required, implementation, non-automated) */
+/* Unchecked exceptions shall be used to represent errors from which the caller cannot reasonably be expected to recover. */
+
+    /* not statically checkable */
+
+/* Rule A15-0-5 (required, implementation, non-automated) */
+/* Checked exceptions shall be used to represent errors from which the caller can reasonably be expected to recover. */
+
+    /* not statically checkable */
+
+/* Rule A15-0-6 (required, verification, non-automated) */
+/* An analysis shall be performed to analyze the failure modes of exception handling. In particular, the following failure modes shall be analyzed: (a) worst time execution time not existing or cannot be determined, (b) stack not correctly unwound, (c) exception not thrown, other exception thrown, wrong catch activated, (d) memory not available while exception handling. */
+
+    /* not statically checkable */
+
+/* Rule A15-0-7 (required, implementation, partially automated) */
+/* Exception handling mechanism shall guarantee a deterministic worst-case time execution time. */
+
+    /* not currently supported */
+
+/* Rule A15-0-8 (required, implementation, non-automated) */
+/* A worst-case execution time (WCET) analysis shall be performed to determine maximum execution time constraints of the software, covering in particular the exceptions processing. */
+
+    /* not statically checkable */
+
+/* Rule A15-1-1 (required, implementation, automated) */
+/* Only instances of types derived from std::exception shall be thrown. */
+
+    /* 3902 - thrown object of type is not a class derived from std::exception */
+    +e3902
+    +elib(3902)
+    -append(3902,[AUTOSAR17 Rule A15-1-1])
+
+/* Rule A15-1-2 (required, implementation, automated) */
+/* An exception object shall not be a pointer. */
+
+    /* 9154 - throwing a pointer */
+    +e9154
+    +elib(9154)
+    -append(9154,[AUTOSAR17 Rule A15-1-2])
+
+/* Rule M15-0-3 (required, implementation, automated) */
+/* Control shall not be transferred into a try or catch block using a goto or a switch statement. */
+
+    /* 163 - goto into a protected context */
+    +e163
+    +elib(163)
+    -append(163,[AUTOSAR17 Rule M15-0-3])
+
+    /* 164 - switch case in a protected context */
+    +e164
+    +elib(164)
+    -append(164,[AUTOSAR17 Rule M15-0-3])
+
+/* Rule M15-1-1 (required, implementation, automated) */
+/* The assignment-expression of a throw statement shall not itself cause an exception to be thrown. */
+
+    /* not currently supported */
+
+/* Rule M15-1-2 (required, implementation, automated) */
+/* NULL shall not be thrown explicitly. */
+
+    /* 1419 - throwing the NULL macro will invoke an implementation-defined handler */
+    +e1419
+    +elib(1419)
+    -append(1419,[AUTOSAR17 Rule M15-1-2])
+
+/* Rule M15-1-3 (required, implementation, automated) */
+/* An empty throw (throw;) shall only be used in the compound statement of a catch handler. */
+
+    /* 9156 - rethrow outside of catch block will call std::terminate if no
+              exception is being handled */
+    +e9156
+    +elib(9156)
+    -append(9156,[AUTOSAR17 Rule M15-1-3])
+
+/* Rule A15-1-3 (advisory, implementation, automated) */
+/* All thrown exceptions should be unique. */
+
+    /* 9302 - duplicate exceptions thrown */
+    +e9302
+    +elib(9302)
+    -append(9302,[AUTOSAR17 Rule A15-1-3])
+
+    /* 9303 - possible duplicate exceptions thrown */
+    +e9303
+    +elib(9303)
+    -append(9303,[AUTOSAR17 Rule A15-1-3])
+
+/* Rule A15-1-4 (required, implementation, partially automated) */
+/* If a function exits with an exception, then before a throw, the function shall place all objects/resources that the function constructed in valid states or it shall delete them. */
+
+    /* not currently supported */
+
+/* Rule A15-1-5 (required, implementation, non-automated) */
+/* Exceptions shall not be thrown across execution boundaries. */
+
+    /* not statically checkable */
+
+/* Rule A15-2-1 (required, implementation, automated) */
+/* Constructors that are not noexcept shall not be invoked before program startup. */
+
+    /* 3712 - static duration variable initialized with non-noexcept constructor */
+    +e3712
+    +elib(3712)
+    -append(3712,[AUTOSAR17 Rule A15-2-1])
+
+    /* 3912 - non-noexcept constructor used in constexpr function */
+    +e3912
+    +elib(3912)
+    -append(3912,[AUTOSAR17 Rule A15-2-1])
+
+/* Rule A15-2-2 (required, implementation, partially automated) */
+/* If a constructor is not noexcept and the constructor cannot finish object initialization, then it shall deallocate the object's resources and it shall throw an exception. */
+
+    /* not currently supported */
+
+/* Rule M15-3-1 (required, implementation, automated) */
+/* Exceptions shall be raised only after start-up and before termination. */
+
+    /* not currently supported */
+
+/* Rule A15-3-1 (advisory, implementation, automated) */
+/* Unchecked exceptions should be handled only in main or thread's main functions. */
+
+    /* not currently supported */
+
+/* Rule A15-3-2 (required, implementation, non-automated) */
+/* If a function throws a checked exception, it shall be handled when meaningful actions can be taken, otherwise it shall be propagated. */
+
+    /* not statically checkable */
+
+/* Rule A15-3-3 (required, implementation, automated) */
+/* There shall be at least one exception handler to catch all otherwise unhandled exceptions. */
+
+    /* not currently supported */
+
+/* Rule A15-3-4 (required, implementation, non-automated) */
+/* Catch-all (ellipsis and std::exception) handlers shall be used only in (a) main, (b) task main functions, (c) in functions that are supposed to isolate independent components and (d) when calling third-party code that uses exceptions not according to AUTOSAR C++14 guidelines. */
+
+    /* not statically checkable */
+
+/* Rule M15-3-3 (required, implementation, automated) */
+/* Handlers of a function-try-block implementation of a class constructor or destructor shall not reference non-static members from this class or its bases. */
+
+    /* 3433 - constructor or destructor function-try-block handler referenced non-static member */
+    +e3433
+    +elib(3433)
+    -append(3433,[AUTOSAR17 Rule M15-3-3])
+
+/* Rule M15-3-4 (required, implementation, automated) */
+/* Each exception explicitly thrown in the code shall have a handler of a compatible type in all call paths that could lead to that point. */
+
+    /* not currently supported */
+
+/* Rule A15-3-5 (required, implementation, automated) */
+/* A class type exception shall be caught by reference or const reference. */
+
+    /* 1752 - catch parameter is not a reference */
+    +e1752
+    +elib(1752)
+    -append(1752,[AUTOSAR17 Rule A15-3-5])
+
+/* Rule M15-3-6 (required, implementation, automated) */
+/* Where multiple handlers are provided in a single try-catch statement or function-try-block for a derived class and some or all of its bases, the handlers shall be ordered most-derived to base class. */
+
+    /* 1775 - catch block does not catch any declared exceptions */
+    +e1775
+    +elib(1775)
+    -append(1775,[AUTOSAR17 Rule M15-3-6])
+
+/* Rule M15-3-7 (required, implementation, automated) */
+/* Where multiple handlers are provided in a single try-catch statement or function-try-block, any ellipsis (catch-all) handler shall occur last. */
+
+    /* 1127 - catch handler after catch(...) */
+    +e1127
+    +elib(1127)
+    -append(1127,[AUTOSAR17 Rule M15-3-7])
+
+/* Rule A15-4-1 (required, implementation, automated) */
+/* Dynamic exception-specification shall not be used. */
+
+    /* 1906 - exception specification for function */
+    +e1906
+    +elib(1906)
+    -append(1906,[AUTOSAR17 Rule A15-4-1])
+
+/* Rule A15-4-2 (required, implementation, automated) */
+/* If a function is declared to be noexcept, noexcept(true) or noexcept(<true condition>), then it shall not exit with an exception. */
+
+    /* not currently supported */
+
+/* Rule A15-4-3 (required, implementation, automated) */
+/* Function's noexcept specification shall be either identical or more restrictive across all translation units and all overriders. */
+
+    /* 1548 - exception specification in declaration does not match previous declaration */
+    +e1548
+    +elib(1548)
+    -append(1548,[AUTOSAR17 Rule A15-4-3])
+
+    /* 1562 - virtual overrider exception specification is not subset of overriden */
+    +e1562
+    +elib(1562)
+    -append(1562,[AUTOSAR17 Rule A15-4-3])
+
+    /* 3548 - mismatched noexcept specification */
+    +e3548
+    +elib(3548)
+    -append(3548,[AUTOSAR17 Rule A15-4-3])
+
+/* Rule A15-4-4 (required, implementation, automated) */
+/* A declaration of non-throwing function shall contain noexcept specification. */
+
+    /* not currently supported */
+
+/* Rule A15-4-5 (required, implementation, automated) */
+/* Checked exceptions that could be thrown from a function shall be specified together with the function declaration using the "@throw ExceptionName description" syntax, and they shall be identical in all function declarations and for all its overriders. */
+
+    /* not currently supported */
+
+/* Rule A15-4-6 (advisory, implementation, automated) */
+/* Unchecked exceptions should not be specified together with a function declaration. */
+
+    /* not currently supported */
+
+/* Rule A15-5-1 (required, implementation, automated) */
+/* A class destructor, "delete" operators, move constructor, move assignment operator and "swap" function shall not exit with an exception. They shall be all specified as "noexcept". */
+
+    /* 9470 - is not noexcept */
+    +e9470
+    +elib(9470)
+    -append(9470,[AUTOSAR17 Rule A15-5-1])
+
+/* Rule A15-5-2 (required, implementation, partially automated) */
+/* Program shall not be abruptly terminated. In particular, an implicit or explicit invocation of std::abort(), std::quick_exit(), std::_Exit(), std::terminate() shall not be done. */
+
+    /* 9156 - rethrow outside of catch block will call std::terminate if no
+              exception is being handled */
+    +e9156
+    +elib(9156)
+    -append(9156,[AUTOSAR17 Rule A15-5-2])
+
+    /* 586 - type is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,abort)
+    -append(586(abort),[AUTOSAR17 Rule A15-5-2])
+    -deprecate(function,quick_exit)
+    -append(586(quick_exit),[AUTOSAR17 Rule A15-5-2])
+    -deprecate(function,_Exit)
+    -append(586(_Exit),[AUTOSAR17 Rule A15-5-2])
+    -deprecate(function,terminate)
+    -append(586(terminate),[AUTOSAR17 Rule A15-5-2])
+
+    -deprecate(function,std::abort)
+    -append(586(std::abort),[AUTOSAR17 Rule A15-5-2])
+    -deprecate(function,std::quick_exit)
+    -append(586(std::quick_exit),[AUTOSAR17 Rule A15-5-2])
+    -deprecate(function,std::_Exit)
+    -append(586(std::_Exit),[AUTOSAR17 Rule A15-5-2])
+    -deprecate(function,std::terminate)
+    -append(586(std::terminate),[AUTOSAR17 Rule A15-5-2])
+
+/* Rule A15-5-3 (required, implementation, automated) */
+/* The std::terminate() function shall not be called implicitly. */
+
+    /* 9156 - rethrow outside of catch block will call std::terminate if no exception is being handled */
+    +e9156
+    +elib(9156)
+    -append(9156,[AUTOSAR17 Rule A15-5-3])
+
+/* Rule A16-0-1 (required, implementation, automated) */
+/* The pre-processor shall only be used for unconditional and conditional file inclusion and include guards, and using the following directives: (1) #ifndef, (2) #ifdef, (3) #if, (4) #if defined, (5) #elif, (6) #else, (7) #define, (8) #endif, (9) #include. */
+
+    /* 9021 - use of '#undef' is discouraged */
+    +e9021
+    +elib(9021)
+    -append(9021,[AUTOSAR17 Rule A16-0-1])
+
+    /* 9026 - function-like macro defined */
+    +e9026
+    +elib(9026)
+    -append(9026,[AUTOSAR17 Rule A16-0-1])
+
+    /* 586 - preprocessor directive is deprecated */
+    +e586
+    +elib(586)
+
+    /* 886 - preprocessor directive encountered in conditionally excluded region is deprecated. */
+    +e886
+    +elib(886)
+
+    -deprecate(ppw,pragma)
+    -append(586(pragma),[AUTOSAR17 Rule A16-0-1])
+    -append(886(pragma),[AUTOSAR17 Rule A16-0-1])
+    -deprecate(ppw,error)
+    -append(586(error),[AUTOSAR17 Rule A16-0-1])
+    -append(886(error),[AUTOSAR17 Rule A16-0-1])
+    -deprecate(ppw,line)
+    -append(586(line),[AUTOSAR17 Rule A16-0-1])
+    -append(886(line),[AUTOSAR17 Rule A16-0-1])
+    /* Deprecate the null directive */
+    -deprecate(ppw,"")
+    -append(586(""),[AUTOSAR17 Rule A16-0-1])
+    -append(886(""),[AUTOSAR17 Rule A16-0-1])
+
+/* Rule M16-0-1 (required, implementation, automated) */
+/* #include directives in a file shall only be preceded by other pre-processor directives or comments. */
+
+    /* 9019 - declaration of 'Symbol' before #include */
+    +e9019
+    +elib(9019)
+    -append(9019,[AUTOSAR17 Rule M16-0-1])
+
+/* Rule M16-0-2 (required, implementation, automated) */
+/* Macros shall only be #define'd or #undef'd in the global namespace. */
+
+    /* 9158 - #define used within block scope */
+    +e9158
+    +elib(9158)
+    -append(9158,[AUTOSAR17 Rule M16-0-2])
+
+    /* 9159 - #undef used within block scope */
+    +e9159
+    +elib(9159)
+    -append(9159,[AUTOSAR17 Rule M16-0-2])
+
+/* Rule M16-0-5 (required, implementation, automated) */
+/* Arguments to a function-like macro shall not contain tokens that look like pre-processing directives. */
+
+    /* 436 - preprocessor directive in invocation of macro */
+    +e436
+    +elib(436)
+    -append(436,[AUTOSAR17 Rule M16-0-5])
+
+/* Rule M16-0-6 (required, implementation, automated) */
+/* In the definition of a function-like macro, each instance of a parameter shall be enclosed in parentheses, unless it is used as the operand of # or ##. */
+
+    /* 9022 - unparenthesized macro parameter in definition of macro */
+    +e9022
+    +elib(9022)
+    -append(9022,[AUTOSAR17 Rule M16-0-6])
+
+/* Rule M16-0-7 (required, implementation, automated) */
+/* Undefined macro identifiers shall not be used in #if or #elif pre-processor directives, except as operands to the defined operator. */
+
+    /* 553 - undefined preprocessor variable assumed to be 0 */
+    +e553
+    +elib(553)
+    -append(553,[AUTOSAR17 Rule M16-0-7])
+
+/* Rule M16-0-8 (required, implementation, automated) */
+/* If the # token appears as the first token on a line, then it shall be immediately followed by a pre-processing token. */
+
+    /* 16 - unknown preprocessor directive */
+    +e16
+    +elib(16)
+    -append(16,[AUTOSAR17 Rule M16-0-8])
+
+    /* 544 - preprocessor directive not followed by EOL */
+    +e544
+    +elib(544)
+    -append(544,[AUTOSAR17 Rule M16-0-8])
+
+    /* 9160 - unknown preprocessor directive in conditionally excluded region */
+    +e9160
+    +elib(9160)
+    -append(9160,[AUTOSAR17 Rule M16-0-8])
+
+/* Rule M16-1-1 (required, implementation, automated) */
+/* The defined pre-processor operator shall only be used in one of the two standard forms. */
+
+    /* 491 - non-standard use of 'defined' preprocessor operator */
+    +e491
+    +elib(491)
+    -append(491,[AUTOSAR17 Rule M16-1-1])
+
+/* Rule M16-1-2 (required, implementation, automated) */
+/* All #else, #elif and #endif pre-processor directives shall reside in the same file as the #if or #ifdef directive to which they are related. */
+
+    /* 8 - unclosed #if */
+    +e8
+    +elib(8)
+    -append(8,[AUTOSAR17 Rule M16-1-2])
+
+/* Rule M16-2-3 (required, implementation, automated) */
+/* Include guards shall be provided. */
+
+    /* 967 - header file does not have a standard include guard */
+    +e967
+    +elib(967)
+    -append(967,[AUTOSAR17 Rule M16-2-3])
+
+/* Rule A16-2-1 (required, implementation, automated) */
+/* The ', ", / *, / /, \ characters shall not occur in a header file name or in #include directive. */
+
+    /* 9020 - header file name with non-standard character */
+    +e9020
+    -append(9020,[AUTOSAR17 Rule A16-2-1])
+
+/* Rule A16-2-2 (required, implementation, automated) */
+/* There shall be no unused include directives. */
+
+    /* not currently supported */
+
+/* Rule A16-2-3 (required, implementation, non-automated) */
+/* All used include directives shall be explicitly stated. */
+
+    /* not statically checkable */
+
+/* Rule M16-3-1 (required, implementation, automated) */
+/* There shall be at most one occurrence of the # or ## operators in a single macro definition. */
+
+    /* 9023 - multiple use of stringize/pasting operators in definition of macro */
+    +e9023
+    +elib(9023)
+    -append(9023,[AUTOSAR17 Rule M16-3-1])
+
+/* Rule M16-3-2 (advisory, implementation, automated) */
+/* The # and ## operators should not be used. */
+
+    /* 9024 - pasting/stringize operator used in definition of macro */
+    +e9024
+    +elib(9024)
+    -append(9024,[AUTOSAR17 Rule M16-3-2])
+
+/* Rule A16-6-1 (required, implementation, automated) */
+/* #error directive shall not be used. */
+
+    /* 586 - preprocessor directive is deprecated */
+    +e586
+    +elib(586)
+
+    /* 886 - preprocessor directive encountered in conditionally excluded region is deprecated. */
+    +e886
+    +elib(886)
+
+    -deprecate(ppw,error)
+    -append(586(error),[AUTOSAR17 Rule A16-6-1])
+    -append(886(error),[AUTOSAR17 Rule A16-6-1])
+
+/* Rule A16-7-1 (required, implementation, automated) */
+/* The #pragma directive shall not be used. */
+
+    /* 586 - preprocessor directive is deprecated */
+    +e586
+    +elib(586)
+
+    /* 886 - preprocessor directive encountered in conditionally excluded region is deprecated. */
+    +e886
+    +elib(886)
+
+    -deprecate(ppw,pragma)
+    -append(586(pragma),[AUTOSAR17 Rule A16-7-1])
+    -append(886(pragma),[AUTOSAR17 Rule A16-7-1])
+
+/* Rule A17-0-1 (required, implementation, automated) */
+/* Reserved identifiers, macros and functions in the C++ standard library shall not be defined, redefined or undefined. */
+
+    /* 9052 - macro defined with the same name as a C++ keyword */
+    +e9052
+    +elib(9052)
+    -append(9052,[AUTOSAR17 Rule A17-0-1])
+
+    /* 9071 - defined macro is reserved to the compiler */
+    +e9071
+    +elib(9071)
+    -append(9071,[AUTOSAR17 Rule A17-0-1])
+
+/* Rule M17-0-2 (required, implementation, automated) */
+/* The names of standard library macros and objects shall not be reused. */
+
+    /* 9071 - defined macro is reserved to the compiler */
+    +e9071
+    +elib(9071)
+    -append(9071,[AUTOSAR17 Rule M17-0-2])
+
+    /* 9093 - the name is reserved to the compiler */
+    +e9093
+    +elib(9093)
+    -append(9093,[AUTOSAR17 Rule M17-0-2])
+
+/* Rule M17-0-3 (required, implementation, automated) */
+/* The names of standard library functions shall not be overridden. */
+
+    /* not currently supported */
+
+/* Rule M17-0-5 (required, implementation, automated) */
+/* The setjmp macro and the longjmp function shall not be used. */
+
+    /* 586 - symbol is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,longjmp)
+    -append(586(longjmp),[AUTOSAR17 Rule M17-0-5])
+    -deprecate(function,std::longjmp)
+    -append(586(std::longjmp),[AUTOSAR17 Rule M17-0-5])
+    -deprecate(macro,setjmp)
+    -append(586(setjmp),[AUTOSAR17 Rule M17-0-5])
+
+/* Rule A17-1-1 (required, implementation, non-automated) */
+/* Use of the C Standard Library shall be encapsulated and isolated. */
+
+    /* not statically checkable */
+
+/* Rule A18-0-1 (required, implementation, automated) */
+/* The C library facilities shall only be accessed through C++ library headers. */
+
+    /* 829 - a +headerwarn option was previously issued for header */
+    +e829
+    +elib(829)
+
+    +headerwarn(time.h)
+    +headerwarn(limits.h)
+    +headerwarn(float.h)
+    +headerwarn(stddef.h)
+    +headerwarn(errno.h)
+    +headerwarn(locale.h)
+    +headerwarn(stdio.h)
+    +headerwarn(ctype.h)
+    +headerwarn(string.h)
+    +headerwarn(math.h)
+    +headerwarn(stdlib.h)
+    +headerwarn(assert.h)
+    +headerwarn(stdarg.h)
+    +headerwarn(setjmp.h)
+    +headerwarn(signal.h)
+
+    -append(829(time.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(limits.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(float.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(stddef.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(errno.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(locale.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(stdio.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(ctype.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(string.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(math.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(stdlib.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(assert.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(stdarg.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(setjmp.h),[AUTOSAR17 Rule A18-0-1])
+    -append(829(signal.h),[AUTOSAR17 Rule A18-0-1])
+
+/* Rule A18-0-2 (required, implementation, automated) */
+/* The library functions atof, atoi and atol from library <cstdlib> shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,atof)
+    -append(586(atof),[AUTOSAR17 Rule A18-0-2])
+    -deprecate(function,atoi)
+    -append(586(atoi),[AUTOSAR17 Rule A18-0-2])
+    -deprecate(function,atol)
+    -append(586(atol),[AUTOSAR17 Rule A18-0-2])
+
+    -deprecate(function,std::atof)
+    -append(586(std::atof),[AUTOSAR17 Rule A18-0-2])
+    -deprecate(function,std::atoi)
+    -append(586(std::atoi),[AUTOSAR17 Rule A18-0-2])
+    -deprecate(function,std::atol)
+    -append(586(std::atol),[AUTOSAR17 Rule A18-0-2])
+
+/* Rule M18-0-3 (required, implementation, automated) */
+/* The library functions abort, exit, getenv and system from library <cstdlib> shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,abort)
+    -append(586(abort),[AUTOSAR17 Rule M18-0-3])
+    -deprecate(function,exit)
+    -append(586(exit),[AUTOSAR17 Rule M18-0-3])
+    -deprecate(function,getenv)
+    -append(586(getenv),[AUTOSAR17 Rule M18-0-3])
+    -deprecate(function,system)
+    -append(586(system),[AUTOSAR17 Rule M18-0-3])
+
+    -deprecate(function,std::abort)
+    -append(586(std::abort),[AUTOSAR17 Rule M18-0-3])
+    -deprecate(function,std::exit)
+    -append(586(std::exit),[AUTOSAR17 Rule M18-0-3])
+    -deprecate(function,std::getenv)
+    -append(586(std::getenv),[AUTOSAR17 Rule M18-0-3])
+    -deprecate(function,std::system)
+    -append(586(std::system),[AUTOSAR17 Rule M18-0-3])
+
+/* Rule M18-0-4 (required, implementation, automated) */
+/* The time handling functions of library <ctime> shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,wcsftime)
+    -append(586(wcsftime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,clock)
+    -append(586(clock),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,difftime)
+    -append(586(difftime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,mktime)
+    -append(586(mktime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,time)
+    -append(586(time),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,asctime)
+    -append(586(asctime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,ctime)
+    -append(586(ctime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,gmtime)
+    -append(586(gmtime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,localtime)
+    -append(586(localtime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,strftime)
+    -append(586(strftime),[AUTOSAR17 Rule M18-0-4])
+
+    -deprecate(function,std::wcsftime)
+    -append(586(std::wcsftime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::clock)
+    -append(586(std::clock),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::difftime)
+    -append(586(std::difftime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::mktime)
+    -append(586(std::mktime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::time)
+    -append(586(std::time),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::asctime)
+    -append(586(std::asctime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::ctime)
+    -append(586(std::ctime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::gmtime)
+    -append(586(std::gmtime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::localtime)
+    -append(586(std::localtime),[AUTOSAR17 Rule M18-0-4])
+    -deprecate(function,std::strftime)
+    -append(586(std::strftime),[AUTOSAR17 Rule M18-0-4])
+
+/* Rule M18-0-5 (required, implementation, automated) */
+/* The unbounded functions of library <cstring> shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,strcpy)
+    -append(586(strcpy),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strcmp)
+    -append(586(strcmp),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strcat)
+    -append(586(strcat),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strchr)
+    -append(586(strchr),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strspn)
+    -append(586(strspn),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strcspn)
+    -append(586(strcspn),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strpbrk)
+    -append(586(strpbrk),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strrchr)
+    -append(586(strrchr),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strstr)
+    -append(586(strstr),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strtok)
+    -append(586(strtok),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,strlen)
+    -append(586(strlen),[AUTOSAR17 Rule M18-0-5])
+
+    -deprecate(function,std::strcpy)
+    -append(586(std::strcpy),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strcmp)
+    -append(586(std::strcmp),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strcat)
+    -append(586(std::strcat),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strchr)
+    -append(586(std::strchr),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strspn)
+    -append(586(std::strspn),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strcspn)
+    -append(586(std::strcspn),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strpbrk)
+    -append(586(std::strpbrk),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strrchr)
+    -append(586(std::strrchr),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strstr)
+    -append(586(std::strstr),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strtok)
+    -append(586(std::strtok),[AUTOSAR17 Rule M18-0-5])
+    -deprecate(function,std::strlen)
+    -append(586(std::strlen),[AUTOSAR17 Rule M18-0-5])
+
+/* Rule A18-0-3 (required, implementation, automated) */
+/* The library <clocale> (locale.h) and the setlocale function shall not be used. */
+
+    /* 829 - a +headerwarn option was previously issued for header */
+    +e829
+    +elib(829)
+
+    +headerwarn(locale.h)
+    +headerwarn(clocale)
+
+    -append(829(locale.h),[AUTOSAR17 Rule A18-0-3])
+    -append(829(clocale),[AUTOSAR17 Rule A18-0-3])
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,setlocale)
+    -append(586(setlocale),[AUTOSAR17 Rule A18-0-3])
+    -deprecate(function,std::setlocale)
+    -append(586(std::setlocale),[AUTOSAR17 Rule A18-0-3])
+
+/* Rule A18-1-1 (advisory, implementation, automated) */
+/* C-style arrays should not be used. */
+
+    /* 9436 - symbol has array type */
+    +equery(9436,"!msgSymbolParam(1).VarDecl:{isStaticDataMember && isConstexpr}")
+    +elib(9436)
+    -append(9436,[AUTOSAR17 Rule A18-1-1])
+
+/* Rule A18-1-2 (required, implementation, automated) */
+/* The std::vector<bool> shall not be used. */
+
+    /* 586 - type is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(basetype,std::vector<bool>)
+    -append(586(std::vector<bool>),[AUTOSAR17 Rule A18-1-2])
+
+/* Rule A18-1-3 (required, implementation, automated) */
+/* The std::auto_ptr shall not be used. */
+
+    /* 586 - type is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(basetype,std::auto_ptr)
+    -append(586(std::auto_ptr),[AUTOSAR17 Rule A18-1-3])
+
+/* Rule A18-1-4 (required, implementation, automated) */
+/* The std::shared_ptr shall not refer to an array type. */
+
+    /* not currently supported */
+
+/* Rule A18-1-5 (required, implementation, automated) */
+/* The std::unique_ptr shall not be passed to a function by const reference. */
+
+    /* not currently supported */
+
+/* Rule M18-2-1 (required, implementation, automated) */
+/* The macro offsetof shall not be used. */
+
+    /* 586 - macro is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(macro,offsetof)
+    -append(586(offsetof),[AUTOSAR17 Rule M18-2-1])
+
+/* Rule A18-5-1 (required, implementation, automated) */
+/* Functions malloc, calloc, realloc and free shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,calloc)
+    -append(586(calloc),[AUTOSAR17 Rule A18-5-1])
+    -deprecate(function,malloc)
+    -append(586(malloc),[AUTOSAR17 Rule A18-5-1])
+    -deprecate(function,realloc)
+    -append(586(realloc),[AUTOSAR17 Rule A18-5-1])
+    -deprecate(function,free)
+    -append(586(free),[AUTOSAR17 Rule A18-5-1])
+
+    -deprecate(function,std::calloc)
+    -append(586(std::calloc),[AUTOSAR17 Rule A18-5-1])
+    -deprecate(function,std::malloc)
+    -append(586(std::malloc),[AUTOSAR17 Rule A18-5-1])
+    -deprecate(function,std::realloc)
+    -append(586(std::realloc),[AUTOSAR17 Rule A18-5-1])
+    -deprecate(function,std::free)
+    -append(586(std::free),[AUTOSAR17 Rule A18-5-1])
+
+/* Rule A18-5-2 (required, implementation, partially automated) */
+/* Operators new and delete shall not be called explicitly. */
+
+    /* not currently supported */
+
+/* Rule A18-5-3 (required, implementation, automated) */
+/* The form of delete operator shall match the form of new operator used to allocate the memory. */
+
+    /* 424 - delete/delete[]/free is not appropriate for deallocating */
+    +e424
+    +elib(424)
+    -append(424,[AUTOSAR17 Rule A18-5-3])
+
+/* Rule A18-5-4 (required, implementation, automated) */
+/* If a project has sized or unsized version of operator "delete" globally defined, then both sized and unsized versions shall be defined. */
+
+    +fzd   /* Enable sized deallocations */
+
+    /* 3904 - both sized and unsized global operator delete not present */
+    +e3904
+    +elib(3904)
+    -append(3904,[AUTOSAR17 Rule A18-5-4])
+
+/* Rule A18-5-5 (required, implementation, partially automated) */
+/* Memory management functions shall ensure the following: (a) deterministic behavior resulting with the existence of worst-case execution time, (b) avoiding memory fragmentation, (c) avoid running out of memory, (d) avoiding mismatched allocations or deallocations, (e) no dependence on non-deterministic calls to kernel. */
+
+    /* not statically checkable */
+
+/* Rule A18-5-6 (required, implementation, non-automated) */
+/* An analysis shall be performed to analyze the failure modes of dynamic memory management. In particular, the following failure modes shall be analyzed: (a) non-deterministic behavior resulting with nonexistence of worst-case execution time, (b) memory fragmentation, (c) running out of memory, (d) mismatched allocations and deallocations, (e) dependence on non-deterministic calls to kernel. */
+
+    /* not statically checkable */
+
+/* Rule A18-5-7 (required, implementation, non-automated) */
+/* If non-realtime implementation of dynamic memory management functions is used in the project, then memory shall only be allocated and deallocated during non-realtime program phases. */
+
+    /* not statically checkable */
+
+/* Rule M18-7-1 (required, implementation, automated) */
+/* The signal handling facilities of <csignal> shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,signal)
+    -append(586(signal),[AUTOSAR17 Rule M18-7-1])
+    -deprecate(function,raise)
+    -append(586(raise),[AUTOSAR17 Rule M18-7-1])
+
+    -deprecate(function,std::signal)
+    -append(586(std::signal),[AUTOSAR17 Rule M18-7-1])
+    -deprecate(function,std::raise)
+    -append(586(std::raise),[AUTOSAR17 Rule M18-7-1])
+
+/* Rule A18-9-1 (required, implementation, automated) */
+/* The std::bind shall not be used. */
+
+    /* 586 - function is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,std::bind)
+    -append(586(std::bind),[AUTOSAR17 Rule A18-9-1])
+
+/* Rule A18-9-2 (required, implementation, automated) */
+/* Forwarding values to other functions shall be done via: (1) std::move if the value is an rvalue reference, (2) std::forward if the value is forwarding reference. */
+
+    /* not currently supported */
+
+/* Rule A18-9-3 (required, implementation, automated) */
+/* The std::move shall not be used on objects declared const or const&. */
+
+    /* 3711 - std::move of const-qualified argument */
+    +e3711
+    +elib(3711)
+    -append(3711,[AUTOSAR17 Rule A18-9-3])
+
+/* Rule A18-9-4 (required, implementation, automated) */
+/* An argument to std::forward shall not be subsequently used. */
+
+    /* 3905 - use after std::forward */
+    +e3905
+    +elib(3905)
+    -append(3905,[AUTOSAR17 Rule A18-9-4])
+
+/* Rule M19-3-1 (required, implementation, automated) */
+/* The error indicator errno shall not be used. */
+
+    /* 586 - variable is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(variable,errno)
+    -append(586(errno),[AUTOSAR17 Rule M19-3-1])
+
+/* Rule A23-0-1 (required, implementation, automated) */
+/* An iterator shall not be implicitly converted to const_iterator. */
+
+    /* not currently supported */
+
+/* Rule M27-0-1 (required, implementation, automated) */
+/* The stream input/output library <cstdio> shall not be used. */
+
+    /* 586 - variable is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function,clearerr)
+    -append(586(clearerr),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fclose)
+    -append(586(fclose),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,feof)
+    -append(586(feof),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,ferror)
+    -append(586(ferror),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fflush)
+    -append(586(fflush),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fgetc)
+    -append(586(fgetc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fgetpos)
+    -append(586(fgetpos),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fgets)
+    -append(586(fgets),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fgetwc)
+    -append(586(fgetwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fgetws)
+    -append(586(fgetws),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fopen)
+    -append(586(fopen),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fprintf)
+    -append(586(fprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fputc)
+    -append(586(fputc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fputs)
+    -append(586(fputs),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fputwc)
+    -append(586(fputwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fputws)
+    -append(586(fputws),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fread)
+    -append(586(fread),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fscanf)
+    -append(586(fscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fseek)
+    -append(586(fseek),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fsetpos)
+    -append(586(fsetpos),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,freopen)
+    -append(586(freopen),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,ftell)
+    -append(586(ftell),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fwide)
+    -append(586(fwide),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fwprintf)
+    -append(586(fwprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fwrite)
+    -append(586(fwrite),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,fwscanf)
+    -append(586(fwscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,getc)
+    -append(586(getc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,getchar)
+    -append(586(getchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,gets)
+    -append(586(gets),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,getwc)
+    -append(586(getwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,getwchar)
+    -append(586(getwchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,perror)
+    -append(586(perror),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,printf)
+    -append(586(printf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,putc)
+    -append(586(putc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,putchar)
+    -append(586(putchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,puts)
+    -append(586(puts),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,putwc)
+    -append(586(putwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,putwchar)
+    -append(586(putwchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,remove)
+    -append(586(remove),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,rename)
+    -append(586(rename),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,rewind)
+    -append(586(rewind),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,scanf)
+    -append(586(scanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,setbuf)
+    -append(586(setbuf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,setvbuf)
+    -append(586(setvbuf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,snprintf)
+    -append(586(snprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,sprintf)
+    -append(586(sprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,sscanf)
+    -append(586(sscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,swprintf)
+    -append(586(swprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,swscanf)
+    -append(586(swscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,tmpfile)
+    -append(586(tmpfile),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,tmpnam)
+    -append(586(tmpnam),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,ungetc)
+    -append(586(ungetc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,ungetwc)
+    -append(586(ungetwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vfprintf)
+    -append(586(vfprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vfscanf)
+    -append(586(vfscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vfwprintf)
+    -append(586(vfwprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vfwscanf)
+    -append(586(vfwscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vprintf)
+    -append(586(vprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vscanf)
+    -append(586(vscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vsnprintf)
+    -append(586(vsnprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vsprintf)
+    -append(586(vsprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vsscanf)
+    -append(586(vsscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vswprintf)
+    -append(586(vswprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vswscanf)
+    -append(586(vswscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vwprintf)
+    -append(586(vwprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,vwscanf)
+    -append(586(vwscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,wprintf)
+    -append(586(wprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,wscanf)
+    -append(586(wscanf),[AUTOSAR17 Rule M27-0-1])
+
+    -deprecate(function,std::clearerr)
+    -append(586(std::clearerr),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fclose)
+    -append(586(std::fclose),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::feof)
+    -append(586(std::feof),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::ferror)
+    -append(586(std::ferror),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fflush)
+    -append(586(std::fflush),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fgetc)
+    -append(586(std::fgetc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fgetpos)
+    -append(586(std::fgetpos),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fgets)
+    -append(586(std::fgets),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fgetwc)
+    -append(586(std::fgetwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fgetws)
+    -append(586(std::fgetws),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fopen)
+    -append(586(std::fopen),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fprintf)
+    -append(586(std::fprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fputc)
+    -append(586(std::fputc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fputs)
+    -append(586(std::fputs),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fputwc)
+    -append(586(std::fputwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fputws)
+    -append(586(std::fputws),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fread)
+    -append(586(std::fread),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fscanf)
+    -append(586(std::fscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fseek)
+    -append(586(std::fseek),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fsetpos)
+    -append(586(std::fsetpos),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::freopen)
+    -append(586(std::freopen),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::ftell)
+    -append(586(std::ftell),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fwide)
+    -append(586(std::fwide),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fwprintf)
+    -append(586(std::fwprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fwrite)
+    -append(586(std::fwrite),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::fwscanf)
+    -append(586(std::fwscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::getc)
+    -append(586(std::getc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::getchar)
+    -append(586(std::getchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::gets)
+    -append(586(std::gets),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::getwc)
+    -append(586(std::getwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::getwchar)
+    -append(586(std::getwchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::perror)
+    -append(586(std::perror),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::printf)
+    -append(586(std::printf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::putc)
+    -append(586(std::putc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::putchar)
+    -append(586(std::putchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::puts)
+    -append(586(std::puts),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::putwc)
+    -append(586(std::putwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::putwchar)
+    -append(586(std::putwchar),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::remove)
+    -append(586(std::remove),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::rename)
+    -append(586(std::rename),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::rewind)
+    -append(586(std::rewind),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::scanf)
+    -append(586(std::scanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::setbuf)
+    -append(586(std::setbuf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::setvbuf)
+    -append(586(std::setvbuf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::snprintf)
+    -append(586(std::snprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::sprintf)
+    -append(586(std::sprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::sscanf)
+    -append(586(std::sscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::swprintf)
+    -append(586(std::swprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::swscanf)
+    -append(586(std::swscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::tmpfile)
+    -append(586(std::tmpfile),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::tmpnam)
+    -append(586(std::tmpnam),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::ungetc)
+    -append(586(std::ungetc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::ungetwc)
+    -append(586(std::ungetwc),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vfprintf)
+    -append(586(std::vfprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vfscanf)
+    -append(586(std::vfscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vfwprintf)
+    -append(586(std::vfwprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vfwscanf)
+    -append(586(std::vfwscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vprintf)
+    -append(586(std::vprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vscanf)
+    -append(586(std::vscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vsnprintf)
+    -append(586(std::vsnprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vsprintf)
+    -append(586(std::vsprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vsscanf)
+    -append(586(std::vsscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vswprintf)
+    -append(586(std::vswprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vswscanf)
+    -append(586(std::vswscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vwprintf)
+    -append(586(std::vwprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::vwscanf)
+    -append(586(std::vwscanf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::wprintf)
+    -append(586(std::wprintf),[AUTOSAR17 Rule M27-0-1])
+    -deprecate(function,std::wscanf)
+    -append(586(std::wscanf),[AUTOSAR17 Rule M27-0-1])
+
+/* Rule A27-0-1 (required, implementation, non-automated) */
+/* Inputs from independent components shall be validated. */
+
+    /* not statically checkable */
+
+/* Rule A27-0-2 (required, implementation, automated) */
+/* A C-style string shall guarantee sufficient space for data and the null terminator. */
+
+    /* not currently supported */

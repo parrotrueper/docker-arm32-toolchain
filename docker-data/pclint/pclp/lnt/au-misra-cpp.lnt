@@ -1,0 +1,2363 @@
+// ---------------------------------------------------------------------------
+// Copyright Vector Informatik GmbH 2020. All rights reserved.
+//
+// This file is provided by Vector Informatik GmbH (https://www.vector.com) for
+// use with PC-lint Plus. Redistribution is permitted but any redistribution
+// must preserve this notice and, if the redistributed file has been modified,
+// provide notice that the file has been modified from the original.
+// ---------------------------------------------------------------------------
+
+// au-misra-cpp.lnt -- Author options - MISRA C++
+
+/*
+    This options file can be used to explicitly activate those
+    checks advocated by the Motor Industry Software Reliability
+    Association for C++ code.
+
+    You can use this file directly when analyzing your programs as in:
+
+    pclp au-misra-cpp.lnt files
+
+    Vector Informatik GmbH relies on the document, "MISRA C++:2008
+    Guidelines for the use of the C++ language in critical systems",
+    copyright 2008 by MIRA Limited, as the primary source for this
+    file. Vector Informatik GmbH makes no warranty as to the completeness
+    or applicability of this options file and reserves the right to
+    amend or alter the official contents of such at any time.
+
+    "MISRA" is a registered trademark of MIRA Limited, held on
+    behalf of the MISRA Consortium.
+
+    Headline text from "MISRA C++:2008 Guidelines for the use of the C++ language
+    in critical systems" is Copyright The MISRA Consortium Limited © 2008.
+
+ */
+
+/* version check */ -cond('%PCLP_NO_LNT_VERSION_CHECK%' != '1' && (%LINT_MAJOR_VERSION% != 2025 || %LINT_PATCH_LEVEL% != 1),
+    +fatal_error("This version of PC-lint Plus is not compatible with this
+                 configuration file. This configuration file is intended
+                 for PC-lint Plus 2025 SP1. It is recommended that the usage
+                 of a configuration file aligns with the intended version.
+                 To check the version of PC-lint Plus, use the -version option.")
+)
+
+/* Add an indication to message 900 that this file was employed */
+    -append(900,[MISRA C++])
+
+
+/* Rule 0-1-1    (req) *********************************/
+/* A project shall not contain unreachable code. */
+
+    /* 527 - statement is unreachable due to unconditional transfer of control */
+    +e527
+    +elib(527)
+    -append(527,[MISRA C++ Rule 0-1-1])
+
+    /* 681 - loop is likely not entered */
+    +e681
+    +elib(681)
+    -append(681,[MISRA C++ Rule 0-1-1])
+
+    /* 827 - loop can only be reached via goto due to unconditional transfer of
+            control */
+    +e827
+    +elib(827)
+    -append(827,[MISRA C++ Rule 0-1-1])
+
+    /* 685 - relational operator always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[MISRA C++ Rule 0-1-1])
+
+    /* 774 - boolean condition always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[MISRA C++ Rule 0-1-1])
+
+    /* 944 - left/right operand always evaluates to true/false */
+    +e944
+    +elib(944)
+    -append(944,[MISRA C++ Rule 0-1-1])
+
+/* Rule 0-1-2    (req) *********************************/
+/* A project shall not contain infeasible paths. */
+
+    /* 685 - relational operator always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[MISRA C++ Rule 0-1-2])
+
+    /* 774 - boolean condition always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[MISRA C++ Rule 0-1-2])
+
+    /* 827 - loop can only be reached via goto due to unconditional transfer of
+            control */
+    +e827
+    +elib(827)
+    -append(827,[MISRA C++ Rule 0-1-2])
+
+    /* 944 - left/right operand always evaluates to true/false */
+    +e944
+    +elib(944)
+    -append(944,[MISRA C++ Rule 0-1-2])
+
+/* Rule 0-1-3    (req) *********************************/
+/* A project shall not contain unused variables. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[MISRA C++ Rule 0-1-3])
+
+    /* 529 - local variable not subsequently referenced */
+    +e529
+    +elib(529)
+    -append(529,[MISRA C++ Rule 0-1-3])
+
+    /* 714 - external symbol was defined but not referenced */
+    +e714
+    +elib(714)
+    -append(714,[MISRA C++ Rule 0-1-3])
+
+    /* 752 - local declarator not referenced */
+    +e752
+    +elib(752)
+    -append(752,[MISRA C++ Rule 0-1-3])
+
+    /* 757 - global declarator not referenced */
+    +e757
+    +elib(757)
+    -append(757,[MISRA C++ Rule 0-1-3])
+
+    /* 1715 - static member symbol not referenced */
+    +e1715
+    +elib(1715)
+    -append(1715,[MISRA C++ Rule 0-1-3])
+
+/* Rule 0-1-4    (req) *********************************/
+/* A project shall not contain non-volatile POD variables having only one use. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[MISRA C++ Rule 0-1-4])
+
+    /* 529 - local variable not subsequently referenced */
+    +e529
+    +elib(529)
+    -append(529,[MISRA C++ Rule 0-1-4])
+
+    /* 550 - local variable not subsequently accessed */
+    +e550
+    +elib(550)
+    -append(550,[MISRA C++ Rule 0-1-4])
+
+    /* 551 - static variable not accessed */
+    +e551
+    +elib(551)
+    -append(551,[MISRA C++ Rule 0-1-4])
+
+    /* 552 - external variable not accessed */
+    +e552
+    +elib(552)
+    -append(552,[MISRA C++ Rule 0-1-4])
+
+/* Rule 0-1-5    (req) *********************************/
+/* A project shall not contain unused type declarations. */
+
+    /* 751 - local typedef not referenced */
+    +e751
+    +elib(751)
+    -append(751,[MISRA C++ Rule 0-1-5])
+
+    /* 753 - local tag not referenced */
+    +e753
+    +elib(753)
+    -append(753,[MISRA C++ Rule 0-1-5])
+
+    /* 756 - global typedef not referenced */
+    +e756
+    +elib(756)
+    -append(756,[MISRA C++ Rule 0-1-5])
+
+    /* 758 - global tag not referenced */
+    +e758
+    +elib(758)
+    -append(758,[MISRA C++ Rule 0-1-5])
+
+/* Rule 0-1-6    (req) *********************************/
+/* A project shall not contain instances of non-volatile variables being given values that are never subsequently used. */
+
+    /* 438 - last value assigned to symbol not used */
+    +e438
+    +elib(438)
+    -append(438,[MISRA C++ Rule 0-1-6])
+
+    /* 838 - previous value assigned to symbol not used */
+    +e838
+    +elib(838)
+    -append(838,[MISRA C++ Rule 0-1-6])
+
+/* Rule 0-1-7    (req) *********************************/
+/* The value returned by a function having a non-void return type that is not an overloaded operator shall always be used. */
+
+    /* 534 - ignoring return value of function */
+    +equery(534, not msgSymbolParam(1).FunctionDecl.isOverloadedOperator)
+    +elib(534)
+    -append(534,[MISRA C++ Rule 0-1-7])
+
+/* Rule 0-1-8    (req) *********************************/
+/* All functions with void return type shall have external side effect(s). */
+
+    /* 9175 - function has void return type and no external side-effects */
+    +e9175
+    +elib(9175)
+    -append(9175,[MISRA C++ Rule 0-1-8])
+
+/* Rule 0-1-9    (req) *********************************/
+/* There shall be no dead code. */
+
+    /* 438 - last value assigned to symbol not used */
+    +e438
+    +elib(438)
+    -append(438,[MISRA C++ Rule 0-1-9])
+
+    /* 587 - predicate can be pre-determined and always evaluates to true/false */
+    +e587
+    +elib(587)
+    -append(587,[MISRA C++ Rule 0-1-9])
+
+    /* 685 - relational operator always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[MISRA C++ Rule 0-1-9])
+
+    /* 774 - boolean condition always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[MISRA C++ Rule 0-1-9])
+
+    /* 838 - previous value assigned to symbol not used */
+    +e838
+    +elib(838)
+    -append(838,[MISRA C++ Rule 0-1-9])
+
+    /* 944 - left/right operand always evaluates to true/false */
+    +e944
+    +elib(944)
+    -append(944,[MISRA C++ Rule 0-1-9])
+
+    /* 948 - operator always evaluates to true/false */
+    +e948
+    +elib(948)
+    -append(948,[MISRA C++ Rule 0-1-9])
+
+/* Rule 0-1-10    (req) *********************************/
+/* Every defined function shall be called at least once. */
+
+    /* 528 - static symbol not referenced */
+    +e528
+    +elib(528)
+    -append(528,[MISRA C++ Rule 0-1-10])
+
+    /* 714 - external symbol was defined but not referenced */
+    +e714
+    +elib(714)
+    -append(714,[MISRA C++ Rule 0-1-10])
+
+    /*1714 - member function not referenced */
+    +e1714
+    +elib(1714)
+    -append(1714,[MISRA C++ Rule 0-1-10])
+
+    /* default constructor not referenced */
+    +e1914
+    +elib(1914)
+    -append(1914,[MISRA C++ Rule 0-1-10])
+
+/* Rule 0-1-11    (req) *********************************/
+/* There shall be no unused parameters (named or unnamed) in non-virtual functions. */
+
+    /* 715 - named parameter not subsequently referenced */
+    +e715
+    +elib(715)
+    -append(715(non-virtual),[MISRA C++ Rule 0-1-11])
+
+    /* 9215 - unnamed function parameter */
+    +e9215
+    +elib(9215)
+    -append(9215(non-virtual),[MISRA C++ Rule 0-1-11])
+
+/* Rule 0-1-12    (req) *********************************/
+/* There shall be no unused parameters (named or unnamed) in the set of parameters for a virtual function and all the functions that override it. */
+
+    /* 715 - named parameter not subsequently referenced */
+    +e715
+    +elib(715)
+    -append(715(virtual),[MISRA C++ Rule 0-1-12])
+
+    /* 9215 - unnamed function parameter */
+    +e9215
+    +elib(9215)
+    -append(9215(virtual),[MISRA C++ Rule 0-1-12])
+
+/* Rule 0-2-1    (req) *********************************/
+/* An object shall not be assigned to an overlapping object. */
+
+    /* 464 - buffer arguments in call to function overlap */
+    +e464
+    +elib(464)
+    -append(464,[MISRA C++ Rule 0-2-1])
+
+    /* 2507 - assignment between overlapping objects is not well defined */
+    +e2507
+    +elib(2507)
+    -append(2507,[MISRA C++ Rule 0-2-1])
+
+/* Rule 0-3-1    (doc) *********************************/
+/* Minimization of run-time failures shall be ensured by the use of at least one of: (a) static analysis tools/techniques; (b) dynamic analysis tools/techniques; (c) explicit coding of checks to handle run-time faults. */
+
+    /*  Static Analysis is provided by using PC-lint Plus */
+
+/* Rule 0-3-2   (req) *********************************/
+/* If a function generates error information, then that error information shall be tested. */
+
+    /* 534 - ignoring return value of function */
+    +equery(534, not msgSymbolParam(1).FunctionDecl.isOverloadedOperator)
+    +elib(534)
+    -append(534,[MISRA C++ Rule 0-3-2])
+
+/* Rule 0-4-1    (doc) *********************************/
+/* Use of scaled-integer or fixed-point arithmetic shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule 0-4-2    (doc) *********************************/
+/* Use of floating-point arithmetic shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule 0-4-3    (doc) *********************************/
+/* Floating-point implementations shall comply with a defined floating-point standard. */
+
+    /* not statically checkable */
+
+/* Rule 1-0-1    (req) *********************************/
+/* All code shall conform to ISO/IEC 14882:2003 "The C++ Standard Incorporating Technical Corrigendum 1". */
+
+    -std(c++2003) /* ensure ISO C++ 2003 compliance */
+
+/* Rule 1-0-2    (req) *********************************/
+/* Multiple compilers shall only be used if they have a common, defined interface. */
+
+    /* not statically checkable */
+
+/* Rule 1-0-3    (doc) *********************************/
+/* The implementation of integer division in the chosen compiler shall be determined and documented. */
+
+    /* not statically checkable */
+
+/* Rule 2-2-1    (doc) *********************************/
+/* The character set and the corresponding encoding shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule 2-3-1    (req) *********************************/
+/* Trigraphs shall not be used. */
+
+    -ftg            /* disable trigraph expansion */
+
+    /* 584 - trigraph sequence detected */
+    +e584
+    +elib(584)
+    -append(584,[MISRA C++ Rule 2-3-1])
+
+    /* 739 - trigraph sequence in string literal */
+    +e739
+    +elib(739)
+    -append(739,[MISRA C++ Rule 2-3-1])
+
+/* Rule 2-5-1    (adv) *********************************/
+/* Digraphs should not be used. */
+
+    /* 9102 - possible digraph sequence */
+    +e9102
+    +elib(9102)
+    -append(9102,[MISRA C++ Rule 2-5-1])
+
+/* Rule 2-7-1    (req) *********************************/
+/* The character sequence / * shall not be used within a C-style comment. */
+
+    -fnc            /* disable nested comments */
+
+    /* 602 - slash star within block comment */
+    +e602
+    +elib(602)
+    -append(602,[MISRA C++ Rule 2-7-1])
+
+/* Rule 2-7-2    (req) *********************************/
+/* Sections of code shall not be "commented out" using C-style comments. */
+
+    /* not statically checkable */
+
+/* Rule 2-7-3    (adv) *********************************/
+/* Sections of code should not be "commented out" using C++ comments. */
+
+    /* not statically checkable */
+
+/* Rule 2-10-1   (req) *********************************/
+/* Different identifiers shall be typographically unambiguous. */
+
+    /* not currently supported */
+
+/* Rule 2-10-2   (req) *********************************/
+/* Identifiers declared in an inner scope shall not hide an identifier declared in an outer scope. */
+
+    /* 578 - declaration hides symbol */
+    +e578
+    +elib(578)
+    -append(578,[MISRA C++ Rule 2-10-2])
+
+/* Rule 2-10-3   (req) *********************************/
+/* A typedef name (including qualification, if any) shall be a unique identifier. */
+
+    /* 9276 - typedef identifier is reused */
+    +e9276
+    +elib(9276)
+    -append(9276,[MISRA C++ Rule 2-10-3])
+
+    /* Reuses of identifiers will be reported for enum constants, template type parameters, non-type template parameters, and function parameters */
+    /* This is enabled under Rule 2-10-5 */
+    /* +misra_interpret(any, strict identifier uniqueness) */
+
+/* Rule 2-10-4   (req) *********************************/
+/* A class, union or enum name (including qualification, if any) shall be a unique identifier. */
+
+    /* 9275 - tag identifier is reused */
+    +e9275
+    +elib(9275)
+    -append(9275,[MISRA C++ Rule 2-10-4])
+
+    /* Reuses of identifiers will be reported for enum constants, template type parameters, non-type template parameters, and function parameters */
+    /* This is enabled under Rule 2-10-5 */
+    /* +misra_interpret(any, strict identifier uniqueness) */
+
+/* Rule 2-10-5   (adv) *********************************/
+/* The identifier name of a non-member object or function with static storage duration should not be reused. */
+
+    /* 9103 - identifier with static storage is reused */
+    +e9103
+    +elib(9103)
+    -append(9103,[MISRA C++ Rule 2-10-5])
+
+    /* Reuses of identifiers will be reported for enum constants, template type parameters, non-type template parameters, and function parameters */
+    +misra_interpret(any, strict identifier uniqueness)
+
+/* Rule 2-10-6   (req) *********************************/
+/* If an identifier refers to a type, it shall not also refer to an object or a function in the same scope. */
+
+    /* 18 - redefinition of symbol as different kind of symbol */
+    +e18
+    +elib(18)
+    -append(18,[MISRA C++ Rule 2-10-6])
+
+/* Rule 2-13-1   (req) *********************************/
+/* Only those escape sequences that are defined in ISO/IEC 14882:2003 shall be used. */
+
+    /* 606 - non-ANSI escape sequence */
+    +e606
+    +elib(606)
+    -append(606,[MISRA C++ Rule 2-13-1])
+
+/* Rule 2-13-2   (req) *********************************/
+/* Octal constants (other than zero) and octal escape sequences (other than "\0") shall not be used. */
+
+    /* 9001 - octal constant used */
+    +e9001
+    +elib(9001)
+    -append(9001,[MISRA C++ Rule 2-13-2])
+
+    /* 9104 - octal escape sequence used */
+    +e9104
+    +elib(9104)
+    -append(9104,[MISRA C++ Rule 2-13-2])
+
+/* Rule 2-13-3   (req) *********************************/
+/* A "U " suffix shall be applied to all octal or hexadecimal integer literals of unsigned type. */
+
+    /* 9105 - unsigned octal and hexadecimal literals require a 'U' suffix */
+    +e9105
+    +elib(9105)
+    -append(9105,[MISRA C++ Rule 2-13-3])
+
+/* Rule 2-13-4   (req) *********************************/
+/* Literal suffixes shall be upper case. */
+
+    /* 9106 - lower case literal suffix */
+    +e9106
+    +elib(9106)
+    -append(9106,[MISRA C++ Rule 2-13-4])
+
+/* Rule 2-13-5   (req) *********************************/
+/* Narrow and wide string literals shall not be concatenated. */
+
+    /* 707 - mixing narrow and wide string literals in concatenation */
+    +e707
+    +elib(707)
+    -append(707,[MISRA C++ Rule 2-13-5])
+
+/* Rule 3-1-1    (req) *********************************/
+/* It shall be possible to include any header file in multiple translation units without violating the One Definition Rule. */
+
+    /* 9107 - header cannot be included in more than one translation unit because
+              of the definition of symbol */
+    +e9107
+    +elib(9107)
+    -append(9107,[MISRA C++ Rule 3-1-1])
+
+/* Rule 3-1-2    (req) *********************************/
+/* Functions shall not be declared at block scope. */
+
+    /* 9108 - function declared at block scope */
+    +e9108
+    +elib(9108)
+    -append(9108,[MISRA C++ Rule 3-1-2])
+
+    /* 1798 - block scope declaration of function is taken to mean a member of an enclosing namespace but does not introduce a name */
+    +e1798
+    +elib(1798)
+    -append(1798,[MISRA C++ Rule 3-1-2])
+
+/* Rule 3-1-3    (req) *********************************/
+/* When an array is declared, its size shall either be stated explicitly or defined implicitly by initialization. */
+
+    /* 9067 - extern array declared without size or initializer */
+    +e9067
+    +elib(9067)
+    -append(9067,[MISRA C++ Rule 3-1-3])
+
+/* Rule 3-2-1    (req) *********************************/
+/* All declarations of an object or function shall have compatible types. */
+
+    /* 18 - redefinition of symbol as different kind of symbol */
+    +e18
+    +elib(18)
+    -append(18,[MISRA C++ Rule 3-2-1])
+
+    /* 31 - redefinition of symbol */
+    +e31
+    +elib(31)
+    -append(31,[MISRA C++ Rule 3-2-1])
+
+/* Rule 3-2-2    (req) *********************************/
+/* The One Definition Rule shall not be violated. */
+
+    /* 15 - symbol redeclared with different type */
+    +e15
+    +elib(15)
+    -append(15,[MISRA C++ Rule 3-2-2])
+
+    /* 31 - redefinition of symbol */
+    +e31
+    +elib(31)
+    -append(31,[MISRA C++ Rule 3-2-2])
+
+/* Rule 3-2-3    (req) *********************************/
+/* A type, object or function that is used in multiple translation units shall be declared in one and only one file. */
+
+    /* 9004 - object/function previously declared */
+    +e9004
+    +elib(9004)
+    -append(9004,[MISRA C++ Rule 3-2-3])
+
+/* Rule 3-2-4    (req) *********************************/
+/* An identifier with external linkage shall have exactly one definition. */
+
+    /* 2467 - multiple definitions of function */
+    +e2467
+    +elib(2467)
+    -append(2467,[MISRA C++ Rule 3-2-4])
+
+    /* 2469 - multiple definitions of variable */
+    +e2469
+    +elib(2469)
+    -append(2469,[MISRA C++ Rule 3-2-4])
+
+/* Rule 3-3-1    (req) *********************************/
+/* Objects or functions with external linkage shall be declared in a header file. */
+
+    /* 759 - header declaration for symbol could be moved from header to module */
+    +e759
+    +elib(759)
+    -append(759,[MISRA C++ Rule 3-3-1])
+
+    /* 765 - external symbol could be made static */
+    +e765
+    +elib(765)
+    -append(765,[MISRA C++ Rule 3-3-1])
+
+/* Rule 3-3-2    (req) *********************************/
+/* If a function has internal linkage then all re-declarations shall include the static storage class specifier. */
+
+    /* 401 - not previously declared static */
+    +e401
+    +elib(401)
+    -append(401,[MISRA C++ Rule 3-3-2])
+
+    /* 839 - storage class of symbol assumed static */
+    +e839
+    +elib(839)
+    -append(839,[MISRA C++ Rule 3-3-2])
+
+/* Rule 3-4-1    (req) *********************************/
+/* An identifier declared to be an object or type shall be defined in a block that minimizes its visibility. */
+
+    /* 9003 - could define global variable 'Symbol' within function */
+    +e9003
+    +elib(9003)
+    -append(9003,[MISRA C++ Rule 3-4-1])
+
+/* Rule 3-9-1    (req) *********************************/
+/* The types used for an object, a function return type, or a function parameter shall be token-for-token identical in all declarations and re-declarations. */
+
+    /* 9073 - parameter 'Integer' of function 'Symbol' has type alias name
+       difference with previous declaration ('Type' vs 'Type') */
+    +e9073
+    +elib(9073)
+    -append(9073,[MISRA C++ Rule 3-9-1])
+
+    /* 9094 - return type of function 'Symbol' has type alias name difference
+       with previous declaration ('Type' vs 'Type') */
+    +e9094
+    +elib(9094)
+    -append(9094,[MISRA C++ Rule 3-9-1])
+
+    /* 9168 - variable has type alias name difference with previous
+       declaration */
+    +e9168
+    +elib(9168)
+    -append(9168,[MISRA C++ Rule 3-9-1])
+
+/* Rule 3-9-2    (adv) *********************************/
+/* typedefs that indicate size and signedness should be used in place of the basic numerical types. */
+
+    /* 970 - use of modifier or type outside of a typedef */
+    +e970
+    +elib(970)
+    -append(970,[MISRA C++ Rule 3-9-2])
+    -estring(970,wchar_t)
+    -estring(970,bool)
+    -estring(970,_Bool)
+
+/* Rule 3-9-3    (req) *********************************/
+/* The underlying bit representations of floating-point values shall not be used. */
+
+    /* 9110 - bit representation of a floating point type used */
+    +e9110
+    +elib(9110)
+    -append(9110,[MISRA C++ Rule 3-9-3])
+
+    /* 2499 - memcmp of floating data */
+    +e2499
+    +elib(2499)
+    -append(2499,[MISRA C++ Rule 3-9-3])
+
+    /* 2498 - memcmp of floating data within structure/union */
+    +e2498
+    +elib(2498)
+    -append(2498,[MISRA C++ Rule 3-9-3])
+
+/* Rule 4-5-1    (req) *********************************/
+/* Expressions with type bool shall not be used as operands to built-in operators other than the assignment operator =, the logical operators &&, ||, !, the equality operators == and !=, the unary & operator, and the conditional operator. */
+
+    /* 9111 - boolean expression used with non-permitted operator */
+    +e9111
+    +elib(9111)
+    -append(9111,[MISRA C++ Rule 4-5-1])
+
+/* Rule 4-5-2    (req) *********************************/
+/* Expressions with type enum shall not be used as operands to built-in operators other than the subscript operator [ ], the assignment operator =, the equality operators == and !=, the unary & operator, and the relational operators <, <=, >, >=. */
+
+    /* not currently supported */
+
+/* Rule 4-5-3    (req) *********************************/
+/* Expressions with type (plain) char and wchar_t shall not be used as operands to built-in operators other than the assignment operator =, the equality operators == and !=, and the unary & operator. */
+
+    /* 9112 - plain character expression used with non-permitted operator */
+    +e9112
+    +elib(9112)
+    -append(9112,[MISRA C++ Rule 4-5-3])
+
+/* Rule 4-10-1  (req) *********************************/
+/* NULL shall not be used as an integer value. */
+
+    /* not currently supported */
+
+/* Rule 4-10-2  (req) *********************************/
+/* Literal zero (0) shall not be used as the null-pointer-constant. */
+
+    /* 910 - implicit conversion of null pointer constant to pointer */
+    +e910
+    +elib(910)
+    -emacro(910, NULL)    /*  explicit exception  */
+    -append(910,[MISRA C++ Rule 4-10-2])
+
+/* Rule 5-0-1    (req) *********************************/
+/* The value of an expression shall be the same under any order of evaluation that the standard permits. */
+
+    /* 564 - variable depends on order of evaluation */
+    +e564
+    +elib(564)
+    -append(564,[MISRA C++ Rule 5-0-1])
+
+/* Rule 5-0-2    (adv) *********************************/
+/* Limited dependence should be placed on C++ operator precedence rules in expressions. */
+
+    /* 9113 - dependence placed on C++ operator precedence */
+    +e9113
+    +elib(9113)
+    -append(9113,[MISRA C++ Rule 5-0-2])
+
+/* Rule 5-0-3    (req) *********************************/
+/* A cvalue expression shall not be implicitly converted to a different underlying type. */
+
+    /* 9114 - implicit conversion of integer cvalue expression */
+    +e9114
+    +elib(9114)
+    -append(9114,[MISRA C++ Rule 5-0-3])
+
+    /* 9116 - implicit conversion of floating point cvalue expression */
+    +e9116
+    +elib(9116)
+    -append(9116,[MISRA C++ Rule 5-0-3])
+
+/* Rule 5-0-4    (req) *********************************/
+/* An implicit integral conversion shall not change the signedness of the underlying type. */
+
+    /* 9117 - implicit conversion changes signedness */
+    +e9117
+    +elib(9117)
+    -append(9117,[MISRA C++ Rule 5-0-4])
+
+/* Rule 5-0-5    (req) *********************************/
+/* There shall be no implicit floating-integral conversions. */
+
+    /* 9115 - implicit conversion from integer to floating point type */
+    +e9115
+    +elib(9115)
+    -append(9115,[MISRA C++ Rule 5-0-5])
+
+    /* 9118 - implicit conversion from floating point to integer type */
+    +e9118
+    +elib(9118)
+    -append(9118,[MISRA C++ Rule 5-0-5])
+
+/* Rule 5-0-6    (req) *********************************/
+/* An implicit integral or floating-point conversion shall not reduce the size of the underlying type. */
+
+    /* 9119 - implicit conversion of integer to smaller type */
+    +e9119
+    +elib(9119)
+    -append(9119,[MISRA C++ Rule 5-0-6])
+
+    /* 9120 - implicit conversion of floating point to smaller type */
+    +e9120
+    +elib(9120)
+    -append(9120,[MISRA C++ Rule 5-0-6])
+
+/* Rule 5-0-7    (req) *********************************/
+/* There shall be no explicit floating-integral conversions of a cvalue expression. */
+
+    /* 9121 - cast of cvalue expression from integer to floating point type */
+    +e9121
+    +elib(9121)
+    -append(9121,[MISRA C++ Rule 5-0-7])
+
+    /* 9122 - cast of cvalue expression from floating point to integer type */
+    +e9122
+    +elib(9122)
+    -append(9122,[MISRA C++ Rule 5-0-7])
+
+/* Rule 5-0-8    (req) *********************************/
+/* An explicit integral or floating-point conversion shall not increase the size of the underlying type of a cvalue expression. */
+
+    /* 9123 - cast of integer cvalue expression to larger type */
+    +e9123
+    +elib(9123)
+    -append(9123,[MISRA C++ Rule 5-0-8])
+
+    /* 9124 - cast of floating point cvalue expression to larger type */
+    +e9124
+    +elib(9124)
+    -append(9124,[MISRA C++ Rule 5-0-8])
+
+/* Rule 5-0-9    (req) *********************************/
+/* An explicit integral conversion shall not change the signedness of the underlying type of a cvalue expression. */
+
+    /* 9125 - cast of integer cvalue expression changes signedness */
+    +e9125
+    +elib(9125)
+    -append(9125,[MISRA C++ Rule 5-0-9])
+
+/* Rule 5-0-10    (req) *********************************/
+/* If the bitwise operators ~ and << are applied to an operand with an underlying type of unsigned char or unsigned short, the result shall be immediately cast to the underlying type of the operand. */
+
+    /* 9126 - result of operator applied to underlying type must be cast */
+    +e9126
+    +elib(9126)
+    -append(9126,[MISRA C++ Rule 5-0-10])
+
+/* Rule 5-0-11    (req) *********************************/
+/* The plain char type shall only be used for the storage and use of character values. */
+
+    /* 9128 - plain char type mixed with type other than plain char */
+    +e9128
+    +elib(9128)
+    -append(9128,[MISRA C++ Rule 5-0-11])
+
+/* Rule 5-0-12    (req) *********************************/
+/* signed char and unsigned char type shall only be used for the storage and use of numeric values. */
+
+    /* Not currently supported */
+
+/* Rule 5-0-13    (req) *********************************/
+/* The condition of an if-statement and the condition of an iteration-statement shall have type bool. */
+
+    /* 9177 - condition of if/for/while/do statement has non-Boolean type */
+    +e9177
+    +elib(9177)
+    -append(9177,[MISRA C++ Rule 5-0-13])
+
+/* Rule 5-0-14    (req) *********************************/
+/* The first operand of a conditional-operator shall have type bool. */
+
+    /* 9178 - predicate of conditional operator has non-Boolean type */
+    +e9178
+    +elib(9178)
+    -append(9178,[MISRA C++ Rule 5-0-14])
+
+/* Rule 5-0-15    (req) *********************************/
+/* Array indexing shall be the only form of pointer arithmetic. */
+
+    /* 947 - pointer subtraction */
+    +e947
+    +elib(947)
+    -append(947,[MISRA C++ Rule 5-0-15])
+
+    /* 9016 - performing pointer arithmetic via addition/subtraction */
+    +e9016
+    +elib(9016)
+    -append(9016,[MISRA C++ Rule 5-0-15])
+
+    /* 9264 - array subscript applied to variable declared with non-array type */
+    +e9264
+    +elib(9264)
+    -append(9264,[MISRA C++ Rule 5-0-15])
+
+/* Rule 5-0-16    (req) *********************************/
+/* A pointer operand and any pointer resulting from pointer arithmetic using that operand shall both address elements of the same array. */
+
+    /* 415 - likely out of bounds pointer access */
+    +e415
+    +elib(415)
+    -append(415,[MISRA C++ Rule 5-0-16])
+
+    /* 416 - likely creating out-of-bounds pointer */
+    +e416
+    +elib(416)
+    -append(416,[MISRA C++ Rule 5-0-16])
+
+    /* 661 - potential out of bounds pointer access */
+    +e661
+    +elib(661)
+    -append(661,[MISRA C++ Rule 5-0-16])
+
+    /* 662 - possibly creating out-of-bounds pointer */
+    +e662
+    +elib(662)
+    -append(662,[MISRA C++ Rule 5-0-16])
+
+/* Rule 5-0-17    (req) *********************************/
+/* Subtraction between pointers shall only be applied to pointers that address elements of the same array. */
+
+    /* 947 - pointer subtraction */
+    +e947
+    +elib(947)
+    -append(947,[MISRA C++ Rule 5-0-17])
+
+/* Rule 5-0-18    (req) *********************************/
+/* >, >=, <, <=  shall not be applied to objects of pointer type, except where they point to the same array. */
+
+    /* 946 - relational operator applied to pointers */
+    +e946
+    +elib(946)
+    -append(946,[MISRA C++ Rule 5-0-18])
+
+/* Rule 5-0-19    (req) *********************************/
+/* The declaration of objects shall contain no more than two levels of pointer indirection. */
+
+    /* 9025 - more than two levels of pointer indirection */
+    +e9025
+    +elib(9025)
+    -append(9025,[MISRA C++ Rule 5-0-19])
+
+/* Rule 5-0-20  (req) *********************************/
+/* Non-constant operands to a binary bitwise operator shall have the same underlying type. */
+
+    /* 9172 - bitwise operator 'Operator' used with non-const operands of
+              differing underlying types */
+    +e9172
+    +elib(9172)
+    -append(9172,[MISRA C++ Rule 5-0-20])
+
+/* Rule 5-0-21  (req) *********************************/
+/* Bitwise operators shall only be applied to operands of unsigned underlying type. */
+
+    /* 9130 - bitwise operator applied to signed underlying type */
+    +e9130
+    +elib(9130)
+    -append(9130,[MISRA C++ Rule 5-0-21])
+
+/* Rule 5-2-1  (req) *********************************/
+/* Each operand of a logical && or || shall be a postfix-expression. */
+
+    /* 9131 - left/right side of logical operator is not a postfix expression */
+    +e9131
+    +elib(9131)
+    -append(9131,[MISRA C++ Rule 5-2-1])
+
+/* Rule 5-2-2  (req) *********************************/
+/* A pointer to a virtual base class shall only be cast to a pointer to a derived class by means of dynamic_cast. */
+
+    /* 1774 - only dynamic_cast can indicate a failure by returning null */
+    +e1774
+    +elib(1774)
+    -append(1774,[MISRA C++ Rule 5-2-2])
+
+    /* 1939 - casting from base class to derived class */
+    +e1939
+    +elib(1939)
+    -append(1939,[MISRA C++ Rule 5-2-2])
+
+/* Rule 5-2-3  (adv) *********************************/
+/* Casts from a base class to a derived class should not be performed on polymorphic types. */
+
+    /* 9171 - downcast of polymorphic type 'Type' to type 'Type' */
+    +e9171
+    +elib(9171)
+    -append(9171,[MISRA C++ Rule 5-2-3])
+
+/* Rule 5-2-4  (req) *********************************/
+/* C-style casts (other than void casts) and functional notation casts (other than explicit constructor calls) shall not be used. */
+
+    /* 1924 - use of c-style cast (except to void) */
+    +e1924
+    +elib(1924)
+    -append(1924,[MISRA C++ Rule 5-2-4])
+
+    /* 1946 - use of functional cast */
+    +e1946
+    +elib(1946)
+    -append(1946,[MISRA C++ Rule 5-2-4])
+
+
+/* Rule 5-2-5  (req) *********************************/
+/* A cast shall not remove any const or volatile qualification from the type of a pointer or reference. */
+
+    /* 9005 - cast drops qualifier */
+    +estring(9005,const,volatile)
+    +elib(9005)
+    -append(9005(const),[MISRA C++ Rule 5-2-5])
+    -append(9005(volatile),[MISRA C++ Rule 5-2-5])
+
+/* Rule 5-2-6  (req) *********************************/
+/* A cast shall not convert a pointer to a function to any other pointer type, including a pointer to function type. */
+
+    /* 611 - cast between pointer to function type and pointer to object type */
+    +e611
+    +elib(611)
+    -append(611,[MISRA C++ Rule 5-2-6])
+
+/* Rule 5-2-7  (req) *********************************/
+/* An object with pointer type shall not be converted to an unrelated pointer type, either directly or indirectly. */
+
+    +e9176
+    +elib(9176)
+    -append(9176,[MISRA C++ Rule 5-2-7])
+
+/* Rule 5-2-8  (adv) *********************************/
+/* An object with integer type or pointer to void type shall not be converted to an object with pointer type. */
+
+    /* 9010 - conversion from integer to pointer */
+    +e9010
+    +elib(9010)
+    -append(9010,[MISRA C++ Rule 5-2-8])
+
+    /* 9079 - conversion from pointer to void to pointer */
+    +e9079
+    +elib(9079)
+    -append(9079,[MISRA C++ Rule 5-2-8])
+
+/* Rule 5-2-9  (adv) *********************************/
+/* A cast should not convert a pointer type to an integral type. */
+
+    /* 9091 - cast from pointer to integer type */
+    +e9091
+    +elib(9091)
+    -append(9091,[MISRA C++ Rule 5-2-9])
+
+/* Rule 5-2-10  (adv) *********************************/
+/* The increment (++) and decrement (--) operators should not be mixed with other operators in an expression. */
+
+    /* 9049 - increment/decrement operation combined with other operation with
+              side-effects */
+    +e9049
+    +elib(9049)
+    -append(9049,[MISRA C++ Rule 5-2-10])
+
+/* Rule 5-2-11  (req) *********************************/
+/* The comma operator, && operator and the || operator shall not be overloaded. */
+
+    /* overloading operator 'Operator' precludes short-circuit evaluation */
+    +e1753
+    +elib(1753)
+    -append(1753,[MISRA C++ Rule 5-2-11])
+
+/* Rule 5-2-12  (req) *********************************/
+/* An identifier with array type passed as a function argument shall not decay to a pointer. */
+
+    /* 9132 - array type passed to function expecting a pointer */
+    +e9132
+    +elib(9132)
+    -append(9132,[MISRA C++ Rule 5-2-12])
+
+/* Rule 5-3-1  (req) *********************************/
+/* Each operand of the ! operator, the logical && or the logical || operators shall have type bool. */
+
+    /* 9133 - boolean expression required for operator 'Operator' */
+    +e9133
+    +elib(9133)
+    -append(9133,[MISRA C++ Rule 5-3-1])
+
+/* Rule 5-3-2  (req) *********************************/
+/* The unary minus operator shall not be applied to an expression whose underlying type is unsigned. */
+
+    /* 9134 - unary minus applied to operand with unsigned underlying type */
+    +e9134
+    +elib(9134)
+    -append(9134,[MISRA C++ Rule 5-3-2])
+
+/* Rule 5-3-3  (req) *********************************/
+/* The unary & operator shall not be overloaded. */
+
+    /* 9135 - unary operator & overloaded */
+    +e9135
+    +elib(9135)
+    -append(9135,[MISRA C++ Rule 5-3-3])
+
+/* Rule 5-3-4    (req) *********************************/
+/* Evaluation of the operand to the sizeof operator shall not contain side effects. */
+
+    /* 9006 - 'sizeof' used on expression with side effect */
+    +e9006
+    +elib(9006)
+    -append(9006,[MISRA C++ Rule 5-3-4])
+
+/* Rule 5-8-1  (req) *********************************/
+/* The right hand operand of a shift operator shall lie between zero and one less than the width in bits of the underlying type of the left hand operand. */
+
+    /* 9136 - the shift value is at least the precision of the MISRA C++
+              underlying type of the left hand side */
+    +e9136
+    +elib(9136)
+    -append(9136,[MISRA C++ Rule 5-8-1])
+
+/* Rule 5-14-1   (req) *********************************/
+/* The right hand operand of a logical && or || operator shall not contain side effects. */
+
+    /* side effects on right hand of logical operator */
+    +e9007
+    +elib(9007)
+    -append(9007,[MISRA C++ Rule 5-14-1])
+
+/* Rule 5-17-1  (req) *********************************/
+/* The semantic equivalence between a binary operator and its assignment operator form shall be preserved. */
+
+    /* not currently supported */
+
+/* Rule 5-18-1  (req) *********************************/
+/* The comma operator shall not be used. */
+
+    /* 9008 - comma operator used */
+    +e9008
+    +elib(9008)
+    -append(9008,[MISRA C++ Rule 5-18-1])
+
+/* Rule 5-19-1  (adv) *********************************/
+/* Evaluation of constant unsigned integer expressions should not lead to wrap-around. */
+
+    /* not currently supported */
+
+/* Rule 6-2-1  (req) *********************************/
+/* Assignment operators shall not be used in sub-expressions. */
+
+    /* 720 - boolean test of assignment */
+    +e720
+    +elib(720)
+    -append(720,[MISRA C++ Rule 6-2-1])
+
+    /* 820 - boolean test of parenthesized assignment */
+    +e820
+    +elib(820)
+    -append(820,[MISRA C++ Rule 6-2-1])
+
+    /* 9084 - result of assignment operator used */
+    +e9084
+    +elib(9084)
+    -append(9084,[MISRA C++ Rule 6-2-1])
+
+/* Rule 6-2-2  (req) *********************************/
+/* Floating-point expressions shall not be directly or indirectly tested for equality or inequality. */
+
+    /* 777 - testing floating point values for equality */
+    +e777
+    +elib(777)
+    -append(777,[MISRA C++ Rule 6-2-2])
+
+    /* 9252 - testing floating point for equality using exact value */
+    +e9252
+    +elib(9252)
+    -append(9252,[MISRA C++ Rule 6-2-2])
+
+/* Rule 6-2-3  (req) *********************************/
+/* Before preprocessing, a null statement shall only occur on a line by itself; it may be followed by a comment, provided that the first character following the null statement is a white-space character. */
+
+    /* 9138 - null statement not on line by itself */
+    +e9138
+    +elib(9138)
+    -append(9138,[MISRA C++ Rule 6-2-3])
+
+/* Rule 6-3-1  (req) *********************************/
+/* The statement forming the body of a switch, while, do ... while or for statement shall be a compound statement. */
+
+    /* 9012 - body should be a compound statement */
+    +e9012
+    +elib(9012)
+    -append(9012,[MISRA C++ Rule 6-3-1])
+
+/* Rule 6-4-1  (req) *********************************/
+/* An if ( condition ) construct shall be followed by a compound statement. The else keyword shall be followed by either a compound statement, or another if statement. */
+
+    /* 9012 - body should be a compound statement */
+    +e9012
+    +elib(9012)
+    -append(9012,[MISRA C++ Rule 6-4-1])
+
+/* Rule 6-4-2  (req) *********************************/
+/* All if ... else if constructs shall be terminated with an else clause. */
+
+    /* 9013 - no 'else' at end of 'if ... else if' chain */
+    +e9013
+    +elib(9013)
+    -append(9013,[MISRA C++ Rule 6-4-2])
+
+/* Rule 6-4-3  (req) *********************************/
+/* A switch statement shall be a well-formed switch statement. */
+
+    /* 9042 - departure from MISRA switch syntax */
+    +e9042
+    +elib(9042)
+    -append(9042,[MISRA C++ Rule 6-4-3])
+
+/* Rule 6-4-4  (req) *********************************/
+/* A switch-label shall only be used when the most closely-enclosing compound statement is the body of a switch statement. */
+
+    /* 9055 - most closely enclosing compound statement of this case/default
+              label is not a switch statement */
+    +e9055
+    +elib(9055)
+    -append(9055,[MISRA C++ Rule 6-4-4])
+
+/* Rule 6-4-5  (req) *********************************/
+/* An unconditional throw or break statement shall terminate every non-empty switch-clause. */
+
+    /* 9090 - switch case lacks unconditional break or throw */
+    +e9090
+    +elib(9090)
+    -append(9090,[MISRA C++ Rule 6-4-5])
+
+/* Rule 6-4-6  (req) *********************************/
+/* The final clause of a switch statement shall be the default-clause. */
+
+    /* 744 - switch statement has no default */
+    +e744
+    +elib(744)
+    -append(744,[MISRA C++ Rule 6-4-6])
+
+    /* 787 - enum constant not used within switch */
+    +e787
+    +elib(787)
+    -append(787,[MISRA C++ Rule 6-4-6])
+
+    /* 9139 - case label follows default in switch statement */
+    +e9139
+    +elib(9139)
+    -append(9139,[MISRA C++ Rule 6-4-6])
+
+/* Rule 6-4-7  (req) *********************************/
+/* The condition of a switch statement shall not have bool type. */
+
+    /* 483 - switching on a boolean value */
+    +e483
+    +elib(483)
+    -append(483,[MISRA C++ Rule 6-4-7])
+
+/* Rule 6-4-8  (req) *********************************/
+/* Every switch statement shall have at least one case-clause. */
+
+    /* 764 - switch with no cases */
+    +e764
+    +elib(764)
+    -append(764,[MISRA C++ Rule 6-4-8])
+
+/* Rule 6-5-1  (req) *********************************/
+/* A for loop shall contain a single loop-counter which shall not have floating type. */
+
+    /* 9191 - multiple for loop counters */
+    +e9191
+    +elib(9191)
+    -append(9191,[MISRA C++ Rule 6-5-1])
+
+    /* 9192 - no for loop counter */
+    +e9192
+    +elib(9192)
+    -append(9192,[MISRA C++ Rule 6-5-1])
+
+    /* 9009 - floating point loop counter */
+    +e9009
+    +elib(9009)
+    -append(9009,[MISRA C++ Rule 6-5-1])
+
+/* Rule 6-5-2  (req) *********************************/
+/* If loop-counter is not modified by -- or ++, then, within condition, the loop-counter shall only be used as an operand to <=, <, > or >=. */
+
+    /* 2840 - for loop counter checked for equality but modified other than by ++ or -- */
+    +e2840
+    +elib(2840)
+    -append(2840,[MISRA C++ Rule 6-5-2])
+
+/* Rule 6-5-3  (req) *********************************/
+/* The loop-counter shall not be modified within condition or statement. */
+
+    /* 850 - for statement index variable modified in body */
+    +e850
+    +elib(850)
+    -append(850,[MISRA C++ Rule 6-5-3])
+
+/* Rule 6-5-4  (req) *********************************/
+/* The loop-counter shall be modified by one of: --, ++, -=n, or +=n; where n remains constant for the duration of the loop. */
+
+    /* 9193 - loop-counter not modified by constant additive operation */
+    +e9193
+    +elib(9193)
+    -append(9193,[MISRA C++ Rule 6-5-4])
+
+/* Rule 6-5-5  (req) *********************************/
+/* A loop-control-variable other than the loop-counter shall not be modified within condition or expression. */
+
+    /* 9194 - non loop-counter variable modified in for condition or expression */
+    +e9194
+    +elib(9194)
+    -append(9194,[MISRA C++ Rule 6-5-5])
+
+    /* 9195 - non loop-counter variable possibly modified in for condition or expression */
+    +e9195
+    +elib(9195)
+    -append(9195,[MISRA C++ Rule 6-5-5])
+
+/* Rule 6-5-6  (req) *********************************/
+/* A loop-control-variable other than the loop-counter which is modified in statement shall have type bool. */
+
+    /* 9196 - non loop-counter variable modified in for body isn't bool */
+    +e9196
+    +elib(9196)
+    -append(9196,[MISRA C++ Rule 6-5-6])
+
+/* Rule 6-6-1  (req) *********************************/
+/* Any label referenced by a goto statement shall be declared in the same block, or in a block enclosing the goto statement. */
+
+    /* switch case body not enclosed by compound statement not treated as block */
+    -fsb
+
+    /* 9041 - goto appears in block 'String' which is not nested in
+       block 'String' which contains label 'Symbol' */
+    +e9041
+    +elib(9041)
+    -append(9041,[MISRA C++ Rule 6-6-1])
+
+/* Rule 6-6-2  (req) *********************************/
+/* The goto statement shall jump to a label declared later in the same function body. */
+
+    /* 107 - label not defined */
+    +e107
+    +elib(107)
+    -append(107,[MISRA C++ Rule 6-6-2])
+
+    /* 9064 - goto references earlier label */
+    +e9064
+    +elib(9064)
+    -append(9064,[MISRA C++ Rule 6-6-2])
+
+/* Rule 6-6-3  (req) *********************************/
+/* The continue statement shall only be used within a well-formed for loop. */
+
+    /* 9140 - continue used outside of well-formed for loop */
+    +e9140
+    +elib(9140)
+    -append(9140,[MISRA C++ Rule 6-6-3])
+
+/* Rule 6-6-4  (req) *********************************/
+/* For any iteration statement there shall be no more than one break or goto statement used for loop termination. */
+
+    /* 9011 - multiple loop exits */
+    +e9011
+    +elib(9011)
+    -append(9011,[MISRA C++ Rule 6-6-4])
+
+/* Rule 6-6-5  (req) *********************************/
+/* A function shall have a single point of exit at the end of the function. */
+
+    /* 904 - return statement before end of function */
+    +e904
+    +elib(904)
+    -append(904,[MISRA C++ Rule 6-6-5])
+
+/* Rule 7-1-1  (req) *********************************/
+/* A variable which is not modified shall be const qualified. */
+
+    /* Enable "could be made const" messages for unreferenced variables */
+    +fuv
+
+    +e843   /* static storage duration variable could be const */
+    +elib(843)
+    -append(843,[MISRA C++ Rule 7-1-1])
+
+    +e952   /* parameter of function could be const */
+    +elib(952)
+    -append(952,[MISRA C++ Rule 7-1-1])
+
+    +e953   /* local variable could be const */
+    +elib(953)
+    -append(953,[MISRA C++ Rule 7-1-1])
+
+/* Rule 7-1-2  (req) *********************************/
+/* A pointer or reference parameter in a function shall be declared as pointer to const or reference to const if the corresponding object is not modified. */
+
+    /* Enable "could be made const" messages for unreferenced variables */
+    +fuv
+
+    /* Report parameters even if exclusively cast to void */
+    -fcv
+
+    /* 818 - parameter of function could be pointer to const */
+    +e818
+    +elib(818)
+    -append(818,[MISRA C++ Rule 7-1-2])
+
+    /* 1764 - reference parameter could be reference to const */
+    +e1764
+    +elib(1764)
+    -append(1764,[MISRA C++ Rule 7-1-2])
+
+/* Rule 7-2-1  (req) *********************************/
+/* An expression with enum underlying type shall only have values corresponding to the enumerators of the enumeration. */
+
+    /* 2706 - value not in enumeration */
+    +e2706
+    +elib(2706)
+    -append(2706,[MISRA C++ Rule 7-2-1])
+
+    /* 2906 - type not in enumeration */
+    +e2906
+    +elib(2906)
+    -append(2906,[MISRA C++ Rule 7-2-1])
+
+/* Rule 7-3-1  (req) *********************************/
+/* The global namespace shall only contain main, namespace declarations and extern "C" declarations. */
+
+    /* 9141 - global declaration of symbol */
+    +e9141
+    +elib(9141)
+    -append(9141,[MISRA C++ Rule 7-3-1])
+
+    /* 9162 - use of static_assert/using declaration at global scope */
+    +e9162
+    +elib(9162)
+    -append(9162,[MISRA C++ Rule 7-3-1])
+
+/* Rule 7-3-2  (req) *********************************/
+/* The identifier main shall not be used for a function other than the global function main. */
+
+    /* 9142 - function main declared outside the global namespace */
+    +e9142
+    +elib(9142)
+    -append(9142,[MISRA C++ Rule 7-3-2])
+
+/* Rule 7-3-3  (req) *********************************/
+/* There shall be no unnamed namespaces in header files. */
+
+    /* 1751 - anonymous namespace declared in a header file */
+    +e1751
+    +elib(1751)
+    -append(1751,[MISRA C++ Rule 7-3-3])
+
+/* Rule 7-3-4  (req) *********************************/
+/* using-directives shall not be used. */
+
+    /* 9144 - using directive used */
+    +e9144
+    +elib(9144)
+    -append(9144,[MISRA C++ Rule 7-3-4])
+
+/* Rule 7-3-5  (req) *********************************/
+/* Multiple declarations for an identifier in the same namespace shall not straddle a using-declaration for that identifier. */
+
+    /* 3717 - declaration will not be found through a prior using-declaration */
+    +e3717
+    +elib(3717)
+    -append(3717,[MISRA C++ Rule 7-3-5])
+
+/* Rule 7-3-6  (req) *********************************/
+/* using-directives and using-declarations (excluding class scope or function scope using-declarations) shall not be used in header files. */
+
+    /* 9145 - using declaration/directive in header */
+    +e9145
+    +elib(9145)
+    -append(9145,[MISRA C++ Rule 7-3-6])
+
+/* Rule 7-4-1  (doc) *********************************/
+/* All usage of assembler shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule 7-4-2  (req) *********************************/
+/* Assembler instructions shall only be introduced using the asm declaration. */
+
+    /* These options are provided to help catch common alternative inline assembly methods. Modification may
+     * be necessary to support specific compilers. */
+
+    /* 586 - preprocesor word is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(ppw, asm)
+    -append(586(asm),[MISRA C++ Rule 7-4-2])
+    -deprecate(ppw, endasm)
+    -append(586(endasm),[MISRA C++ Rule 7-4-2])
+
+    -deprecate(keyword, _asm)
+    -append(586(_asm),[MISRA C++ Rule 7-4-2])
+    -deprecate(keyword, __asm)
+    -append(586(__asm),[MISRA C++ Rule 7-4-2])
+    -deprecate(keyword, __asm__)
+    -append(586(__asm__),[MISRA C++ Rule 7-4-2])
+
+    /* Overriding the pragma behavior will cause the messages to not be emitted. */
+    +pragma(asm,macro)
+    +pragma(endasm,macro)
+    -deprecate(macro,__asm_pragma)
+    -dpragma_asm(x)=__asm_pragma
+    -dpragma_endasm(x)=__asm_pragma
+    -d__asm_pragma=
+
+    /* 975 - unknown pragma */
+    +estring(975,asm)
+    +estring(975,endasm)
+    +elib(975)
+
+    -append(975(asm),[MISRA C++ Rule 7-4-2])
+    -append(975(endasm),[MISRA C++ Rule 7-4-2])
+
+/* Rule 7-4-3  (req) *********************************/
+/* Assembly language shall be encapsulated and isolated. */
+
+    /* 9220 - assembly language instruction is not encapsulated in a function */
+    +e9220
+    +elib(9220)
+    -append(9220,[MISRA C++ Rule 7-4-3])
+
+    /* 9221 - function mixes assembly code with non-assembly code */
+    +e9221
+    +elib(9221)
+    -append(9221,[MISRA C++ Rule 7-4-3])
+
+/* Rule 7-5-1  (req) *********************************/
+/* A function shall not return a reference or a pointer to an automatic variable (including parameters), defined within the function. */
+
+    /* 604 - returning address of auto variable */
+    +e604
+    +elib(604)
+    -append(604,[MISRA C++ Rule 7-5-1])
+
+/* Rule 7-5-2  (req) *********************************/
+/* The address of an object with automatic storage shall not be assigned to another object that may persist after the first object has ceased to exist. */
+
+    /* 789 - assigning address of auto variable to static */
+    +e789
+    +elib(789)
+    -append(789,[MISRA C++ Rule 7-5-2])
+
+/* Rule 7-5-3  (req) *********************************/
+/* A function shall not return a reference or a pointer to a parameter that is passed by reference or const reference. */
+
+    /* 1780 - returning address of reference to a const parameter */
+    +e1780
+    +elib(1780)
+    -append(1780,[MISRA C++ Rule 7-5-3])
+
+    /* 1940 - address of non-const reference parameter transferred outside of
+              function */
+    +estring(1940,return)
+    +elib(1940)
+    -append(1940(return),[MISRA C++ Rule 7-5-3])
+
+    /* 3780 - returning reference of const reference parameter */
+    +e3780
+    +elib(3780)
+    -append(3780,[MISRA C++ Rule 7-5-3])
+
+    /* 3980 - returning reference of non-const reference parameter */
+    +e3980
+    +elib(3980)
+    -append(3980,[MISRA C++ Rule 7-5-3])
+
+/* Rule 7-5-4  (req) *********************************/
+/* Functions should not call themselves, either directly or indirectly. */
+
+    /* 9070 - function is recursive */
+    +e9070
+    +elib(9070)
+    -append(9070,[MISRA C++ Rule 7-5-4])
+
+/* Rule 8-0-1  (req) *********************************/
+/* An init-declarator-list or a member-declarator-list shall consist of a single init-declarator or member-declarator respectively. */
+
+    /* 9146 - multiple declarators in a declaration */
+    +e9146
+    +elib(9146)
+    -append(9146,[MISRA C++ Rule 8-0-1])
+
+/* Rule 8-3-1  (req) *********************************/
+/* Parameters in an overriding virtual function shall either use the same default arguments as the function they override, or else shall not specify any default arguments. */
+
+    /* 1735 - parameter of virtual function has default argument */
+    +e1735
+    +elib(1735)
+    -append(1735,[MISRA C++ Rule 8-3-1])
+
+/* Rule 8-4-1  (req) *********************************/
+/* Functions shall not be defined using the ellipsis notation. */
+
+    /* 9165 - function defined with a variable number of arguments */
+    +e9165
+    +elib(9165)
+    -append(9165,[MISRA C++ Rule 8-4-1])
+
+/* Rule 8-4-2  (req) *********************************/
+/* The identifiers used for the parameters in a re-declaration of a function shall be identical to those in the declaration. */
+
+    /* 9072 - parameter of function has different name than previous
+              declaration */
+    +e9072
+    +elib(9072)
+    -append(9072,[MISRA C++ Rule 8-4-2])
+
+    /* 9272 - parameter of function has different name than overridden
+              function */
+    +e9272
+    +elib(9272)
+    -append(9272,[MISRA C++ Rule 8-4-2])
+
+/* Rule 8-4-3  (req) *********************************/
+/* All exit paths from a function with non-void return type shall have an explicit return statement with an expression. */
+
+    /* 533 - function should return a value */
+    +e533
+    +elib(533)
+    -append(533,[MISRA C++ Rule 8-4-3])
+
+/* Rule 8-4-4  (req) *********************************/
+/* A function identifier shall either be used to call the function or it shall be preceded by &. */
+
+    /* 9147 - implicit function-to-pointer decay */
+    +e9147
+    +elib(9147)
+    -append(9147,[MISRA C++ Rule 8-4-4])
+
+/* Rule 8-5-1  (req) *********************************/
+/* All variables shall have a defined value before they are used. */
+
+    /* 530 - likely using an uninitialized value */
+    +e530
+    +elib(530)
+    -append(530,[MISRA C++ Rule 8-5-1])
+
+/* Rule 8-5-2  (req) *********************************/
+/* Braces shall be used to indicate and match the structure in the non-zero initialization of arrays and structures. */
+
+    /* 940 - omitted braces within initializer */
+    +e940
+    +elib(940)
+    -append(940,[MISRA C++ Rule 8-5-2])
+
+/* Rule 8-5-3  (req) *********************************/
+/* In an enumerator list, the = construct shall not be used to explicitly initialize members other than the first, unless all items are explicitly initialized. */
+
+    /* 9148 - '=' should initialize either all enum members or only the first */
+    +e9148
+    +elib(9148)
+    -append(9148,[MISRA C++ Rule 8-5-3])
+
+/* Rule 9-3-1  (req) *********************************/
+/* const member functions shall not return non-const pointers or references to class-data. */
+
+    /* 1537 - const member functions returns non-const pointer to class member */
+    +e1537
+    +elib(1537)
+    -append(1537,[MISRA C++ Rule 9-3-1])
+
+    /* 3537 - const member functions returns non-const reference to class member */
+    +e3537
+    +elib(3537)
+    -append(3537,[MISRA C++ Rule 9-3-1])
+
+/* Rule 9-3-2  (req) *********************************/
+/* Member functions shall not return non-const handles to class-data. */
+
+    /* 1536 - member function symbol exposes lower access member symbol */
+    +e1536
+    +elib(1536)
+    -append(1536,[MISRA C++ Rule 9-3-2])
+
+/* Rule 9-3-3  (req) *********************************/
+/* If a member function can be made static then it shall be made static, otherwise if it can be made const then it shall be made const. */
+
+    /* 1762 - member function could be made const */
+    +e1762
+    +elib(1762)
+    -append(1762,[MISRA C++ Rule 9-3-3])
+
+/* Rule 9-5-1  (req) *********************************/
+/* Unions shall not be used. */
+
+    /* 9018 - union declared */
+    +e9018
+    +elib(9018)
+    -append(9018,[MISRA C++ Rule 9-5-1])
+
+/* Rule 9-6-1  (doc) *********************************/
+/* When the absolute positioning of bits representing a bit-field is required, then the behaviour and packing of bit-fields shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule 9-6-2  (req) *********************************/
+/* Bit-fields shall be either bool type or an explicitly unsigned or signed integral type. */
+
+    /* 9149 - bit field must be explicitly signed integer, unsigned integer, or bool */
+    +e9149
+    +elib(9149)
+    -append(9149,[MISRA C++ Rule 9-6-2])
+
+/* Rule 9-6-3  (req) *********************************/
+/* Bit-fields shall not have enum type. */
+
+    /* 9149 - bit field must be explicitly signed integer, unsigned integer, or bool */
+    +e9149
+    +elib(9149)
+    -append(9149,[MISRA C++ Rule 9-6-3])
+
+/* Rule 9-6-4  (req) *********************************/
+/* Named bit-fields with signed integer type shall have a length of more than one bit. */
+
+    /* 9088 - named signed single-bit bitfield */
+    +e9088
+    +elib(9088)
+    -append(9088,[MISRA C++ Rule 9-6-4])
+
+/* Rule 10-1-1  (adv) *********************************/
+/* Classes should not be derived from virtual bases. */
+
+    /* 9174 - 'Type' is a virtual base class of 'Symbol' */
+    +e9174
+    +elib(9174)
+    -append(9174,[MISRA C++ Rule 10-1-1])
+
+/* Rule 10-1-2  (req) *********************************/
+/* A base class shall only be declared virtual if it is used in a diamond hierarchy. */
+
+    /* 1749 - base class virtual specifier is unnecessary */
+    +e1749
+    +elib(1749)
+    -append(1749,[MISRA C++ Rule 10-1-2])
+
+/* Rule 10-1-3  (req) *********************************/
+/* An accessible base class shall not be both virtual and non-virtual in the same hierarchy. */
+
+    /* 1748 - non-virtual base class symbol included twice in class symbol */
+    +e1748
+    +elib(1748)
+    -append(1748,[MISRA C++ Rule 10-1-3])
+
+/* Rule 10-2-1  (adv) *********************************/
+/* All accessible entity names within a multiple inheritance hierarchy should be unique. */
+
+    /* 9249 - non-unique identifier in multiple inheritance hierarchy */
+    +e9249
+    +elib(9249)
+    -append(9249,[MISRA C++ Rule 10-2-1])
+
+/* Rule 10-3-1  (req) *********************************/
+/* There shall be no more than one definition of each virtual function on each path through the inheritance hierarchy. */
+
+    /* not currently supported */
+
+/* Rule 10-3-2  (req) *********************************/
+/* Each overriding virtual function shall be declared with the virtual keyword. */
+
+    /* 1909 - virtual' assumed */
+    +e1909
+    +elib(1909)
+    -append(1909,[MISRA C++ Rule 10-3-2])
+
+/* Rule 10-3-3  (req) *********************************/
+/* A virtual function shall only be overridden by a pure virtual function if it is itself declared as pure virtual. */
+
+    /* 9170 - pure function 'Symbol' overrides non-pure function 'Symbol' */
+    +e9170
+    +elib(9170)
+    -append(9170,[MISRA C++ Rule 10-3-3])
+
+/* Rule 11-0-1  (req) *********************************/
+/* Member data in non-POD class types shall be private. */
+
+    /* 9150 - non-private data member within a non-POD structure */
+    +e9150
+    +elib(9150)
+    -append(9150,[MISRA C++ Rule 11-0-1])
+
+/* Rule 12-1-1  (req) *********************************/
+/* An object's dynamic type shall not be used from the body of its constructor or destructor. */
+
+    /* 1506 - call to virtual function within a constructor/destructor */
+    +e1506
+    +elib(1506)
+    -append(1506,[MISRA C++ Rule 12-1-1])
+
+/* Rule 12-1-2  (adv) *********************************/
+/* All constructors of a class should explicitly call a constructor for all of its immediate base classes and all virtual base classes. */
+
+    /* 1928 - base class absent from initializer list for constructor */
+    +e1928
+    +elib(1928)
+    -append(1928,[MISRA C++ Rule 12-1-2])
+
+/* Rule 12-1-3  (req) *********************************/
+/* All constructors that are callable with a single argument of fundamental type shall be declared explicit. */
+
+    /* 9169 - constructor 'Symbol' can be used for implicit conversions to
+       fundamental type 'Type' */
+    +e9169
+    +elib(9169)
+    -append(9169,[MISRA C++ Rule 12-1-3])
+
+/* Rule 12-8-1  (req) *********************************/
+/* A copy constructor shall only initialize its base classes and the non-static members of the class of which it is a member. */
+
+    /* 1938 - constructor accesses global data */
+    +e1938
+    +elib(1938)
+    -append(1938,[MISRA C++ Rule 12-8-1])
+
+/* Rule 12-8-2  (req) *********************************/
+/* The copy assignment operator shall be declared protected or private in an abstract class. */
+
+    /* 9151 - abstract class declares public copy assignment operator */
+    +e9151
+    +elib(9151)
+    -append(9151,[MISRA C++ Rule 12-8-2])
+
+/* Rule 14-5-1  (req) *********************************/
+/* A non-member generic function shall only be declared in a namespace that is not an associated namespace. */
+
+    /* 9248 - non-member generic function declared in a namespace containing class, struct, enum, or union type declarations */
+    +e9248
+    +elib(9248)
+    -append(9248,[MISRA C++ Rule 14-5-1])
+
+/* Rule 14-5-2  (req) *********************************/
+/* A copy constructor shall be declared when there is a template constructor with a single parameter that is a generic parameter. */
+
+    /* 1789 - constructor template cannot be a copy constructor */
+    +e1789
+    +elib(1789)
+    -append(1789,[MISRA C++ Rule 14-5-2])
+
+/* Rule 14-5-3  (req) *********************************/
+/* A copy assignment operator shall be declared when there is a template assignment operator with a parameter that is a generic parameter. */
+
+    /* 1797 - assignment operator template declared in class with no user-declared copy assignment operator */
+    +e1797
+    +elib(1797)
+    -append(1797,[MISRA C++ Rule 14-5-3])
+
+/* Rule 14-6-1  (req) *********************************/
+/* In a class template with a dependent base, any name that may be found in that dependent base shall be referred to using a qualified-id or this-> */
+
+    /* 9250 - unqualified name lookup in class template with dependent base class */
+    +e9250
+    +elib(9250)
+    -append(9250,[MISRA C++ Rule 14-6-1])
+
+/* Rule 14-6-2  (req) *********************************/
+/* The function chosen by overload resolution shall resolve to a function declared previously in the translation unit. */
+
+    /* awaiting clarification from MISRA */
+
+/* Rule 14-7-1  (req) *********************************/
+/* All class templates, function templates, class template member functions and class template static members shall be instantiated at least once. */
+
+    /* Not currently supported */
+
+/* Rule 14-7-2  (req) *********************************/
+/* For any given template specialization, an explicit instantiation of the template with the template-arguments used in the specialization shall not render the program ill-formed. */
+
+    /* not currently supported */
+
+/* Rule 14-7-3  (req) *********************************/
+/* All partial and explicit specializations for a template shall be declared in the same file as the declaration of their primary template. */
+
+    /* 1576 - explicit specialization is not in the same file as specialized
+              function template */
+    +e1576
+    +elib(1576)
+    -append(1576,[MISRA C++ Rule 14-7-3])
+
+/* Rule 14-8-1  (req) *********************************/
+/* Overloaded function templates shall not be explicitly specialized. */
+
+    /* Not currently supported */
+
+/* Rule 14-8-2  (adv) *********************************/
+/* The viable function set for a function call should either contain no function specializations, or only contain function specializations. */
+
+    /* 9153 - viable set contains both function and template */
+    +e9153
+    +elib(9153)
+    -append(9153,[MISRA C++ Rule 14-8-2])
+
+/* Rule 15-0-1  (doc) *********************************/
+/* Exceptions shall only be used for error handling. */
+
+    /* not statically checkable */
+
+/* Rule 15-0-2  (adv) *********************************/
+/* An exception object should not have pointer type. */
+
+    /* 9154 - throwing a pointer */
+    +e9154
+    +elib(9154)
+    -append(9154,[MISRA C++ Rule 15-0-2])
+
+/* Rule 15-0-3  (req) *********************************/
+/* Control shall not be transferred into a try or catch block using a goto or a switch statement. */
+
+    /* 163 - goto into a protected context */
+    +e163
+    +elib(163)
+    -append(163,[MISRA C++ Rule 15-0-3])
+
+    /* 164 - switch case in a protected context */
+    +e164
+    +elib(164)
+    -append(164,[MISRA C++ Rule 15-0-3])
+
+/* Rule 15-1-1  (req) *********************************/
+/* The assignment-expression of a throw statement shall not itself cause an exception to be thrown. */
+
+    /* not currently supported */
+
+/* Rule 15-1-2  (req) *********************************/
+/* NULL shall not be thrown explicitly. */
+
+    /* 1419 - throwing the NULL macro will invoke an implementation-defined handler */
+    +e1419
+    +elib(1419)
+    -append(1419,[MISRA C++ Rule 15-1-2])
+
+/* Rule 15-1-3  (req) *********************************/
+/* An empty throw (throw;) shall only be used in the compound-statement of a catch handler. */
+
+    /* 9156 - rethrow outside of catch block will call std::terminate if no
+              exception is being handled */
+    +e9156
+    +elib(9156)
+    -append(9156,[MISRA C++ Rule 15-1-3])
+
+/* Rule 15-3-1  (req) *********************************/
+/* Exceptions shall be raised only after start-up and before termination of the program. */
+
+    /* 1546 - throw outside try in destructor body */
+    +e1546
+    +elib(1546)
+    -append(1546,[MISRA C++ Rule 15-3-1])
+
+/* Rule 15-3-2  (adv) *********************************/
+/* There should be at least one exception handler to catch all otherwise unhandled exceptions */
+
+    /* not currently supported */
+
+/* Rule 15-3-3  (req) *********************************/
+/* Handlers of a function-try-block implementation of a class constructor or destructor shall not reference non-static members from this class or its bases. */
+
+    /* 3433 - constructor or destructor function-try-block handler referenced non-static member */
+    +e3433
+    +elib(3433)
+    -append(3433,[MISRA C++ Rule 15-3-3])
+
+/* Rule 15-3-4  (req) *********************************/
+/* Each exception explicitly thrown in the code shall have a handler of a compatible type in all call paths that could lead to that point. */
+
+    /* 1560 - warning uncaught exception not on throw-list of function symbol */
+    +e1560
+    +elib(1560)
+    -append(1560,[MISRA C++ Rule 15-3-4])
+
+/* Rule 15-3-5  (req) *********************************/
+/* A class type exception shall always be caught by reference. */
+
+    /* 1752 - catch parameter is not a reference */
+    +e1752
+    +elib(1752)
+    -append(1752,[MISRA C++ Rule 15-3-5])
+
+/* Rule 15-3-6  (req) *********************************/
+/* Where multiple handlers are provided in a single try-catch statement or function-try-block for a derived class and some or all of its bases, the handlers shall be ordered most-derived to base class. */
+
+    /* 1775 - catch block does not catch any declared exceptions */
+    +e1775
+    +elib(1775)
+    -append(1775,[MISRA C++ Rule 15-3-6])
+
+/* Rule 15-3-7  (req) *********************************/
+/* Where multiple handlers are provided in a single try-catch statement or function-try-block, any ellipsis (catch-all) handler shall occur last. */
+
+    /* 1127 - catch handler after catch(...) */
+    +e1127
+    +elib(1127)
+    -append(1127,[MISRA C++ Rule 15-3-7])
+
+/* Rule 15-4-1  (req) *********************************/
+/* If a function is declared with an exception-specification, then all declarations of the same function (in other translation units) shall be declared with the same set of type-ids. */
+
+    /* 1548 - exception specification in declaration does not match previous
+              declaration */
+    +e1548
+    +elib(1548)
+    -append(1548,[MISRA C++ Rule 15-4-1])
+
+    /* 3548 - mismatched noexcept specification */
+    +e3548
+    +elib(3548)
+    -append(3548,[MISRA C++ Rule 15-4-1])
+
+/* Rule 15-5-1  (req) *********************************/
+/* A class destructor shall not exit with an exception. */
+
+    /* 1546 - throw outside try in destructor body */
+    +e1546
+    +elib(1546)
+    -append(1546,[MISRA C++ Rule 15-5-1])
+
+/* Rule 15-5-2  (req) *********************************/
+/* Where a function's declaration includes an exception-specification, the function shall only be capable of throwing exceptions of the indicated type(s). */
+
+    /* 1549 - exception of type 'Type' thrown from function is not in throw list */
+    +e1549
+    +elib(1549)
+    -append(1549,[MISRA C++ Rule 15-5-2])
+
+/* Rule 15-5-3  (req) *********************************/
+/* The terminate() function shall not be called implicitly. */
+
+    /* 1546 - throw outside try in destructor body */
+    +e1546
+    +elib(1546)
+    -append(1546,[MISRA C++ Rule 15-5-3])
+
+/* Rule 16-0-1  (req) *********************************/
+/* #include directives in a file shall only be preceded by other preprocessor directives or comments. */
+
+    /* 9019 - declaration of 'Symbol' before #include */
+    +e9019
+    +elib(9019)
+    -append(9019,[MISRA C++ Rule 16-0-1])
+
+/* Rule 16-0-2  (req) *********************************/
+/* Macros shall only be #define'd or #undef'd in the global namespace. */
+
+    /* 9158 - #define used within block scope */
+    +e9158
+    +elib(9158)
+    -append(9158,[MISRA C++ Rule 16-0-2])
+
+    /* 9159 - #undef used within block scope */
+    +e9159
+    +elib(9159)
+    -append(9159,[MISRA C++ Rule 16-0-2])
+
+/* Rule 16-0-3  (req) *********************************/
+/* #undef shall not be used. */
+
+    /* 9021 - use of '#undef' is discouraged */
+    +e9021
+    +elib(9021)
+    -append(9021,[MISRA C++ Rule 16-0-3])
+
+/* Rule 16-0-4  (req) *********************************/
+/* Function-like macros shall not be defined. */
+
+    /* 9026 - function-like macro defined */
+    +e9026
+    +elib(9026)
+    -append(9026,[MISRA C++ Rule 16-0-4])
+
+/* Rule 16-0-5  (req) *********************************/
+/* Arguments to a function-like macro shall not contain tokens that look like preprocessing directives. */
+
+    /* 436 - preprocessor directive in invocation of macro */
+    +e436
+    +elib(436)
+    -append(436,[MISRA C++ Rule 16-0-5])
+
+/* Rule 16-0-6  (req) *********************************/
+/* In the definition of a function-like macro, each instance of a parameter shall be enclosed in parentheses, unless it is used as the operand of # or ##. */
+
+    /* 9022 - unparenthesized macro parameter in definition of macro */
+    +e9022
+    +elib(9022)
+    -append(9022,[MISRA C++ Rule 16-0-6])
+
+/* Rule 16-0-7  (req) *********************************/
+/* Undefined macro identifiers shall not be used in #if or #elif preprocessor directives, except as operands to the defined operator. */
+
+    /* 553 - undefined preprocessor variable assumed to be 0 */
+    +e553
+    +elib(553)
+    -append(553,[MISRA C++ Rule 16-0-7])
+
+/* Rule 16-0-8  (req) *********************************/
+/* If the # token appears as the first token on a line, then it shall be immediately followed by a preprocessing token. */
+
+    /* 16 - unknown preprocessor directive */
+    +e16
+    +elib(16)
+    -append(16,[MISRA C++ Rule 16-0-8])
+
+    /* 544 - preprocessor directive not followed by EOL */
+    +e544
+    +elib(544)
+    -append(544,[MISRA C++ Rule 16-0-8])
+
+    /* 9160 - unknown preprocessor directive in conditionally excluded region */
+    +e9160
+    +elib(9160)
+    -append(9160,[MISRA C++ Rule 16-0-8])
+
+/* Rule 16-1-1  (req) *********************************/
+/* The defined preprocessor operator shall only be used in one of the two standard forms. */
+
+    /* 491 - non-standard use of 'defined' preprocessor operator */
+    +e491
+    +elib(491)
+    -append(491,[MISRA C++ Rule 16-1-1])
+
+/* Rule 16-1-2  (req) *********************************/
+/* All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if or #ifdef directive to which they are related. */
+
+    /* 8 - unclosed #if */
+    +e8
+    +elib(8)
+    -append(8,[MISRA C++ Rule 16-1-2])
+
+/* Rule 16-2-1  (req) *********************************/
+/* The pre-processor shall only be used for file inclusion and include guards. */
+
+    /* not currently supported */
+
+/* Rule 16-2-2  (req) *********************************/
+/* C++ macros shall only be used for: include guards, type qualifiers, or storage class specifiers. */
+
+    /* Not currently supported */
+
+/* Rule 16-2-3  (req) *********************************/
+/* Include guards shall be provided. */
+
+    /* 967 - header file does not have a standard include guard */
+    +e967
+    +elib(967)
+    -append(967,[MISRA C++ Rule 16-2-3])
+
+/* Rule 16-2-4  (req) *********************************/
+/* The ', ", / * or / / characters shall not occur in a header file name. */
+
+    /* 9020 - header file name with non-standard character */
+    +e9020
+    -estring(9020,\)    /* not covered by this rule */
+    -append(9020,[MISRA C++ Rule 16-2-4])
+
+/* Rule 16-2-5  (adv) *********************************/
+/* The \ character should not occur in a header file name. */
+
+    /* 9020 - header file name with non-standard character */
+    /*  Note: If your system requires the '\' be used as a directory
+        separator, comment out the following options.  */
+    +estring(9020,\)
+    -append(9020(\),[MISRA C++ Rule 16-2-5])
+
+/* Rule 16-2-6  (req) *********************************/
+/* The #include directive shall be followed by either a <filename> or "filename" sequence. */
+
+    /* 12 - need < or \ */
+    +e12
+    +elib(12)
+    -append(12,[MISRA C++ Rule 16-2-6])
+
+/* Rule 16-3-1  (req) *********************************/
+/* There shall be at most one occurrence of the # or ## operators in a single macro definition. */
+
+    /* 9023 - multiple use of stringize/pasting operators in definition of macro */
+    +e9023
+    +elib(9023)
+    -append(9023,[MISRA C++ Rule 16-3-1])
+
+/* Rule 16-3-2  (adv) *********************************/
+/* The # and ## operators should not be used. */
+
+    /* 9024 - pasting/stringize operator used in definition of macro */
+    +e9024
+    +elib(9024)
+    -append(9024,[MISRA C++ Rule 16-3-2])
+
+/* Rule 16-6-1  (doc) *********************************/
+/* All uses of the #pragma directive shall be documented. */
+
+    /* not statically checkable */
+
+/* Rule 17-0-1  (req) *********************************/
+/* Reserved identifiers, macros and functions in the standard library shall not be defined, redefined or undefined. */
+
+    /* 9052 - macro defined with the same name as a C++ keyword */
+    +e9052
+    +elib(9052)
+    -append(9052,[MISRA C++ Rule 17-0-1])
+
+    /* 9071 - defined macro is reserved to the compiler */
+    +e9071
+    +elib(9071)
+    -append(9071,[MISRA C++ Rule 17-0-1])
+
+/* Rule 17-0-2  (req) *********************************/
+/* The names of standard library macros and objects shall not be reused. */
+
+    /* 9071 - defined macro is reserved to the compiler */
+    +e9071
+    +elib(9071)
+    -append(9071,[MISRA C++ Rule 17-0-2])
+
+    /* 9093 - the name is reserved to the compiler */
+    +e9093
+    +elib(9093)
+    -append(9093,[MISRA C++ Rule 17-0-2])
+
+/* Rule 17-0-3  (req) *********************************/
+/* The names of standard library functions shall not be overridden. */
+
+    /* not currently supported */
+
+/* Rule 17-0-4  (req) *********************************/
+/* All library code shall conform to MISRA C++. */
+
+    /* See various +elib options throughout this file. */
+
+/* Rule 17-0-5  (req) *********************************/
+/* The setjmp macro and the longjmp function shall not be used. */
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, longjmp)
+    -append(586(longjmp),[MISRA C++ Rule 17-0-5])
+    -deprecate(macro, setjmp)
+    -append(586(setjmp),[MISRA C++ Rule 17-0-5])
+
+/* Rule 18-0-1  (req) *********************************/
+/* The C library shall not be used. */
+
+    /* 829 - a +headerwarn option was previously issued for header */
+    +e829
+    +elib(829)
+    +headerwarn(time.h)
+    +headerwarn(limits.h)
+    +headerwarn(float.h)
+    +headerwarn(stddef.h)
+    +headerwarn(errno.h)
+    +headerwarn(locale.h)
+    +headerwarn(stdio.h)
+    +headerwarn(ctype.h)
+    +headerwarn(string.h)
+    +headerwarn(math.h)
+    +headerwarn(stdlib.h)
+    +headerwarn(assert.h)
+    +headerwarn(stdarg.h)
+    +headerwarn(setjmp.h)
+    +headerwarn(signal.h)
+
+    -append(829(time.h),[MISRA C++ Rule 18-0-1])
+    -append(829(limits.h),[MISRA C++ Rule 18-0-1])
+    -append(829(float.h),[MISRA C++ Rule 18-0-1])
+    -append(829(stddef.h),[MISRA C++ Rule 18-0-1])
+    -append(829(errno.h),[MISRA C++ Rule 18-0-1])
+    -append(829(locale.h),[MISRA C++ Rule 18-0-1])
+    -append(829(stdio.h),[MISRA C++ Rule 18-0-1])
+    -append(829(ctype.h),[MISRA C++ Rule 18-0-1])
+    -append(829(string.h),[MISRA C++ Rule 18-0-1])
+    -append(829(math.h),[MISRA C++ Rule 18-0-1])
+    -append(829(stdlib.h),[MISRA C++ Rule 18-0-1])
+    -append(829(assert.h),[MISRA C++ Rule 18-0-1])
+    -append(829(stdarg.h),[MISRA C++ Rule 18-0-1])
+    -append(829(setjmp.h),[MISRA C++ Rule 18-0-1])
+    -append(829(signal.h),[MISRA C++ Rule 18-0-1])
+
+/* Rule 18-0-2  (req) *********************************/
+/* The library functions atof, atoi and atol from library <cstdlib> shall not be used. */
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, atof)
+    -append(586(atof),[MISRA C++ Rule 18-0-2])
+    -deprecate(function, atoi)
+    -append(586(atoi),[MISRA C++ Rule 18-0-2])
+    -deprecate(function, atol)
+    -append(586(atol),[MISRA C++ Rule 18-0-2])
+
+/* Rule 18-0-3  (req) *********************************/
+/* The library functions abort, exit, getenv and system from library <cstdlib> shall not be used. */
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, abort)
+    -append(586(abort),[MISRA C++ Rule 18-0-3])
+    -deprecate(function, exit)
+    -append(586(exit),[MISRA C++ Rule 18-0-3])
+    -deprecate(function, getenv)
+    -append(586(getenv),[MISRA C++ Rule 18-0-3])
+    -deprecate(function, system)
+    -append(586(system),[MISRA C++ Rule 18-0-3])
+
+/* Rule 18-0-4  (req) *********************************/
+/* The time handling functions of library <ctime> shall not be used. */
+
+    /* 829 - a +headerwarn option was previously issued for header */
+    +e829
+    +elib(829)
+    +headerwarn(ctime)
+    -append(829(ctime),[MISRA C++ Rule 18-0-4])
+
+/* Rule 18-0-5  (req) *********************************/
+/* The unbounded functions of library <cstring> shall not be used. */
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, strcpy)
+    -append(586(strcpy),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strcmp)
+    -append(586(strcmp),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strcat)
+    -append(586(strcat),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strchr)
+    -append(586(strchr),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strspn)
+    -append(586(strspn),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strcspn)
+    -append(586(strcspn),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strpbrk)
+    -append(586(strpbrk),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strrchr)
+    -append(586(strrchr),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strstr)
+    -append(586(strstr),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strtok)
+    -append(586(strtok),[MISRA C++ Rule 18-0-5])
+    -deprecate(function, strlen)
+    -append(586(strlen),[MISRA C++ Rule 18-0-5])
+
+/* Rule 18-2-1  (req) *********************************/
+/* The macro offsetof shall not be used. */
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(macro, offsetof)
+    -append(586(offsetof),[MISRA C++ Rule 18-2-1])
+
+/* Rule 18-4-1  (req) *********************************/
+/* Dynamic heap memory allocation shall not be used. */
+
+    /* 9173 - use of non-placement allocation function 'Symbol' */
+    +e9173
+    +elib(9173)
+    -append(9173,[MISRA C++ Rule 18-4-1])
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, calloc)
+    -append(586(calloc),[MISRA C++ Rule 18-4-1])
+    -deprecate(function, malloc)
+    -append(586(malloc),[MISRA C++ Rule 18-4-1])
+    -deprecate(function, realloc)
+    -append(586(realloc),[MISRA C++ Rule 18-4-1])
+    -deprecate(function, free)
+    -append(586(free),[MISRA C++ Rule 18-4-1])
+
+/* Rule 18-7-1  (req) *********************************/
+/* The signal handling facilities of <csignal> shall not be used. */
+
+    /* 829 - a +headerwarn option was previously issued for header */
+    +e829
+    +elib(829)
+    +headerwarn(csignal)
+    -append(829(csignal),[MISRA C++ Rule 18-7-1])
+
+/* Rule 19-3-1  (req) *********************************/
+/* The error indicator errno shall not be used. */
+
+    /* 586 - 'String' 'Name' is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(variable, errno)
+    -append(586(errno),[MISRA C++ Rule 19-3-1])
+
+/* Rule 27-0-1  (req) *********************************/
+/* The stream input/output library <cstdio> shall not be used. */
+
+    /* 829 - a +headerwarn option was previously issued for header */
+    +e829
+    +elib(829)
+    +headerwarn(cstdio)
+    -append(829(cstdio),[MISRA C++ Rule 27-0-1])

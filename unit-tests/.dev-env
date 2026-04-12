@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+# place any project wide definitions here
+
+export ST_ARM_NONE_EABI_PATH="/opt/st/stm32cubeclt_1.19.0/GNU-tools-for-STM32/bin/"

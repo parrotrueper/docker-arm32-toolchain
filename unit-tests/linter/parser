@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Exit on error
+set -e
+
+# Error handling
+trap 'printf "\n\nERROR at $0 line $LINENO. Exiting.\n\n"' ERR
+
+
+matcher=", required]"
+file_to_parse="/foo/bar"
+fudge="no"
+
+# Help function
+#--------------
+# shellcheck disable=SC2317  # Don't warn about unreachable commands in this function
+function usage(){
+   cat <<Endofmessage
+
+    Parse pc lint output for rule violations
+
+    Use: $0  [-h] [-f <report filename>]
+
+    optional arguments:
+
+        -h display this help and exit
+
+        -f report filename to examine
+
+Endofmessage
+}
+
+function funcParseArgs(){
+    while [[ $# -gt 0 ]]; do
+        arg="$1"
+        case ${arg} in
+         -f)file_to_parse="$2"
+                shift 2
+                ;;
+         -b)fudge="$2"
+            shift 2
+            ;;
+        -h) usage
+            exit 0
+            ;;
+        -*) usage
+            echo "unknown ${arg}"
+            exit 1
+            ;;
+        *)  usage
+            echo "unknown ${arg}"
+            exit 1
+            ;;
+        esac
+    done
+}
+
+function funcParseFile(){
+
+    if grep -q "${matcher}" "${file_to_parse}"; then
+        printf "\e[38;5;1m\nFAILED: MISRA Requirements not met, see lint.html for details.\n\n\e[0m"
+        if [[ ${fudge} = "yes" ]]; then
+            printf "\e[38;5;1mThis parser has been fudged, please fix the codebase\n\e[0m"
+            exit 0
+        fi
+        exit 1
+    fi
+}
+# script starts here
+#===================
+function main(){
+    funcParseArgs "$@"
+    funcParseFile
+}
+
+main "$@"

@@ -1,0 +1,3074 @@
+// ---------------------------------------------------------------------------
+// Copyright Vector Informatik GmbH 2024. All rights reserved.
+//
+// This file is provided by Vector Informatik GmbH (https://www.vector.com) for
+// use with PC-lint Plus. Redistribution is permitted but any redistribution
+// must preserve this notice and, if the redistributed file has been modified,
+// provide notice that the file has been modified from the original.
+// ---------------------------------------------------------------------------
+
+// au-misra-cpp2.lnt -- Author options - MISRA C++ 2023
+
+/*
+    This options file can be used to explicitly activate those
+    checks advocated by the Motor Industry Software Reliability
+    Association for C++ code.
+
+    You can use this file directly when analyzing your programs as in:
+
+    pclp au-misra-cpp2.lnt files
+
+    Vector Informatik GmbH relies on the document, "MISRA C++:2023
+    Guidelines for the use of C++17 in critical systems", copyright 2023
+    by The MISRA Consortium Limited, as the primary source for this file.
+    Vector Informatik GmbH makes no warranty as to the completeness or
+    applicability of this options file and reserves the right to amend or
+    alter the official contents of such at any time.
+
+    "MISRA" is a registered trademark of The MISRA Consortium Limited.
+
+    Headline text from "MISRA C++:2023 Guidelines for the use of C++17
+    in critical systems" is Copyright The MISRA Consortium Limited © 2023.
+
+ */
+
+/* version check */ -cond('%PCLP_NO_LNT_VERSION_CHECK%' != '1' && (%LINT_MAJOR_VERSION% != 2025 || %LINT_PATCH_LEVEL% != 1),
+    +fatal_error("This version of PC-lint Plus is not compatible with this
+                 configuration file. This configuration file is intended
+                 for PC-lint Plus 2025 SP1. It is recommended that the usage
+                 of a configuration file aligns with the intended version.
+                 To check the version of PC-lint Plus, use the -version option.")
+)
+
+/* Add an indication to message 900 that this file was employed */
+    -append(900,[MISRA C++:2023])
+
+
+
+/**** Rule 0.0.1 (Req) ************/
+/* A function shall not contain unreachable statements */
+
+    /* 527 - statement is unreachable */
+    +e527
+    +elib(527)
+    -append(527,[MISRA C++:2023 Rule 0.0.1, required])
+
+    /* 681 - loop not entered */
+    +e681
+    +elib(681)
+    -append(681,[MISRA C++:2023 Rule 0.0.1, required])
+
+    /* 827 - loop not reachable */
+    +e827
+    +elib(827)
+    -append(827,[MISRA C++:2023 Rule 0.0.1, required])
+
+
+/**** Rule 0.0.2 (Adv) ************/
+/* Controlling expressions should not be invariant */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 685 - relational always evaluates to true/false */
+    +e685
+    +elib(685)
+    -append(685,[MISRA C++:2023 Rule 0.0.2, advisory])
+
+    /* 774 - boolean always evaluates to true/false */
+    +e774
+    +elib(774)
+    -append(774,[MISRA C++:2023 Rule 0.0.2, advisory])
+
+    /* 650 - constant out of range for operator */
+    +e650
+    +elib(650)
+    -append(650,[MISRA C++:2023 Rule 0.0.2, advisory])
+
+
+/**** Rule 0.1.1 (Adv) ************/
+/* A value should not be unnecessarily written to a local object */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 438 - last value assigned not used */
+    +e438
+    +elib(438)
+    -append(438,[MISRA C++:2023 Rule 0.1.1, advisory])
+
+    /* 838 - previous value assigned to not used */
+    +e838
+    +elib(838)
+    -append(838,[MISRA C++:2023 Rule 0.1.1, advisory])
+
+
+/**** Rule 0.1.2 (Req) ************/
+/* The value returned by a function shall be used */
+
+    /* 534 - ignoring return value of function */
+    +equery(534, not {
+        msgSymbolParam(1).FunctionDecl.isOverloadedOperator
+        not msgSymbolParam(1).FunctionDecl.getNameAsString == "operator()"
+    })
+    +elib(534)
+    -append(534,[MISRA C++:2023 Rule 0.1.2, required])
+
+
+/**** Rule 0.2.1 (Adv) ************/
+/* Variables with limited visibility should be used at least once */
+
+    /* 529 - local variable not subsequently referenced */
+    +e529
+    +elib(529)
+    -append(529,[MISRA C++:2023 Rule 0.2.1, advisory])
+
+
+/**** Rule 0.2.2 (Req) ************/
+/* A named function parameter shall be used at least once */
+
+    /* 715 - named function parameter not referenced */
+    +e715
+    +elib(715)
+    -append(715,[MISRA C++:2023 Rule 0.2.2, required])
+
+
+/**** Rule 0.2.3 (Adv) ************/
+/* Types with limited visibility should be used at least once */
+
+    /* not currently supported */
+
+
+/**** Rule 0.2.4 (Adv) ************/
+/* Functions with limited visibility should be used at least once */
+
+    /* 9480 - function with limited visibility is unused */
+    +e9480
+    +elib(9480)
+    -append(9480,[MISRA C++:2023 Rule 0.2.4, advisory])
+
+/**** Dir 0.3.1 (Adv) ************/
+/* Floating-point arithmetic should be used appropriately */
+
+    /* not statically checkable */
+
+
+/**** Dir 0.3.2 (Req) ************/
+/* A function call shall not violate the function's preconditions */
+
+    /* not statically checkable */
+
+
+/**** Rule 4.1.1 (Req) ************/
+/* A program shall conform to ISO/IEC 14882:2017 (C++17) */
+
+    /* not currently supported */
+
+
+/**** Rule 4.1.2 (Adv) ************/
+/* Deprecated features should not be used */
+
+    /* 829 - warn on header usage */
+    +e829
+    +elib(829)
+
+    +headerwarn(codecvt)
+    -append(829(codecvt),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    /* 986 - target type of type alias is deprecated */
+    +e986
+    +elib(986)
+
+    -deprecate(function, std::uncaught_exception)
+    -append(586(std::uncaught_exception),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -deprecate(function, std::not1)
+    -append(586(std::not1),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -deprecate(function, std::not2)
+    -append(586(std::not2),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -deprecate(function, std::get_temporary_buffer)
+    -append(586(std::get_temporary_buffer),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -deprecate(function, std::return_temporary_buffer)
+    -append(586(std::return_temporary_buffer),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    -deprecate(type, std::iterator)
+    -deprecate(basetype, std::iterator)
+    -append(586(std::iterator),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -append(986(std::iterator),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    -deprecate(type, std::raw_storage_iterator)
+    -deprecate(basetype, std::raw_storage_iterator)
+    -append(586(std::raw_storage_iterator),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -append(986(std::raw_storage_iterator),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    -deprecate(type, std::unary_negate)
+    -deprecate(basetype, std::unary_negate)
+    -append(586(std::unary_negate),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -append(986(std::unary_negate),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    -deprecate(type, std::binary_negate)
+    -deprecate(basetype, std::binary_negate)
+    -append(586(std::binary_negate),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -append(986(std::binary_negate),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    -deprecate(type, std::wbuffer_convert)
+    -deprecate(basetype, std::wbuffer_convert)
+    -append(586(std::wbuffer_convert),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -append(986(std::wbuffer_convert),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    -deprecate(type, std::wstring_convert)
+    -deprecate(basetype, std::wstring_convert)
+    -append(586(std::wstring_convert),[MISRA C++:2023 Rule 4.1.2, advisory])
+    -append(986(std::wstring_convert),[MISRA C++:2023 Rule 4.1.2, advisory])
+
+    /* 1906 - exception specification for function */
+    +e1906
+    +elib(1906)
+    -append(1906,[MISRA C++:2023 Rule 4.1.2, advisory])
+
+
+/**** Rule 4.1.3 (Req) ************/
+/* There shall be no occurrence of undefined or critical unspecified behaviour */
+
+    /* not currently supported */
+
+
+/**** Rule 4.6.1 (Req) ************/
+/* Operations on a memory location shall be sequenced appropriately */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 564 - variable depends on order of evaluation */
+    +e564
+    +elib(564)
+    -append(564,[MISRA C++:2023 Rule 4.6.1, required])
+
+
+/**** Rule 5.0.1 (Adv) ************/
+/* Trigraph-like sequences should not be used */
+
+    /* 584 - trigraph sequence detected (when trigraphs are disabled with -ftg) */
+    +e584
+    +elib(584)
+    -append(584,[MISRA C++:2023 Rule 5.0.1, advisory])
+
+    /* 854 - trigraph sequence converted (when trigraphs are enabled) */
+    +e854
+    +elib(854)
+    -append(854,[MISRA C++:2023 Rule 5.0.1, advisory])
+
+    /* 9060 - trigraph sequence in comment */
+    +e9060
+    +elib(9060)
+    -append(9060,[MISRA C++:2023 Rule 5.0.1, advisory])
+
+
+/**** Rule 5.7.1 (Req) ************/
+/* The character sequence / * shall not be used within a C-style comment */
+
+    /* 602 - nested C-style comment */
+    +e602
+    +elib(602)
+    -append(602,[MISRA C++:2023 Rule 5.7.1, required])
+
+
+/**** Dir 5.7.2 (Adv) ************/
+/* Sections of code should not be commented out */
+
+    /* 9184 - condition of #if directive is integer literal zero */
+    +e9184
+    +elib(9184)
+    -append(9184,[MISRA C++:2023 Directive 5.7.2, advisory])
+
+    /* 9155 - comment may contain commented-out code */
+    +e9155
+    +elib(9155)
+    -append(9155,[MISRA C++:2023 Directive 5.7.2, advisory])
+
+
+/**** Rule 5.7.3 (Req) ************/
+/* Line-splicing shall not be used in / / comments */
+
+    /* 427 - C++ style comment continued via back-slash */
+    +e427
+    +elib(427)
+    -append(427,[MISRA C++:2023 Rule 5.7.3, required])
+
+
+/**** Rule 5.10.1 (Req) ************/
+/* User-defined identifiers shall have an appropriate form */
+
+    /* not currently supported */
+
+
+/**** Rule 5.13.1 (Req) ************/
+/* Within character literals and non raw-string literals, \ shall only be used to form a defined escape sequence or universal character name */
+
+    /* 606 - non-ANSI escape sequence */
+    +e606
+    +elib(606)
+    -append(606,[MISRA C++:2023 Rule 5.13.1, required])
+
+
+/**** Rule 5.13.2 (Req) ************/
+/* Octal escape sequences, hexadecimal escape sequences and universal character names shall be terminated */
+
+    /* 9039 - potentially confusing escape sequence usage */
+    +e9039
+    +elib(9039)
+    -append(9039,[MISRA C++:2023 Rule 5.13.2, required])
+
+/**** Rule 5.13.3 (Req) ************/
+/* Octal constants shall not be used */
+
+    /* 9001 - octal constant used */
+    +e9001
+    +elib(9001)
+    -append(9001,[MISRA C++:2023 Rule 5.13.3, required])
+
+
+/**** Rule 5.13.4 (Req) ************/
+/* Unsigned integer literals shall be appropriately suffixed */
+
+    /* 9048 - unsigned integer literal without a 'U' suffix */
+    +e9048
+    +elib(9048)
+    -append(9048,[MISRA C++:2023 Rule 5.13.4, required])
+
+
+/**** Rule 5.13.5 (Req) ************/
+/* The lowercase form of L shall not be used as the first character in a literal suffix */
+
+    /* 620 -suspicious constant (L or one?) */
+    +e620
+    +elib(620)
+    -append(620,[MISRA C++:2023 Rule 5.13.5, required])
+
+
+/**** Rule 5.13.6 (Req) ************/
+/* An integer-literal of type long long shall not use a single L or l in any suffix */
+
+    /* 9251 - integer literal with L/l suffix should have LL/ll suffix */
+    +e9251
+    +elib(9251)
+    -append(9251,[MISRA C++:2023 Rule 5.13.6, required])
+
+
+/**** Rule 5.13.7 (Req) ************/
+/* String literals with different encoding prefixes shall not be concatenated */
+
+    /* 707 - mixing narrow and wide string literals in concatenation */
+    +e707
+    +elib(707)
+    -append(707,[MISRA C++:2023 Rule 5.13.7, required])
+
+    /* 1107 - invalid concatenation of wide string literals of different kinds */
+    +e1107
+    +elib(1107)
+    -append(1107,[MISRA C++:2023 Rule 5.13.7, required])
+
+
+/**** Rule 6.0.1 (Req) ************/
+/* Block scope declarations shall not be visually ambiguous */
+
+    /* 3704 - empty parentheses here declare a function, not a variable */
+    +e3704
+    +elib(3704)
+    -append(3704,[MISRA C++:2023 Rule 6.0.1, required])
+
+    /* 3705 - parenthetic disambiguation results in function declaration */
+    +e3705
+    +elib(3705)
+    -append(3705,[MISRA C++:2023 Rule 6.0.1, required])
+
+    /* 9108 - function declared at block scope */
+    +e9108
+    +elib(9108)
+    -append(9108,[MISRA C++:2023 Rule 6.0.1, required])
+
+    /* 2710 - declarator enclosed in redundant parentheses */
+    +e2710
+    +elib(2710)
+    -append(2710,[MISRA C++:2023 Rule 6.0.1, required])
+
+/**** Rule 6.0.2 (Adv) ************/
+/* When an array with external linkage is declared, its size should be explicitly specified */
+
+    /* 9067 - extern array declared without size or initializer */
+    +e9067
+    +elib(9067)
+    -append(9067,[MISRA C++:2023 Rule 6.0.2, advisory])
+
+
+/**** Rule 6.0.3 (Adv) ************/
+/* The only declarations in the global namespace should be main, namespace declarations and extern "C" declarations */
+
+    /* 9141 - global declaration of symbol */
+    +equery(9141,"!msgSymbolParam(1).NamespaceAliasDecl")
+    +elib(9141)
+    -append(9141,[MISRA C++:2023 Rule 6.0.3, advisory])
+
+    /* 9255 - global inline namespace */
+    +e9255
+    +elib(9255)
+    -append(9255,[MISRA C++:2023 Rule 6.0.3, advisory])
+
+
+/**** Rule 6.0.4 (Req) ************/
+/* The identifier main shall not be used for a function other than the global function main */
+
+    /* 9142 - function main declared outside the global namespace */
+    +e9142
+    +elib(9142)
+    -append(9142,[MISRA C++:2023 Rule 6.0.4, required])
+
+
+/**** Rule 6.2.1 (Req) ************/
+/* The one-definition rule shall not be violated */
+
+    /* 631 - tag defined differently */
+    +e631
+    +elib(631)
+    -append(631,[MISRA C++:2023 Rule 6.2.1, required])
+
+    /* 2467 - multiple definitions of function */
+    +e2467
+    +elib(2467)
+    -append(2467,[MISRA C++:2023 Rule 6.2.1, required])
+
+    /* 2469 - multiple definitions of variable */
+    +e2469
+    +elib(2469)
+    -append(2469,[MISRA C++:2023 Rule 6.2.1, required])
+
+
+/**** Rule 6.2.2 (Req) ************/
+/* All declarations of a variable or function shall have the same type */
+
+    /* not currently supported */
+
+
+/**** Rule 6.2.3 (Req) ************/
+/* The source code used to implement an entity shall appear only once */
+
+    /* not currently supported */
+
+
+/**** Rule 6.2.4 (Req) ************/
+/* A header file shall not contain definitions of functions or objects that are non-inline and have external linkage */
+
+    /* 9107 - header cannot be included in more than one translation unit because of the definition of symbol */
+    +e9107
+    +elib(9107)
+    -append(9107,[MISRA C++:2023 Rule 6.2.4, required])
+
+
+/**** Rule 6.4.1 (Req) ************/
+/* A variable declared in an inner scope shall not hide a variable declared in an outer scope */
+
+    /* 578 - declaration hides outer scope symbol */
+    +e578
+    +elib(578)
+    -append(578,[MISRA C++:2023 Rule 6.4.1, required])
+
+
+/**** Rule 6.4.2 (Req) ************/
+/* Derived classes shall not conceal functions that are inherited from their bases */
+
+    /* 9274 - derived function/variable conceals base function */
+    +e9274
+    +elib(9274)
+    -append(9274,[MISRA C++:2023 Rule 6.4.2, required])
+
+/**** Rule 6.4.3 (Req) ************/
+/* A name that is present in a dependent base shall not be resolved by unqualified lookup */
+
+    /* 9250 - unqualified name lookup in class template with dependent base class */
+    +e9250
+    +elib(9250)
+    -append(9250,[MISRA C++:2023 Rule 6.4.3, required])
+
+
+/**** Rule 6.5.1 (Adv) ************/
+/* A function or object with external linkage should be introduced in a header file */
+
+    /* 902 - non-static function __symbol__ declared outside of a header */
+    +e902
+    +elib(902)
+    -append(902,[MISRA C++:2023 Rule 6.5.1, advisory])
+
+
+/**** Rule 6.5.2 (Adv) ************/
+/* Internal linkage should be specified appropriately */
+
+    /* 9481 - symbol with internal linkage declared static/extern */
+    +e9481
+    +elib(9481)
+    -append(9481,[MISRA C++:2023 Rule 6.5.2, advisory])
+
+/**** Rule 6.7.1 (Req) ************/
+/* Local variables shall not have static storage duration */
+
+    /* 9257 - local non-const variable has static/thread storage duration */
+    +e9257
+    +elib(9257)
+    -append(9257,[MISRA C++:2023 Rule 6.7.1, required])
+
+
+/**** Rule 6.7.2 (Req) ************/
+/* Global variables shall not be used */
+
+    /* 9283 - non-constexpr global variable explicitly initialized */
+    +e9283
+    +elib(9283)
+    -append(9283,[MISRA C++:2023 Rule 6.7.2, required])
+
+    /* 9284 - non-constexpr global variable used */
+    +e9284
+    +elib(9284)
+    -append(9284,[MISRA C++:2023 Rule 6.7.2, required])
+
+
+/**** Rule 6.8.1 (Req) ************/
+/* An object shall not be accessed outside of its lifetime */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 449 - memory was likely previously deallocated */
+    +e449
+    +elib(449)
+    -append(449,[MISRA C++:2023 Rule 6.8.1, required])
+
+
+/**** Rule 6.8.2 (Mand) ************/
+/* A function must not return a reference or a pointer to a local variable with automatic storage duration */
+
+    /* 604 - returning address of auto variable */
+    +e604
+    +elib(604)
+    -append(604,[MISRA C++:2023 Rule 6.8.2, mandatory])
+
+
+/**** Rule 6.8.3 (Req) ************/
+/* An assignment operator shall not assign the address of an object with automatic storage duration to an object with a greater lifetime */
+
+    /* 733 - likely assigning address of local variable to outer scope pointer */
+    +e733
+    +elib(733)
+    -append(733,[MISRA C++:2023 Rule 6.8.3, required])
+
+    /* 789 - assigning address of auto variable to static */
+    +e789
+    +elib(789)
+    -append(789,[MISRA C++:2023 Rule 6.8.3, required])
+
+
+/**** Rule 6.8.4 (Adv) ************/
+/* Member functions returning references to their object should be ref-qualified appropriately */
+
+    /* 1806 - member function returning reference to its object is not ref-qualified appropriately */
+    +e1806
+    +elib(1806)
+    -append(1806,[MISRA C++:2023 Rule 6.8.4, advisory])
+
+
+/**** Rule 6.9.1 (Req) ************/
+/* The same type aliases shall be used in all declarations of the same entity */
+
+    /* 9073 - parameter of function has type alias name type difference with previous declaration */
+    +e9073
+    +elib(9073)
+    -append(9073,[MISRA C++:2023 Rule 6.9.1, required])
+
+    /* 9168 - variable has type alias name difference with previous declaration */
+    +e9168
+    +elib(9168)
+    -append(9168,[MISRA C++:2023 Rule 6.9.1, required])
+
+    /* 9094 - return type has type alias name difference with previous declaration */
+    +e9094
+    +elib(9094)
+    -append(9094,[MISRA C++:2023 Rule 6.9.1, required])
+
+
+/**** Rule 6.9.2 (Adv) ************/
+/* The names of the standard signed integer types and standard unsigned integer types should not be used */
+
+    /* 970 - use of modifier or type outside of a typedef */
+    +estring(970,short,int,long,signed,unsigned)
+    +elib(970)
+    -append(970(short),[MISRA C++:2023 Rule 6.9.2, advisory])
+    -append(970(int),[MISRA C++:2023 Rule 6.9.2, advisory])
+    -append(970(long),[MISRA C++:2023 Rule 6.9.2, advisory])
+    -append(970(signed),[MISRA C++:2023 Rule 6.9.2, advisory])
+    -append(970(unsigned),[MISRA C++:2023 Rule 6.9.2, advisory])
+
+/**** Rule 7.0.1 (Req) ************/
+/* There shall be no conversion from type bool */
+
+    /* 483 - switching on a boolean value */
+    +e483
+    +elib(483)
+    -append(483,[MISRA C++:2023 Rule 7.0.1, required])
+
+    /* 921 - explicit cast */
+    +etype(921,_Bool)
+    +etype(921,bool)
+    +elib(921)
+    -append(921,[MISRA C++:2023 Rule 7.0.1, required])
+
+    /* 1785 - implicit conversion from Boolean */
+    +e1785
+    +elib(1785)
+    -append(1785,[MISRA C++:2023 Rule 7.0.1, required])
+
+    /* 9111 - boolean expression used with non-permitted operator */
+    +e9111
+    +elib(9111)
+    -append(9111,[MISRA C++:2023 Rule 7.0.1, required])
+
+
+/**** Rule 7.0.2 (Req) ************/
+/* There shall be no conversion to type bool */
+
+    /* 9268 - conversion to type bool */
+    +e9268
+    +elib(9268)
+    -append(9268,[MISRA C++:2023 Rule 7.0.2, required])
+
+
+/**** Rule 7.0.3 (Req) ************/
+/* The numerical value of a character shall not be used */
+
+    /* 9490 - conversion to/from character category type */
+    +e9490
+    +elib(9490)
+    -append(9490,[MISRA C++:2023 Rule 7.0.3, required])
+
+/**** Rule 7.0.4 (Req) ************/
+/* The operands of bitwise operators and shift operators shall be appropriate */
+
+    /* 9265 - inappropriate bitwise/shift operand */
+    +e9265
+    +elib(9265)
+    -append(9265,[MISRA C++:2023 Rule 7.0.4, required])
+
+
+/**** Rule 7.0.5 (Req) ************/
+/* Integral promotion and the usual arithmetic conversions shall not change the signedness or the type category of an operand */
+
+    /* not currently supported */
+
+
+/**** Rule 7.0.6 (Req) ************/
+/* Assignment between numeric types shall be appropriate */
+
+    /* not currently supported */
+
+
+/**** Rule 7.11.1 (Req) ************/
+/* nullptr shall be the only form of the null-pointer-constant */
+
+    /* 910 - implicit conversion of null pointer constant to pointer */
+    +e910
+    +elib(910)
+    -append(910,[MISRA C++:2023 Rule 7.11.1, required])
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(macro, NULL)
+    -append(586(NULL),[MISRA C++:2023 Rule 7.11.1, required])
+
+
+/**** Rule 7.11.2 (Req) ************/
+/* An array passed as a function argument shall not decay to a pointer */
+
+    /* 9132 - array type passed to function expecting a pointer */
+    +e9132
+    +elib(9132)
+    -append(9132,[MISRA C++:2023 Rule 7.11.2, required])
+
+
+/**** Rule 7.11.3 (Req) ************/
+/* A conversion from function type to pointer-to-function type shall only occur in appropriate contexts */
+
+    /* 9147 - implicit function-to-pointer decay */
+    +e9147
+    +elib(9147)
+    -append(9147,[MISRA C++:2023 Rule 7.11.3, required])
+
+
+/**** Rule 8.0.1 (Adv) ************/
+/* Parentheses should be used to make the meaning of an expression appropriately explicit */
+
+    /* 9050 - dependence placed on operator precedence */
+    +e9050
+    +elib(9050)
+    -append(9050,[MISRA C++:2023 Rule 8.0.1, advisory])
+
+    /* 9097 - unparenthesized argument to sizeof operator */
+    +e9097
+    +elib(9097)
+    -append(9097,[MISRA C++:2023 Rule 8.0.1, advisory])
+
+
+/**** Rule 8.1.1 (Req) ************/
+/* A non-transient lambda shall not implicitly capture this */
+
+    /* 9477 - non-transient lambda implicitly captures 'this' */
+    +e9477
+    +elib(9477)
+    -append(9477,[MISRA C++:2023 Rule 8.1.1, required])
+
+/**** Rule 8.1.2 (Adv) ************/
+/* Variables should be captured explicitly in a non-transient lambda */
+
+    /* 9478 - non-transient lambda implicitly captures a variable */
+    +e9478
+    +elib(9478)
+    -append(9478,[MISRA C++:2023 Rule 8.1.2, advisory])
+
+/**** Rule 8.2.1 (Req) ************/
+/* A virtual base class shall only be cast to a derived class by means of dynamic_cast */
+
+    /* 3418 - 'reinterpret_cast' behaves differently than 'static_cast' */
+    +e3418
+    +elib(3418)
+    -append(3418(virtual base),[MISRA C++:2023 Rule 8.2.1, required])
+
+
+/**** Rule 8.2.2 (Req) ************/
+/* C-style casts and functional notation casts shall not be used */
+
+    /* 1924 - use of c-style cast (except to void) */
+    +e1924
+    +elib(1924)
+    -append(1924,[MISRA C++:2023 Rule 8.2.2, required])
+
+    /* 1946 - use of functional-style cast */
+    +e1946
+    +elib(1946)
+    -append(1946,[MISRA C++:2023 Rule 8.2.2, required])
+
+
+/**** Rule 8.2.3 (Req) ************/
+/* A cast shall not remove any const or volatile qualification from the type accessed via a pointer or by reference */
+
+    /* 9005 - cast drops qualifier */
+    +estring(9005,const,volatile)
+    +elib(9005)
+    -append(9005(const),[MISRA C++:2023 Rule 8.2.3, required])
+    -append(9005(volatile),[MISRA C++:2023 Rule 8.2.3, required])
+
+
+/**** Rule 8.2.4 (Req) ************/
+/* Casts shall not be performed between a pointer to function and any other type */
+
+    /* 9074 - conversion between pointer to function type and differing type */
+    +e9074
+    +elib(9074)
+    -append(9074,[MISRA C++:2023 Rule 8.2.4, required])
+
+    /* 9285 - conversion between pointer to member type and differing type */
+    +e9285
+    +elib(9285)
+    -append(9285,[MISRA C++:2023 Rule 8.2.4, required])
+
+
+/**** Rule 8.2.5 (Req) ************/
+/* reinterpret_cast shall not be used */
+
+    /* 9164 - reinterpret_cast used */
+    +equery(9164,
+        not msgTypeParam(1).isDependentType
+        not msgTypeParam(2).isDependentType
+        not (msgTypeParam(1).isPointerType and msgTypeParam(1).getPointeeType.isObjectType and
+            msgTypeParam(2).isPointerType and {
+                $pointee_type = msgTypeParam(2).getPointeeType.getAtomicUnqualifiedType
+                $pointee_type == getVoidType or $pointee_type == getCharType or
+                $pointee_type == getUnsignedCharType or $pointee_type.isStdByteType
+            })
+        not (msgTypeParam(1).isPointerType and msgTypeParam(2).isIntegerType and
+            msgTypeParam(2).getTypeSizeInBits >= msgTypeParam(1).getTypeSizeInBits)
+    )
+    +elib(9164)
+    -append(9164,[MISRA C++:2023 Rule 8.2.5, required])
+
+
+/**** Rule 8.2.6 (Req) ************/
+/* An object with integral, enumerated, or pointer to void type shall not be cast to a pointer type */
+
+    /* 9286 - conversion from int/enum/void* to pointer type */
+    +e9286
+    +elib(9286)
+    -append(9286,[MISRA C++:2023 Rule 8.2.6, required])
+
+
+/**** Rule 8.2.7 (Adv) ************/
+/* A cast should not convert a pointer type to an integral type */
+
+    /* 9091 - casting from pointer type to integer type */
+    +e9091
+    +elib(9091)
+    -append(9091,[MISRA C++:2023 Rule 8.2.7, advisory])
+
+
+/**** Rule 8.2.8 (Req) ************/
+/* An object pointer type shall not be cast to an integral type other than std::uintptr_t or std::intptr_t */
+
+    /* 9078 - conversion between object pointer type and integer */
+    +equery(9078,"msgTypeParam(1).isPointerType")
+    -etype(9078,std::intptr_t)
+    -etype(9078,std::uintptr_t)
+    +elib(9078)
+    -append(9078,[MISRA C++:2023 Rule 8.2.8, required])
+
+
+/**** Rule 8.2.9 (Req) ************/
+/* The operand to typeid shall not be an expression of polymorphic class type */
+
+    /* 9161 - operand to typeid operator has polymorphic type */
+    +e9161
+    +elib(9161)
+    -append(9161,[MISRA C++:2023 Rule 8.2.9, required])
+
+
+/**** Rule 8.2.10 (Req) ************/
+/* Functions shall not call themselves, either directly or indirectly */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 9070 - function is recursive */
+    +e9070
+    +elib(9070)
+    -append(9070,[MISRA C++:2023 Rule 8.2.10, required])
+
+
+/**** Rule 8.2.11 (Req) ************/
+/* An argument passed via ellipsis shall have an appropriate type */
+
+    /* 4078 - cannot pass object of type through variadic; call will abort at runtime */
+    +e4078
+    +elib(4078)
+    -append(4078,[MISRA C++:2023 Rule 8.2.11, required])
+
+
+/**** Rule 8.3.1 (Adv) ************/
+/* The built-in unary - operator should not be applied to an expression of unsigned type */
+
+    /* 9134 - unary minus applied to operand with unsigned underlying type */
+    +e9134
+    +elib(9134)
+    -append(9134,[MISRA C++:2023 Rule 8.3.1, advisory])
+
+
+/**** Rule 8.3.2 (Adv) ************/
+/* The built-in unary + operator should not be used */
+
+    /* 9207 - built-in unary plus operator encountered */
+    +e9207
+    +elib(9207)
+    -append(9207,[MISRA C++:2023 Rule 8.3.2, advisory])
+
+
+/**** Rule 8.7.1 (Req) ************/
+/* Pointer arithmetic shall not form an invalid pointer */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 415 - likely out of bounds pointer access */
+    +e415
+    +elib(415)
+    -append(415,[MISRA C++:2023 Rule 8.7.1, required])
+
+    /* 416 - likely creating out-of-bounds pointer */
+    +e416
+    +elib(416)
+    -append(416,[MISRA C++:2023 Rule 8.7.1, required])
+
+    /* 419 - apparent data overrun for function */
+    +e419
+    +elib(419)
+    -append(419,[MISRA C++:2023 Rule 8.7.1, required])
+
+    /* 420 - apparent access beyond array for function */
+    +e420
+    +elib(420)
+    -append(420,[MISRA C++:2023 Rule 8.7.1, required])
+
+    /* 428 - likely indexing before the beginning of an allocation */
+    +e428
+    +elib(428)
+    -append(428,[MISRA C++:2023 Rule 8.7.1, required])
+
+
+/**** Rule 8.7.2 (Req) ************/
+/* Subtraction between pointers shall only be applied to pointers that address elements of the same array */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    +e947          /* pointer subtraction */
+    +elib(947)
+    -append(947,[MISRA C++:2023 Rule 8.7.2, required])
+
+
+/**** Rule 8.9.1 (Req) ************/
+/* The built-in relational operators >, >=, < and <= shall not be applied to objects of pointer type, except where they point to elements of the same array */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    +e946          /* relational operator applied to pointers */
+    +elib(946)
+    -append(946,[MISRA C++:2023 Rule 8.9.1, required])
+
+
+/**** Rule 8.14.1 (Adv) ************/
+/* The right-hand operand of a logical && or || operator should not contain persistent side effects */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 9007 - side effects on right hand of logical operator */
+    +e9007
+    +elib(9007)
+    -append(9007,[MISRA C++:2023 Rule 8.14.1, advisory])
+
+
+/**** Rule 8.18.1 (Mand) ************/
+/* An object or subobject must not be copied to an overlapping object */
+
+    /* 464 - buffer arguments in call to function overlap */
+    +e464
+    +elib(464)
+    -append(464,[MISRA C++:2023 Rule 8.18.1, mandatory])
+
+    /* 2507 - assignment between overlapping objects is not well defined */
+    +e2507
+    +elib(2507)
+    -append(2507,[MISRA C++:2023 Rule 8.18.1, mandatory])
+
+/**** Rule 8.18.2 (Adv) ************/
+/* The result of an assignment operator should not be used */
+
+    /* 720 - boolean test of assignment */
+    +e720
+    +elib(720)
+    -append(720,[MISRA C++:2023 Rule 8.18.2, advisory])
+
+    /* 820 - boolean test of parenthesized assignment */
+    +e820
+    +elib(820)
+    -append(820,[MISRA C++:2023 Rule 8.18.2, advisory])
+
+    /* 9084 - result of assignment operator used */
+    +e9084
+    +elib(9084)
+    -append(9084,[MISRA C++:2023 Rule 8.18.2, advisory])
+
+
+/**** Rule 8.19.1 (Adv) ************/
+/* The comma operator should not be used */
+
+    /* 9008 - comma operator used */
+    +e9008
+    +elib(9008)
+    -append(9008,[MISRA C++:2023 Rule 8.19.1, advisory])
+
+
+/**** Rule 8.20.1 (Adv) ************/
+/* An unsigned arithmetic operation with constant operands should not wrap */
+
+    /* 2421 - evaluation of constant expression results in unsigned wrap-around */
+    +e2421
+    +elib(2421)
+    -append(2421,[MISRA C++:2023 Rule 8.20.1, advisory])
+
+
+/**** Rule 9.2.1 (Req) ************/
+/* An explicit type conversion shall not be an expression statement */
+
+    /* 9269 - functional cast is an expression statement */
+    +e9269
+    +elib(9269)
+    -append(9269,[MISRA C++:2023 Rule 9.2.1, required])
+
+/**** Rule 9.3.1 (Req) ************/
+/* The body of an iteration-statement or a selection-statement shall be a compound-statement */
+
+    /* 9012 - body should be a compound statement */
+    +e9012
+    +elib(9012)
+    -append(9012,[MISRA C++:2023 Rule 9.3.1, required])
+
+
+/**** Rule 9.4.1 (Req) ************/
+/* All if ... else if constructs shall be terminated with an else statement */
+
+    /* 9013 - no 'else' at end of 'if ... else if' chain */
+    +e9013
+    +elib(9013)
+    -append(9013,[MISRA C++:2023 Rule 9.4.1, required])
+
+
+/**** Rule 9.4.2 (Req) ************/
+/* The structure of a switch statement shall be appropriate */
+
+    /* 9270 - departure from MISRA C++:2023 switch structure */
+    +e9270
+    +elib(9270)
+    -append(9270,[MISRA C++:2023 Rule 9.4.2, required])
+
+/**** Rule 9.5.1 (Adv) ************/
+/* Legacy for statements should be simple */
+
+    /* not currently supported */
+
+
+/**** Rule 9.5.2 (Req) ************/
+/* A for-range-initializer shall contain at most one function call */
+
+    /* 3907 - multiple calls in for-range-init */
+    +e3907
+    +elib(3907)
+    -append(3907,[MISRA C++:2023 Rule 9.5.2, required])
+
+
+/**** Rule 9.6.1 (Adv) ************/
+/* The goto statement should not be used */
+
+    /* 801 - goto statement used */
+    +e801
+    +elib(801)
+    -append(801,[MISRA C++:2023 Rule 9.6.1, advisory])
+
+
+/**** Rule 9.6.2 (Req) ************/
+/* A goto statement shall reference a label in a surrounding block */
+
+    /* switch case body not enclosed by compound statement treated as block */
+    +fsb
+
+    /* 9041 - goto appears in block which is not nested in block containing label */
+    +e9041
+    +elib(9041)
+    -append(9041,[MISRA C++:2023 Rule 9.6.2, required])
+
+
+/**** Rule 9.6.3 (Req) ************/
+/* The goto statement shall jump to a label declared later in the function body */
+
+    /* 9064 - goto references earlier label */
+    +e9064
+    +elib(9064)
+    -append(9064,[MISRA C++:2023 Rule 9.6.3, required])
+
+
+/**** Rule 9.6.4 (Req) ************/
+/* A function declared with the [[noreturn]] attribute shall not return */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 2436 - function declared 'noreturn' should not return */
+    +e2436
+    +elib(2436)
+    -append(2436,[MISRA C++:2023 Rule 9.6.4, required])
+
+
+/**** Rule 9.6.5 (Req) ************/
+/* A function with non-void return type shall return a value on all paths */
+
+    /* 533 - function should return a value */
+    +e533
+    +elib(533)
+    -append(533,[MISRA C++:2023 Rule 9.6.5, required])
+
+
+/**** Rule 10.0.1 (Adv) ************/
+/* A declaration should not declare more than one variable or member variable */
+
+    /* 9146 - multiple declarators in a declaration */
+    +e9146
+    +elib(9146)
+    -append(9146,[MISRA C++:2023 Rule 10.0.1, advisory])
+
+
+/**** Rule 10.1.1 (Adv) ************/
+/* The target type of a pointer or lvalue reference parameter should be const-qualified appropriately */
+
+    /* Enable "could be made const" messages for unreferenced variables */
+    +fuv
+
+    /* Report parameters even if exclusively cast to void */
+    -fcv
+
+    /* 818 - parameter of function could be pointer to const */
+    +e818
+    +elib(818)
+    -append(818,[MISRA C++:2023 Rule 10.1.1, advisory])
+
+    /* 1764 - reference parameter of function could be reference to const */
+    +e1764
+    +elib(1764)
+    -append(1764,[MISRA C++:2023 Rule 10.1.1, advisory])
+
+
+/**** Rule 10.1.2 (Req) ************/
+/* The volatile qualifier shall be used appropriately */
+
+    /* 9256 - inappropriate volatile qualifier */
+    +e9256
+    +elib(9256)
+    -append(9256,[MISRA C++:2023 Rule 10.1.2, required])
+
+
+/**** Rule 10.2.1 (Req) ************/
+/* An enumeration shall be defined with an explicit underlying type */
+
+    /* 9418 - enum does not have an explicitly specified underlying type */
+    +equery(9418,
+        not msgSymbolParam(1).getDeclContext.LinkageSpecDecl.isCLanguageLinkage &&
+        not msgSymbolParam(1).EnumDecl : {
+            $initialized_enums = 0
+            $num_enums = getNumEnumerators
+            $cur_enum = 1
+            while ($cur_enum <= $num_enums && $initialized_enums == 0) {
+                if (getEnumerator($cur_enum).getInitExpr) { $initialized_enums += 1 }
+                $cur_enum += 1
+            }
+            $initialized_enums == 0
+        }
+    )
+    +elib(9418)
+    -append(9418,[MISRA C++:2023 Rule 10.2.1, required])
+
+
+/**** Rule 10.2.2 (Adv) ************/
+/* Unscoped enumerations should not be declared */
+
+    /* 9419 - enum is not a scoped enumeration */
+    +equery(9419,"!msgSymbolParam(1).EnumDecl.getDeclContext.RecordDecl")
+    +elib(9419)
+    -append(9419,[MISRA C++:2023 Rule 10.2.2, advisory])
+
+
+/**** Rule 10.2.3 (Req) ************/
+/* The numeric value of an unscoped enumeration with no fixed underlying type shall not be used */
+
+    /* not currently supported */
+
+
+/**** Rule 10.3.1 (Adv) ************/
+/* There should be no unnamed namespaces in header files */
+
+    /* 1751 - anonymous namespace declared in a header file */
+    +e1751
+    +elib(1751)
+    -append(1751,[MISRA C++:2023 Rule 10.3.1, advisory])
+
+
+/**** Rule 10.4.1 (Req) ************/
+/* The asm declaration shall not be used */
+
+    /* 9217 - assembly language instruction within a function */
+    +e9217
+    +elib(9217)
+    -append(9217,[MISRA C++:2023 Rule 10.4.1, required])
+
+    /* 9220 - assembly language instruction is not encapsulated in a function */
+    +e9220
+    +elib(9220)
+    -append(9220,[MISRA C++:2023 Rule 10.4.1, required])
+
+
+/**** Rule 11.3.1 (Adv) ************/
+/* Variables of array type should not be declared */
+
+    /* 9436 - symbol has array type */
+    +equery(9436,
+        not msgSymbolParam(1).ValueDecl.getType.isReferenceType
+        not {
+            msgSymbolParam(1).ValueDecl.getType.getArrayElementType.isAnyCharacterType
+            msgSymbolParam(1).ValueDecl.getType.getArrayElementType.getCanonicalType.getAtomicUnqualifiedType != getSignedCharType
+            msgSymbolParam(1).ValueDecl.getType.getArrayElementType.getCanonicalType.getAtomicUnqualifiedType != getUnsignedCharType
+            msgSymbolParam(1).VarDecl:{getType.isConstQualified && getAnyInitializer : { StringLiteral or InitListExpr.isStringLiteralInit }} ||
+            msgSymbolParam(1).FieldDecl:{getType.isConstQualified && getInClassInitializer : { StringLiteral or InitListExpr.isStringLiteralInit }}
+        }
+    )
+
+    +elib(9436)
+    -append(9436,[MISRA C++:2023 Rule 11.3.1, advisory])
+
+
+/**** Rule 11.3.2 (Adv) ************/
+/* The declaration of an object should contain no more than two levels of pointer indirection */
+
+    /* 9025 - more than two levels of pointer indirection */
+    +e9025
+    +elib(9025)
+    -append(9025,[MISRA C++:2023 Rule 11.3.2, advisory])
+
+
+/**** Rule 11.6.1 (Adv) ************/
+/* All variables should be initialized */
+
+    /* 901 - variable not initialized by definition */
+    +e901
+    +elib(901)
+    -append(901,[MISRA C++:2023 Rule 11.6.1, advisory])
+
+
+/**** Rule 11.6.2 (Mand) ************/
+/* The value of an object must not be read before it has been set */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 530 - likely using an uninitialized value */
+    +e530
+    +elib(530)
+    -append(530,[MISRA C++:2023 Rule 11.6.2, mandatory])
+
+
+/**** Rule 11.6.3 (Req) ************/
+/* Within an enumerator list, the value of an implicitly-specified enumeration constant shall be unique */
+
+    /* 488 - duplicate enumerator values */
+    +e488
+    +elib(488)
+    -append(488,[MISRA C++:2023 Rule 11.6.3, required])
+
+
+/**** Rule 12.2.1 (Adv) ************/
+/* Bit-fields should not be declared */
+
+    /* 9253 - bit-field declared */
+    +e9253
+    +elib(9253)
+    -append(9253,[MISRA C++:2023 Rule 12.2.1, advisory])
+
+
+/**** Rule 12.2.2 (Req) ************/
+/* A bit-field shall have an appropriate type */
+
+    /* 9212 - bit field type is not explicitly signed int or unsigned int */
+    +e9212
+    -equery(9212,
+        $t = msgTypeParam(1).getCanonicalType
+        not $t.isChar16Type
+        not $t.isChar32Type
+        not $t.isWideCharType
+        not $t == getCharType
+        
+        $invalid_enum = false
+        if ($t.isEnumeralType) {
+            $ut = $t.getAsTagDecl.EnumDecl.getIntegerType
+            if ($ut.isChar16Type || $ut.isChar32Type || $ut.isWideCharType || $ut == getCharType) { $invalid_enum = true }
+            if (!$t.getAsTagDecl.EnumDecl.isFixed) { $invalid_enum = true }
+        }   
+        not $invalid_enum
+    )
+    +elib(9212)
+    -append(9212,[MISRA C++:2023 Rule 12.2.2, required])
+
+    /* 678 - member field length too small for enum precision */
+    +e678
+    +elib(678)
+    -append(678,[MISRA C++:2023 Rule 12.2.2, required])
+
+
+/**** Rule 12.2.3 (Req) ************/
+/* A named bit-field with signed integer type shall not have a length of one bit */
+
+    /* 9088 - named signed single-bit bit-field */
+    +e9088
+    +elib(9088)
+    -append(9088,[MISRA C++:2023 Rule 12.2.3, required])
+
+
+/**** Rule 12.3.1 (Req) ************/
+/* The union keyword shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(keyword, union)
+    -append(586(union),[MISRA C++:2023 Rule 12.3.1, required])
+
+
+/**** Rule 13.1.1 (Adv) ************/
+/* Classes should not be inherited virtually */
+
+    /* 9174 - inheriting from virtual base class */
+    +e9174
+    +elib(9174)
+    -append(9174,[MISRA C++:2023 Rule 13.1.1, advisory])
+
+
+/**** Rule 13.1.2 (Req) ************/
+/* An accessible base class shall not be both virtual and non-virtual in the same hierarchy */
+
+    /* 1748 - non-virtual base class included twice in class */
+    +equery(1748,"isVirtuallyDerivedFrom(msgSymbolParam(2).CXXRecordDecl msgSymbolParam(1).CXXRecordDecl)")
+    +elib(1748)
+    -append(1748,[MISRA C++:2023 Rule 13.1.2, required])
+
+
+/**** Rule 13.3.1 (Req) ************/
+/* User-declared member functions shall use the virtual, override and final specifiers appropriately */
+
+    /* 9421 - virtual function overrides and is not marked with 'override' or 'final' */
+    +e9421
+    +elib(9421)
+    -append(9421,[MISRA C++:2023 Rule 13.3.1, required])
+
+    /* 9422 - virtual function should specify exactly one of 'virtual', 'override', or 'final' */
+    +e9422
+    +elib(9422)
+    -append(9422,[MISRA C++:2023 Rule 13.3.1, required])
+
+
+/**** Rule 13.3.2 (Req) ************/
+/* Parameters in an overriding virtual function shall not specify different default arguments */
+
+    /* 1953 - default argument of parameter in function is not a constant expression with the same value as the overridden function */
+    +e1953
+    +elib(1953)
+    -append(1953,[MISRA C++:2023 Rule 13.3.2, required])
+
+/**** Rule 13.3.3 (Req) ************/
+/* The parameters in all declarations or overrides of a function shall either be unnamed or have identical names */
+
+    /* 9072 - parameter has different name than previous declaration  */
+    +e9072
+    +elib(9072)
+    -append(9072,[MISRA C++:2023 Rule 13.3.3, required])
+
+    /* 9272 - parameter of function has different name than overridden function */
+    +e9272
+    +elib(9272)
+    -append(9272,[MISRA C++:2023 Rule 13.3.3, required])
+
+
+/**** Rule 13.3.4 (Req) ************/
+/* A comparison of a potentially virtual pointer to member function shall only be with nullptr */
+
+    /* 9486 - potentially virtual pointer to member function should only be compared to nullptr */
+    +e9486
+    +elib(9486)
+    -append(9486,[MISRA C++:2023 Rule 13.3.4, required])
+
+/**** Rule 14.1.1 (Adv) ************/
+/* Non-static data members should be either all private or all public */
+
+    /* 9413 - class contains data members of differing access levels */
+    +e9413
+    +elib(9413)
+    -append(9413,[MISRA C++:2023 Rule 14.1.1, advisory])
+
+    /* 9417 - data member has protected access level */
+    +e9417
+    +elib(9417)
+    -append(9417,[MISRA C++:2023 Rule 14.1.1, advisory])
+
+
+/**** Rule 15.0.1 (Req) ************/
+/* Special member functions shall be provided appropriately */
+
+    /* 1980 - special member function for class is defined in a different file than the destructor, copy operations, or move operations */
+    +e1980
+    +elib(1980)
+    -append(1980,[MISRA C++:2023 Rule 15.0.1, required])
+
+    /* 1981 - class is not categorized as unmovable, move-only, or copy-enabled */
+    +e1981
+    +elib(1981)
+    -append(1981,[MISRA C++:2023 Rule 15.0.1, required])
+
+    /* 1982 - class with customized copy or move operations lacks a customized destructor */
+    +e1982
+    +elib(1982)
+    -append(1982,[MISRA C++:2023 Rule 15.0.1, required])
+
+    /* 1983 - customized destructor is empty */
+    +e1983
+    +elib(1983)
+    -append(1983,[MISRA C++:2023 Rule 15.0.1, required])
+
+    /* 1984 - move-only / copy-enabled class has customized destructor but lacks customized copy or move operations */
+    +e1984
+    +elib(1984)
+    -append(1984,[MISRA C++:2023 Rule 15.0.1, required])
+
+    /* 1985 - public base of class lacks a (public virtual / protected non-virtual) destructor */
+    +e1985
+    +elib(1985)
+    -append(1985,[MISRA C++:2023 Rule 15.0.1, required])
+
+/**** Rule 15.0.2 (Adv) ************/
+/* User-provided copy and move member functions of a class should have appropriate signatures */
+
+    /* 1724 - parameter of copy constructor should be a const reference */
+    +e1724
+    +elib(1724)
+    -append(1724,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 3401 - parameter to move constructor is an rvalue reference to const */
+    +e3401
+    +elib(3401)
+    -append(3401,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9185 - assignment operator declared without lvalue ref-qualifier */
+    +equery(9185,msgSymbolParam(1).CXXMethodDecl:{isCopyAssignmentOperator||isMoveAssignmentOperator})
+    +elib(9185)
+    -append(9185,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9405 - move constructor for class should be declared 'noexcept' */
+    +e9405
+    +elib(9405)
+    -append(9405,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9406 - move assignment operator should be declared 'noexcept' */
+    +e9406
+    +elib(9406)
+    -append(9406,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9407 - copy assignment operator should not be virtual */
+    +e9407
+    +elib(9407)
+    -append(9407,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9408 - copy assignment operator should take a const reference type */
+    +e9408
+    +elib(9408)
+    -append(9408,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9409 - copy assignment operator should return a non-const lvalue-reference type */
+    +equery(9409,"!msgSymbolParam(1).FunctionDecl.getReturnType.isVoidType")
+    +elib(9409)
+    -append(9409,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9410 - move assignment operator should not be virtual */
+    +e9410
+    +elib(9410)
+    -append(9410,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9411 - move assignment operator should take a non-const reference type */
+    +e9411
+    +elib(9411)
+    -append(9411,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+    /* 9412 - move assignment operator should return a non-const lvalue-reference type */
+    +equery(9412,"!msgSymbolParam(1).FunctionDecl.getReturnType.isVoidType")
+    +elib(9412)
+    -append(9412,[MISRA C++:2023 Rule 15.0.2, advisory])
+
+
+/**** Rule 15.1.1 (Req) ************/
+/* An object's dynamic type shall not be used from within its constructor or destructor */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 1506 - call to virtual function within a constructor/destructor */
+    +e1506
+    +elib(1506)
+    -append(1506,[MISRA C++:2023 Rule 15.1.1, required])
+
+
+/**** Rule 15.1.2 (Adv) ************/
+/* All constructors of a class should explicitly initialize all of its virtual base classes and immediate base classes */
+
+    /* 1928 - call to virtual function within a constructor/destructor */
+    +equery(1928,"!msgTypeParam(1).getAsCXXRecordDecl.isEmpty")
+    +elib(1928)
+    -append(1928,[MISRA C++:2023 Rule 15.1.2, advisory])
+
+
+/**** Rule 15.1.3 (Req) ************/
+/* Conversion operators and constructors that are callable with a single argument shall be explicit */
+
+    /* 1930 - (non-explicit) conversion operator found */
+    +e1930
+    +elib(1930)
+    -append(1930,[MISRA C++:2023 Rule 15.1.3, required])
+
+    /* 1931 - constructor can be used for implicit conversions */
+    +e1931
+    +elib(1931)
+    -append(1931,[MISRA C++:2023 Rule 15.1.3, required])
+
+
+/**** Rule 15.1.4 (Adv) ************/
+/* All direct, non-static data members of a class should be initialized before the class object is accessible */
+
+    /* 9484 - data member without an initializer is absent from initializer list for constructor */
+    +e9484
+    +elib(9484)
+    -append(9484,[MISRA C++:2023 Rule 15.1.4, advisory])
+
+    /* 9485 - object definition of aggregate class type lacks explicit initialization for data member */
+    +e9485
+    +elib(9485)
+    -append(9485,[MISRA C++:2023 Rule 15.1.4, advisory])
+
+/**** Rule 15.1.5 (Req) ************/
+/* A class shall only define an initializer-list constructor when it is the only constructor */
+
+    /* 9492 - class defines both initializer-list constructor and another constructor */
+    +e9492
+    +elib(9492)
+    -append(9492,[MISRA C++:2023 Rule 15.1.5, required])
+
+
+/**** Dir 15.8.1 (Req) ************/
+/* User-provided copy assignment operators and move assignment operators shall handle self-assignment */
+
+    /* 1529 - assignment operator should check for self-assignment */
+    +e1529
+    +elib(1529)
+    -append(1529,[MISRA C++:2023 Directive 15.8.1, required])
+
+
+/**** Rule 16.5.1 (Req) ************/
+/* The logical AND and logical OR operators shall not be overloaded */
+
+    /* 1753 - overloading operator precludes short-circuit evaluation */
+    +e1753
+    +elib(1753)
+    -estring(1753,",")
+    -append(1753,[MISRA C++:2023 Rule 16.5.1, required])
+
+
+/**** Rule 16.5.2 (Req) ************/
+/* The address-of operator shall not be overloaded */
+
+    /* 9135 - unary operator & overloaded */
+    +e9135
+    +elib(9135)
+    -append(9135,[MISRA C++:2023 Rule 16.5.2, required])
+
+
+/**** Rule 16.6.1 (Adv) ************/
+/* Symmetrical operators should only be implemented as non-member functions */
+
+    /* 1956 - symmetric operator should be a non-member function */
+    +e1956
+    +elib(1956)
+    -append(1956,[MISRA C++:2023 Rule 16.6.1, advisory])
+
+
+/**** Rule 17.8.1 (Req) ************/
+/* Function templates shall not be explicitly specialized */
+
+    /* 9179 - explicit function template specialization */
+    +e9179
+    +elib(9179)
+    -append(9179,[MISRA C++:2023 Rule 17.8.1, required])
+
+/**** Rule 18.1.1 (Req) ************/
+/* An exception object shall not have pointer type */
+
+    /* 9154 - throwing a pointer */
+    +e9154
+    +elib(9154)
+    -append(9154,[MISRA C++:2023 Rule 18.1.1, required])
+
+
+/**** Rule 18.1.2 (Req) ************/
+/* An empty throw shall only occur within the compound-statement of a catch handler */
+
+    /* 9156 - rethrow outside of catch block */
+    +e9156
+    +elib(9156)
+    -append(9156,[MISRA C++:2023 Rule 18.1.2, required])
+
+
+/**** Rule 18.3.1 (Adv) ************/
+/* There should be at least one exception handler to catch all otherwise unhandled exceptions */
+
+    /* not currently supported */
+
+
+/**** Rule 18.3.2 (Req) ************/
+/* An exception of class type shall be caught by const reference or reference */
+
+    /* 1752 - catch parameter is not a reference */
+    +e1752
+    +elib(1752)
+    -append(1752,[MISRA C++:2023 Rule 18.3.2, required])
+
+
+/**** Rule 18.3.3 (Req) ************/
+/* Handlers for a function-try-block of a constructor or destructor shall not refer to non-static members from their class or its bases */
+
+    /* 3433 - constructor/destructor function-try-block handler references non-static member */
+    +e3433
+    +elib(3433)
+    -append(3433,[MISRA C++:2023 Rule 18.3.3, required])
+
+
+/**** Rule 18.4.1 (Req) ************/
+/* Exception-unfriendly functions shall be noexcept */
+
+    /* 9472 - exception-unfriendly function is not noexcept */
+    +e9472
+    +elib(9472)
+    -append(9472,[MISRA C++:2023 Rule 18.4.1, required])
+
+    /* 9473 - function pointer argument is not noexcept */
+    +e9473
+    +elib(9473)
+    -append(9473,[MISRA C++:2023 Rule 18.4.1, required])
+
+    /* 9474 - copy constructor for thrown class is not noexcept */
+    +e9474
+    +elib(9474)
+    -append(9474,[MISRA C++:2023 Rule 18.4.1, required])
+
+    /* 9475 - constructor/function called in initializer for global variable is not noexcept */
+    +e9475
+    +elib(9475)
+    -append(9475,[MISRA C++:2023 Rule 18.4.1, required])
+
+/**** Rule 18.5.1 (Adv) ************/
+/* A noexcept function should not attempt to propagate an exception to the calling function */
+
+    /* not currently supported */
+
+
+/**** Rule 18.5.2 (Adv) ************/
+/* Program-terminating functions should not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, abort)
+    -append(586(abort),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, exit)
+    -append(586(exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, _Exit)
+    -append(586(_Exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, quick_exit)
+    -append(586(quick_exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, terminate)
+    -append(586(terminate),[MISRA C++:2023 Rule 18.5.2, advisory])
+
+    -deprecate(function, std::abort)
+    -append(586(std::abort),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, std::exit)
+    -append(586(std::exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, std::_Exit)
+    -append(586(std::_Exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, std::quick_exit)
+    -append(586(std::quick_exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(function, std::terminate)
+    -append(586(std::terminate),[MISRA C++:2023 Rule 18.5.2, advisory])
+
+    -deprecate(macro, abort)
+    -append(586(abort),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(macro, exit)
+    -append(586(exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(macro, _Exit)
+    -append(586(_Exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(macro, quick_exit)
+    -append(586(quick_exit),[MISRA C++:2023 Rule 18.5.2, advisory])
+    -deprecate(macro, terminate)
+    -append(586(terminate),[MISRA C++:2023 Rule 18.5.2, advisory])
+
+    /* Allow abort to be called from the assert macro */
+    -emacro(586,assert)
+
+
+/**** Rule 19.0.1 (Req) ************/
+/* A line whose first token is # shall be a valid preprocessing directive */
+
+    /* 16 - unknown preprocessor directive */
+    +e16
+    +elib(16)
+    -append(16,[MISRA C++:2023 Rule 19.0.1, required])
+
+    /* 544 - directive not followed by EOL */
+    +e544
+    +elib(544)
+    -append(544,[MISRA C++:2023 Rule 19.0.1, required])
+
+    /* 9160 - unknown preprocessor directive in conditionally excluded region */
+    +e9160
+    +elib(9160)
+    -append(9160,[MISRA C++:2023 Rule 19.0.1, required])
+
+
+/**** Rule 19.0.2 (Req) ************/
+/* Function-like macros shall not be defined */
+
+    /* You may use:
+            -emacro(9026, *macro-name*)
+       to suppress this message for macros whose definitions contain __LINE__,
+       __FILE__, __func__, #, or ## as specified by the guideline exception,
+       as appropriate.
+    */
+
+    /* 9026 - function-like macro defined */
+    +e9026
+    +elib(9026)
+    -append(9026,[MISRA C++:2023 Rule 19.0.2, required])
+
+
+/**** Rule 19.0.3 (Adv) ************/
+/* #include directives should only be preceded by preprocessor directives or comments */
+
+    /* 9019 - declaration before #include */
+    +e9019
+    +elib(9019)
+    -append(9019,[MISRA C++:2023 Rule 19.0.3, advisory])
+
+
+/**** Rule 19.0.4 (Adv) ************/
+/* #undef should only be used for macros defined previously in the same file */
+
+    /* 9261 - #undef for macro references a macro defined in a different file */
+    +e9261
+    +elib(9261)
+    -append(9261,[MISRA C++:2023 Rule 19.0.4, advisory])
+
+    /* 9262 - #undef used for an undefined macro */
+    +e9262
+    +elib(9262)
+    -append(9262,[MISRA C++:2023 Rule 19.0.4, advisory])
+
+/**** Rule 19.1.1 (Req) ************/
+/* The defined preprocessor operator shall be used appropriately */
+
+    /* 491 - non-standard use of 'defined' preprocessor operator */
+    +e491
+    +elib(491)
+    -append(491,[MISRA C++:2023 Rule 19.1.1, required])
+
+
+/**** Rule 19.1.2 (Req) ************/
+/* All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if, #ifdef or #ifndef directive to which they are related */
+
+    /* 8 - unclosed #if */
+    +e8
+    +elib(8)
+    -append(8,[MISRA C++:2023 Rule 19.1.2, required])
+
+
+/**** Rule 19.1.3 (Req) ************/
+/* All identifiers used in the controlling expression of #if or #elif preprocessing directives shall be defined prior to evaluation */
+
+    /* 553 - undefined preprocessor variable */
+    +e553
+    +elib(553)
+    -append(553,[MISRA C++:2023 Rule 19.1.3, required])
+
+
+/**** Rule 19.2.1 (Req) ************/
+/* Precautions shall be taken in order to prevent the contents of a header file being included more than once */
+
+    /* 967 - header file does not have a standard include guard */
+    +e967
+    +elib(967)
+    -append(967,[MISRA C++:2023 Rule 19.2.1, required])
+
+
+/**** Rule 19.2.2 (Req) ************/
+/* The #include directive shall be followed by either a <filename> or "filename" sequence */
+
+    /* 12 - need < or " after #include */
+    +e12
+    +elib(12)
+    -append(12,[MISRA C++:2023 Rule 19.2.2, required])
+
+
+/**** Rule 19.2.3 (Req) ************/
+/* The ' or " or \ characters and the / * or / / character sequences shall not occur in a header file name */
+
+    /* 9020 - header file name contains non-standard character */
+    +e9020
+    +elib(9020)
+    -append(9020,[MISRA C++:2023 Rule 19.2.3, required])
+
+
+/**** Rule 19.3.1 (Adv) ************/
+/* The # and ## preprocessor operators should not be used */
+
+    /* 9024 -pasting/stringize operator used in definition of macro */
+    +e9024
+    +elib(9024)
+    -append(9024,[MISRA C++:2023 Rule 19.3.1, advisory])
+
+
+/**** Rule 19.3.2 (Req) ************/
+/* A macro parameter immediately following a # operator shall not be immediately followed by a ## operator */
+
+    /* 484 - stringize operator followed by macro parameter followed by pasting operator */
+    +e484
+    +elib(484)
+    -append(484,[MISRA C++:2023 Rule 19.3.2, required])
+
+
+/**** Rule 19.3.3 (Req) ************/
+/* The argument to a mixed-use macro parameter shall not be subject to further expansion */
+
+    /* 9015 - macro appearing in argument of macro is used both with and without '#/##' and is subject to further replacement */
+    +e9015
+    +elib(9015)
+    -append(9015,[MISRA C++:2023 Rule 19.3.3, required])
+
+
+/**** Rule 19.3.4 (Req) ************/
+/* Parentheses shall be used to ensure macro arguments are expanded appropriately */
+
+    /* 665 - unparenthesized parameter in macro is passed an expression */
+    +e665
+    +elib(665)
+    -append(665,[MISRA C++:2023 Rule 19.3.4, required])
+
+
+/**** Rule 19.3.5 (Req) ************/
+/* Tokens that look like a preprocessing directive shall not occur within a macro argument */
+
+    /* 436 - preprocessor directive in invocation of macro */
+    +e436
+    +elib(436)
+    -append(436,[MISRA C++:2023 Rule 19.3.5, required])
+
+
+/**** Rule 19.6.1 (Adv) ************/
+/* The #pragma directive and the _Pragma operator should not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(ppw, pragma)
+    -append(586(pragma),[MISRA C++:2023 Rule 19.6.1, advisory])
+    -deprecate(macro, _Pragma)
+    -append(586(_Pragma),[MISRA C++:2023 Rule 19.6.1, advisory])
+
+
+/**** Rule 21.2.1 (Req) ************/
+/* The library functions atof, atoi, atol and atoll from <cstdlib> shall not be used */
+
+    +e586
+    +elib(586)
+
+    -deprecate(function, atof)
+    -append(586(atof),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(function, atoi)
+    -append(586(atoi),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(function, atol)
+    -append(586(atol),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(function, atoll)
+    -append(586(atoll),[MISRA C++:2023 Rule 21.2.1, required])
+
+    -deprecate(function, std::atof)
+    -append(586(std::atof),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(function, std::atoi)
+    -append(586(std::atoi),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(function, std::atol)
+    -append(586(std::atol),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(function, std::atoll)
+    -append(586(std::atoll),[MISRA C++:2023 Rule 21.2.1, required])
+
+    -deprecate(macro, atof)
+    -append(586(atof),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(macro, atoi)
+    -append(586(atoi),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(macro, atol)
+    -append(586(atol),[MISRA C++:2023 Rule 21.2.1, required])
+    -deprecate(macro, atoll)
+    -append(586(atoll),[MISRA C++:2023 Rule 21.2.1, required])
+
+
+/**** Rule 21.2.2 (Req) ************/
+/* The string handling functions from <cstring>, <cstdlib>, <cwchar> and <cinttypes> shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, strcat)
+    -append(586(strcat),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strchr)
+    -append(586(strchr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strcmp)
+    -append(586(strcmp),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strcoll)
+    -append(586(strcoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strcpy)
+    -append(586(strcpy),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strcspn)
+    -append(586(strcspn),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strerror)
+    -append(586(strerror),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strlen)
+    -append(586(strlen),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strncat)
+    -append(586(strncat),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strncmp)
+    -append(586(strncmp),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strncpy)
+    -append(586(strncpy),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strpbrk)
+    -append(586(strpbrk),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strrchr)
+    -append(586(strrchr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strspn)
+    -append(586(strspn),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strstr)
+    -append(586(strstr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtok)
+    -append(586(strtok),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strxfrm)
+    -append(586(strxfrm),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtol)
+    -append(586(strtol),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtoll)
+    -append(586(strtoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtoul)
+    -append(586(strtoul),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtoull)
+    -append(586(strtoull),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtod)
+    -append(586(strtod),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtof)
+    -append(586(strtof),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtold)
+    -append(586(strtold),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, fgetwc)
+    -append(586(fgetwc),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, fputwc)
+    -append(586(fputwc),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstol)
+    -append(586(wcstol),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstoll)
+    -append(586(wcstoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstoul)
+    -append(586(wcstoul),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstoull)
+    -append(586(wcstoull),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstod)
+    -append(586(wcstod),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstof)
+    -append(586(wcstof),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstold)
+    -append(586(wcstold),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtoumax)
+    -append(586(strtoumax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, strtoimax)
+    -append(586(strtoimax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstoumax)
+    -append(586(wcstoumax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, wcstoimax)
+    -append(586(wcstoimax),[MISRA C++:2023 Rule 21.2.2, required])
+
+    -deprecate(function, std::strcat)
+    -append(586(std::strcat),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strchr)
+    -append(586(std::strchr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strcmp)
+    -append(586(std::strcmp),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strcoll)
+    -append(586(std::strcoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strcpy)
+    -append(586(std::strcpy),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strcspn)
+    -append(586(std::strcspn),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strerror)
+    -append(586(std::strerror),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strlen)
+    -append(586(std::strlen),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strncat)
+    -append(586(std::strncat),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strncmp)
+    -append(586(std::strncmp),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strncpy)
+    -append(586(std::strncpy),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strpbrk)
+    -append(586(std::strpbrk),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strrchr)
+    -append(586(std::strrchr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strspn)
+    -append(586(std::strspn),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strstr)
+    -append(586(std::strstr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtok)
+    -append(586(std::strtok),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strxfrm)
+    -append(586(std::strxfrm),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtol)
+    -append(586(std::strtol),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtoll)
+    -append(586(std::strtoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtoul)
+    -append(586(std::strtoul),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtoull)
+    -append(586(std::strtoull),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtod)
+    -append(586(std::strtod),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtof)
+    -append(586(std::strtof),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtold)
+    -append(586(std::strtold),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::fgetwc)
+    -append(586(std::fgetwc),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::fputwc)
+    -append(586(std::fputwc),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstol)
+    -append(586(std::wcstol),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstoll)
+    -append(586(std::wcstoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstoul)
+    -append(586(std::wcstoul),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstoull)
+    -append(586(std::wcstoull),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstod)
+    -append(586(std::wcstod),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstof)
+    -append(586(std::wcstof),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstold)
+    -append(586(std::wcstold),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtoumax)
+    -append(586(std::strtoumax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::strtoimax)
+    -append(586(std::strtoimax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstoumax)
+    -append(586(std::wcstoumax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(function, std::wcstoimax)
+    -append(586(std::wcstoimax),[MISRA C++:2023 Rule 21.2.2, required])
+
+    -deprecate(macro, strcat)
+    -append(586(strcat),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strchr)
+    -append(586(strchr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strcmp)
+    -append(586(strcmp),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strcoll)
+    -append(586(strcoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strcpy)
+    -append(586(strcpy),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strcspn)
+    -append(586(strcspn),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strerror)
+    -append(586(strerror),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strlen)
+    -append(586(strlen),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strncat)
+    -append(586(strncat),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strncmp)
+    -append(586(strncmp),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strncpy)
+    -append(586(strncpy),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strpbrk)
+    -append(586(strpbrk),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strrchr)
+    -append(586(strrchr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strspn)
+    -append(586(strspn),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strstr)
+    -append(586(strstr),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtok)
+    -append(586(strtok),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strxfrm)
+    -append(586(strxfrm),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtol)
+    -append(586(strtol),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtoll)
+    -append(586(strtoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtoul)
+    -append(586(strtoul),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtoull)
+    -append(586(strtoull),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtod)
+    -append(586(strtod),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtof)
+    -append(586(strtof),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtold)
+    -append(586(strtold),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, fgetwc)
+    -append(586(fgetwc),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, fputwc)
+    -append(586(fputwc),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstol)
+    -append(586(wcstol),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstoll)
+    -append(586(wcstoll),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstoul)
+    -append(586(wcstoul),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstoull)
+    -append(586(wcstoull),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstod)
+    -append(586(wcstod),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstof)
+    -append(586(wcstof),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstold)
+    -append(586(wcstold),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtoumax)
+    -append(586(strtoumax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, strtoimax)
+    -append(586(strtoimax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstoumax)
+    -append(586(wcstoumax),[MISRA C++:2023 Rule 21.2.2, required])
+    -deprecate(macro, wcstoimax)
+    -append(586(wcstoimax),[MISRA C++:2023 Rule 21.2.2, required])
+
+
+/**** Rule 21.2.3 (Req) ************/
+/* The library function system from <cstdlib> shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(function, system)
+    -append(586(system),[MISRA C++:2023 Rule 21.2.3, required])
+    -deprecate(function, std::system)
+    -append(586(std::system),[MISRA C++:2023 Rule 21.2.3, required])
+    -deprecate(macro, system)
+    -append(586(system),[MISRA C++:2023 Rule 21.2.3, required])
+
+
+/**** Rule 21.2.4 (Req) ************/
+/* The macro offsetof shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+    -deprecate(macro, offsetof)
+    -append(586(offsetof),[MISRA C++:2023 Rule 21.2.4, required])
+
+
+/**** Rule 21.6.1 (Adv) ************/
+/* Dynamic memory should not be used */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, calloc)
+    -append(586(calloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, malloc)
+    -append(586(malloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, realloc)
+    -append(586(realloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, free)
+    -append(586(free),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, aligned_alloc)
+    -append(586(aligned_alloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+
+    -deprecate(function, std::calloc)
+    -append(586(std::calloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, std::malloc)
+    -append(586(std::malloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, std::realloc)
+    -append(586(std::realloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, std::free)
+    -append(586(std::free),[MISRA C++:2023 Rule 21.6.1, advisory])
+    -deprecate(function, std::aligned_alloc)
+    -append(586(std::aligned_alloc),[MISRA C++:2023 Rule 21.6.1, advisory])
+
+
+/**** Rule 21.6.2 (Req) ************/
+/* Dynamic memory shall be managed automatically */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, calloc)
+    -append(586(calloc),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, malloc)
+    -append(586(malloc),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, realloc)
+    -append(586(realloc),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, free)
+    -append(586(free),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, aligned_alloc)
+    -append(586(aligned_alloc),[MISRA C++:2023 Rule 21.6.2, required])
+
+    -deprecate(function, std::calloc)
+    -append(586(std::calloc),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, std::malloc)
+    -append(586(std::malloc),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, std::realloc)
+    -append(586(std::realloc),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, std::free)
+    -append(586(std::free),[MISRA C++:2023 Rule 21.6.2, required])
+    -deprecate(function, std::aligned_alloc)
+    -append(586(std::aligned_alloc),[MISRA C++:2023 Rule 21.6.2, required])
+
+    /* 9173 - use of non-placement allocation function */
+    +e9173
+    +elib(9173)
+    -append(9173,[MISRA C++:2023 Rule 21.6.2, required])
+
+
+/**** Rule 21.6.3 (Req) ************/
+/* Advanced memory management shall not be used */
+
+    /* 9280 - advanced memory management function used */
+    +e9280
+    +elib(9280)
+    -append(9280,[MISRA C++:2023 Rule 21.6.3, required])
+
+/**** Rule 21.6.4 (Req) ************/
+/* If a project defines either a sized or unsized version of a global operator delete, then both shall be defined */
+
+    +fzd   /* Enable sized deallocations */
+
+    /* 3904 - globally defined unsized/sized operator delete does not have complimentary sized/unsized definition */
+    +e3904
+    +elib(3904)
+    -append(3904,[MISRA C++:2023 Rule 21.6.4, required])
+
+
+/**** Rule 21.6.5 (Req) ************/
+/* A pointer to an incomplete class type shall not be deleted */
+
+    /* 1404 - deleting an object before that type is defined */
+    +e1404
+    +elib(1404)
+    -append(1404,[MISRA C++:2023 Rule 21.6.5, required])
+
+
+/**** Rule 21.10.1 (Req) ************/
+/* The features of <cstdarg> shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(macro, va_arg)
+    -append(586(va_arg),[MISRA C++:2023 Rule 21.10.1, required])
+    -deprecate(macro, va_start)
+    -append(586(va_start),[MISRA C++:2023 Rule 21.10.1, required])
+    -deprecate(macro, va_end)
+    -append(586(va_end),[MISRA C++:2023 Rule 21.10.1, required])
+    -deprecate(macro, va_copy)
+    -append(586(va_copy),[MISRA C++:2023 Rule 21.10.1, required])
+    -deprecate(type, va_list)
+    -append(586(va_list),[MISRA C++:2023 Rule 21.10.1, required])
+    -deprecate(type, std::va_list)
+    -append(586(std::va_list),[MISRA C++:2023 Rule 21.10.1, required])
+
+
+/**** Rule 21.10.2 (Req) ************/
+/* The standard header file <csetjmp> shall not be used */
+
+    /* 829 - warn on header usage */
+    +e829
+    +elib(829)
+
+    +headerwarn(setjmp.h)
+    -append(829(setjmp.h),[MISRA C++:2023 Rule 21.10.2, required])
+    +headerwarn(csetjmp)
+    -append(829(csetjmp),[MISRA C++:2023 Rule 21.10.2, required])
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, setjmp)
+    -append(586(setjmp),[MISRA C++:2023 Rule 21.10.2, required])
+    -deprecate(function, longjmp)
+    -append(586(longjmp),[MISRA C++:2023 Rule 21.10.2, required])
+    -deprecate(function, std::setjmp)
+    -append(586(std::setjmp),[MISRA C++:2023 Rule 21.10.2, required])
+    -deprecate(function, std::longjmp)
+    -append(586(std::longjmp),[MISRA C++:2023 Rule 21.10.2, required])
+
+    -deprecate(macro, setjmp)
+    -append(586(setjmp),[MISRA C++:2023 Rule 21.10.2, required])
+    -deprecate(macro, longjmp)
+    -append(586(longjmp),[MISRA C++:2023 Rule 21.10.2, required])
+
+    -deprecate(type, jmp_buf)
+    -append(586(jmp_buf),[MISRA C++:2023 Rule 21.10.2, required])
+    -deprecate(type, std::jmp_buf)
+    -append(586(std::jmp_buf),[MISRA C++:2023 Rule 21.10.2, required])
+
+
+/**** Rule 21.10.3 (Req) ************/
+/* The facilities provided by the standard header file <csignal> shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, signal)
+    -append(586(signal),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(function, raise)
+    -append(586(raise),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(function, std::signal)
+    -append(586(std::signal),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(function, std::raise)
+    -append(586(std::raise),[MISRA C++:2023 Rule 21.10.3, required])
+
+    -deprecate(macro, SIGABRT)
+    -append(586(SIGABRT),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIGFPE)
+    -append(586(SIGFPE),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIGILL)
+    -append(586(SIGILL),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIGINT)
+    -append(586(SIGINT),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIGSEGV)
+    -append(586(SIGSEGV),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIGTERM)
+    -append(586(SIGTERM),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIG_DFL)
+    -append(586(SIG_DFL),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIG_ERR)
+    -append(586(SIG_ERR),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(macro, SIG_IGN)
+    -append(586(SIG_IGN),[MISRA C++:2023 Rule 21.10.3, required])
+
+    -deprecate(type, sig_atomic_t)
+    -append(586(sig_atomic_t),[MISRA C++:2023 Rule 21.10.3, required])
+    -deprecate(type, std::sig_atomic_t)
+    -append(586(std::sig_atomic_t),[MISRA C++:2023 Rule 21.10.3, required])
+
+
+/**** Rule 22.3.1 (Req) ************/
+/* The assert macro shall not be used with a constant-expression */
+
+    /* This define is required to receive relevant messages with the query */
+    ++dassert(x)=__lint_assert(!!(x))
+
+    /* 2960 - integer constant expression provided to function */
+    +equery(2960,
+        msgSymbolParam(1).FunctionDecl.getNameAsString == "__lint_assert"
+        UnaryOperator.getOpcodeStr == "!"
+        UnaryOperator.getSubExpr.UnaryOperator.getOpcodeStr == "!"
+        UnaryOperator.getSubExpr.UnaryOperator.getSubExpr.ignoreImpCasts.ParenExpr.getSubExpr : {
+            not (CXXBoolLiteralExpr and CXXBoolLiteralExpr.getValue != true)
+            not (BinaryOperator and BinaryOperator.getOpcodeStr == "&&" and
+                     BinaryOperator.getLHS.CXXBoolLiteralExpr and
+                     BinaryOperator.getLHS.CXXBoolLiteralExpr.getValue != true and
+                     BinaryOperator.getRHS.ignoreImpCasts.StringLiteral)
+        }
+    )
+    -sem(__lint_assert,noliteral(1))
+    -append(2960,[MISRA C++:2023 Rule 22.3.1, required])
+
+
+/**** Rule 22.4.1 (Req) ************/
+/* The literal value zero shall be the only value assigned to errno */
+
+    /* 9180 - modification of errno other than by zero assignment */
+    +e9180
+    +elib(9180)
+    -append(9180,[MISRA C++:2023 Rule 22.4.1, required])
+
+/**** Rule 23.11.1 (Adv) ************/
+/* The raw pointer constructors of std::shared_ptr and std::unique_ptr should not be used */
+
+    /* 9289 - smart pointer's raw pointer constructor used */
+    +e9289
+    +elib(9289)
+    -append(9289,[MISRA C++:2023 Rule 23.11.1, required])
+
+/**** Rule 24.5.1 (Req) ************/
+/* The character handling functions from <cctype> and <cwctype> shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, isalnum)
+    -append(586(isalnum),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isalpha)
+    -append(586(isalpha),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, islower)
+    -append(586(islower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isupper)
+    -append(586(isupper),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isdigit)
+    -append(586(isdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isxdigit)
+    -append(586(isxdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iscntrl)
+    -append(586(iscntrl),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isgraph)
+    -append(586(isgraph),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isspace)
+    -append(586(isspace),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isblank)
+    -append(586(isblank),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, isprint)
+    -append(586(isprint),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, ispunct)
+    -append(586(ispunct),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, tolower)
+    -append(586(tolower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, toupper)
+    -append(586(toupper),[MISRA C++:2023 Rule 24.5.1, required])
+
+    -deprecate(function, iswalnum)
+    -append(586(iswalnum),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswalpha)
+    -append(586(iswalpha),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswlower)
+    -append(586(iswlower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswupper)
+    -append(586(iswupper),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswdigit)
+    -append(586(iswdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswxdigit)
+    -append(586(iswxdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswcntrl)
+    -append(586(iswcntrl),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswgraph)
+    -append(586(iswgraph),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswspace)
+    -append(586(iswspace),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswblank)
+    -append(586(iswblank),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswprint)
+    -append(586(iswprint),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswpunct)
+    -append(586(iswpunct),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, iswctype)
+    -append(586(iswctype),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, wctype)
+    -append(586(wctype),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, towlower)
+    -append(586(towlower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, towupper)
+    -append(586(towupper),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, towctrans)
+    -append(586(towctrans),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(function, wctrans)
+    -append(586(wctrans),[MISRA C++:2023 Rule 24.5.1, required])
+
+    -deprecate(macro, isalnum)
+    -append(586(isalnum),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isalpha)
+    -append(586(isalpha),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, islower)
+    -append(586(islower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isupper)
+    -append(586(isupper),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isdigit)
+    -append(586(isdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isxdigit)
+    -append(586(isxdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iscntrl)
+    -append(586(iscntrl),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isgraph)
+    -append(586(isgraph),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isspace)
+    -append(586(isspace),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isblank)
+    -append(586(isblank),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, isprint)
+    -append(586(isprint),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, ispunct)
+    -append(586(ispunct),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, tolower)
+    -append(586(tolower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, toupper)
+    -append(586(toupper),[MISRA C++:2023 Rule 24.5.1, required])
+
+    -deprecate(macro, iswalnum)
+    -append(586(iswalnum),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswalpha)
+    -append(586(iswalpha),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswlower)
+    -append(586(iswlower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswupper)
+    -append(586(iswupper),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswdigit)
+    -append(586(iswdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswxdigit)
+    -append(586(iswxdigit),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswcntrl)
+    -append(586(iswcntrl),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswgraph)
+    -append(586(iswgraph),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswspace)
+    -append(586(iswspace),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswblank)
+    -append(586(iswblank),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswprint)
+    -append(586(iswprint),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswpunct)
+    -append(586(iswpunct),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, iswctype)
+    -append(586(iswctype),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, wctype)
+    -append(586(wctype),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, towlower)
+    -append(586(towlower),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, towupper)
+    -append(586(towupper),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, towctrans)
+    -append(586(towctrans),[MISRA C++:2023 Rule 24.5.1, required])
+    -deprecate(macro, wctrans)
+    -append(586(wctrans),[MISRA C++:2023 Rule 24.5.1, required])
+
+
+/**** Rule 24.5.2 (Req) ************/
+/* The C++ Standard Library functions memcpy, memmove and memcmp from <cstring> shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, memcpy)
+    -append(586(memcpy),[MISRA C++:2023 Rule 24.5.2, required])
+    -deprecate(function, memmove)
+    -append(586(memmove),[MISRA C++:2023 Rule 24.5.2, required])
+    -deprecate(function, memcmp)
+    -append(586(memcmp),[MISRA C++:2023 Rule 24.5.2, required])
+
+    -deprecate(function, std::memcpy)
+    -append(586(std::memcpy),[MISRA C++:2023 Rule 24.5.2, required])
+    -deprecate(function, std::memmove)
+    -append(586(std::memmove),[MISRA C++:2023 Rule 24.5.2, required])
+    -deprecate(function, std::memcmp)
+    -append(586(std::memcmp),[MISRA C++:2023 Rule 24.5.2, required])
+
+    -deprecate(macro, memcpy)
+    -append(586(memcpy),[MISRA C++:2023 Rule 24.5.2, required])
+    -deprecate(macro, memmove)
+    -append(586(memmove),[MISRA C++:2023 Rule 24.5.2, required])
+    -deprecate(macro, memcmp)
+    -append(586(memcmp),[MISRA C++:2023 Rule 24.5.2, required])
+
+
+/**** Rule 25.5.1 (Req) ************/
+/* The setlocale and std::locale::global functions shall not be called */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, setlocale)
+    -append(586(setlocale),[MISRA C++:2023 Rule 25.5.1, required])
+    -deprecate(function, std::setlocale)
+    -append(586(std::setlocale),[MISRA C++:2023 Rule 25.5.1, required])
+    -deprecate(function, std::locale::global)
+    -append(586(std::locale::global),[MISRA C++:2023 Rule 25.5.1, required])
+
+
+/**** Rule 25.5.2 (Mand) ************/
+/* The pointers returned by the C++ Standard Library functions localeconv, getenv, setlocale or strerror must only be used as if they have pointer to const-qualified type */
+
+    +e2721      /* pointer returned from function, whose value should not be modified, is assigned to pointer to non-const */
+    +elib(2721)
+    -append(2721,[MISRA C++:2023 Rule 25.5.2, mandatory])
+
+    +etype(9223, const struct lconv *) /* value is modified using a pointer member of a const-qualified base */
+    +elib(9223)
+    -append(9223,[MISRA C++:2023 Rule 25.5.2, mandatory])
+
+/**** Rule 25.5.3 (Mand) ************/
+/* The pointer returned by the C++ Standard Library functions asctime, ctime, gmtime, localtime, localeconv, getenv, setlocale or strerror must not be used following a subsequent call to the same function */
+
+    /* While MISRA has declared this rule to be "undecidable", the
+     * following options are provided to assist: */
+
+    +e2422          /* use of likely stale pointer from function */
+    +elib(2422)
+    -append(2422,[MISRA C++:2023 Rule 25.5.3, mandatory])
+
+    +e2722          /* use of potentially stale pointer from function */
+    +elib(2722)
+    -append(2722,[MISRA C++:2023 Rule 25.5.3, mandatory])
+
+/**** Rule 26.3.1 (Adv) ************/
+/* std::vector should not be specialized with bool */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(basetype, std::vector<bool>)
+    -append(586(std::vector<bool>),[MISRA C++:2023 Rule 26.3.1, advisory])
+
+
+/**** Rule 28.3.1 (Req) ************/
+/* Predicates shall not have persistent side effects */
+
+    /* not currently supported */
+
+
+/**** Rule 28.6.1 (Req) ************/
+/* The argument to std::move shall be a non-const lvalue */
+
+    /* 3711 - move called with argument of const-qualified type */
+    +e3711
+    +elib(3711)
+    -append(3711,[MISRA C++:2023 Rule 28.6.1, required])
+
+    /* 3911 - move called with rvalue argument */
+    +e3911
+    +elib(3911)
+    -append(3911,[MISRA C++:2023 Rule 28.6.1, required])
+
+
+/**** Rule 28.6.2 (Req) ************/
+/* Forwarding references and std::forward shall be used together */
+
+    /* not currently supported */
+
+
+/**** Rule 28.6.3 (Req) ************/
+/* An object shall not be used while in a potentially moved-from state */
+
+    /* 1424 - object has been previously moved but is used */
+    +e1424
+    +elib(1424)
+    -append(1424,[MISRA C++:2023 Rule 28.6.3, required])
+
+    /* 1765 - object has been previously self-moved but is used */
+    +e1765
+    +elib(1765)
+    -append(1765,[MISRA C++:2023 Rule 28.6.3, required])
+
+/**** Rule 28.6.4 (Req) ************/
+/* The result of std::remove, std::remove_if, std::unique and empty shall be used */
+
+    /* 3718 - ignoring return value of std::remove/std::remove_if/std::unique/std::empty/std::unique_ptr::release */
+    +e3718
+    +elib(3718)
+    -append(3718,[MISRA C++:2023 Rule 28.6.4, required])
+
+/**** Rule 30.0.1 (Req) ************/
+/* The C Library input/output functions shall not be used */
+
+    /* 586 - name is deprecated */
+    +e586
+    +elib(586)
+
+    -deprecate(function, clearerr)
+    -append(586(clearerr),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fclose)
+    -append(586(fclose),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, feof)
+    -append(586(feof),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, ferror)
+    -append(586(ferror),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fflush)
+    -append(586(fflush),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fgetc)
+    -append(586(fgetc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fgetpos)
+    -append(586(fgetpos),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fgets)
+    -append(586(fgets),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fgetwc)
+    -append(586(fgetwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fgetws)
+    -append(586(fgetws),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fopen)
+    -append(586(fopen),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fprintf)
+    -append(586(fprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fputc)
+    -append(586(fputc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fputs)
+    -append(586(fputs),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fputwc)
+    -append(586(fputwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fputws)
+    -append(586(fputws),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fread)
+    -append(586(fread),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fscanf)
+    -append(586(fscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fseek)
+    -append(586(fseek),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fsetpos)
+    -append(586(fsetpos),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, freopen)
+    -append(586(freopen),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, ftell)
+    -append(586(ftell),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fwide)
+    -append(586(fwide),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fwprintf)
+    -append(586(fwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fwrite)
+    -append(586(fwrite),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, fwscanf)
+    -append(586(fwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, getc)
+    -append(586(getc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, getchar)
+    -append(586(getchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, gets)
+    -append(586(gets),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, getwc)
+    -append(586(getwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, getwchar)
+    -append(586(getwchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, perror)
+    -append(586(perror),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, printf)
+    -append(586(printf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, putc)
+    -append(586(putc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, putchar)
+    -append(586(putchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, puts)
+    -append(586(puts),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, putwc)
+    -append(586(putwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, putwchar)
+    -append(586(putwchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, remove)
+    -append(586(remove),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, rename)
+    -append(586(rename),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, rewind)
+    -append(586(rewind),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, scanf)
+    -append(586(scanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, setbuf)
+    -append(586(setbuf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, setvbuf)
+    -append(586(setvbuf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, snprintf)
+    -append(586(snprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, sprintf)
+    -append(586(sprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, sscanf)
+    -append(586(sscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, swprintf)
+    -append(586(swprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, swscanf)
+    -append(586(swscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, tmpfile)
+    -append(586(tmpfile),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, tmpnam)
+    -append(586(tmpnam),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, ungetc)
+    -append(586(ungetc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, ungetwc)
+    -append(586(ungetwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vfprintf)
+    -append(586(vfprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vfscanf)
+    -append(586(vfscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vfwprintf)
+    -append(586(vfwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vfwscanf)
+    -append(586(vfwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vprintf)
+    -append(586(vprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vscanf)
+    -append(586(vscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vsnprintf)
+    -append(586(vsnprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vsprintf)
+    -append(586(vsprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vsscanf)
+    -append(586(vsscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vswprintf)
+    -append(586(vswprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vswscanf)
+    -append(586(vswscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vwprintf)
+    -append(586(vwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, vwscanf)
+    -append(586(vwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, wprintf)
+    -append(586(wprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, wscanf)
+    -append(586(wscanf),[MISRA C++:2023 Rule 30.0.1, required])
+
+    -deprecate(function, std::clearerr)
+    -append(586(std::clearerr),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fclose)
+    -append(586(std::fclose),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::feof)
+    -append(586(std::feof),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::ferror)
+    -append(586(std::ferror),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fflush)
+    -append(586(std::fflush),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fgetc)
+    -append(586(std::fgetc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fgetpos)
+    -append(586(std::fgetpos),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fgets)
+    -append(586(std::fgets),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fgetwc)
+    -append(586(std::fgetwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fgetws)
+    -append(586(std::fgetws),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fopen)
+    -append(586(std::fopen),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fprintf)
+    -append(586(std::fprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fputc)
+    -append(586(std::fputc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fputs)
+    -append(586(std::fputs),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fputwc)
+    -append(586(std::fputwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fputws)
+    -append(586(std::fputws),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fread)
+    -append(586(std::fread),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fscanf)
+    -append(586(std::fscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fseek)
+    -append(586(std::fseek),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fsetpos)
+    -append(586(std::fsetpos),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::freopen)
+    -append(586(std::freopen),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::ftell)
+    -append(586(std::ftell),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fwide)
+    -append(586(std::fwide),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fwprintf)
+    -append(586(std::fwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fwrite)
+    -append(586(std::fwrite),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::fwscanf)
+    -append(586(std::fwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::getc)
+    -append(586(std::getc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::getchar)
+    -append(586(std::getchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::gets)
+    -append(586(std::gets),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::getwc)
+    -append(586(std::getwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::getwchar)
+    -append(586(std::getwchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::perror)
+    -append(586(std::perror),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::printf)
+    -append(586(std::printf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::putc)
+    -append(586(std::putc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::putchar)
+    -append(586(std::putchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::puts)
+    -append(586(std::puts),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::putwc)
+    -append(586(std::putwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::putwchar)
+    -append(586(std::putwchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::remove)
+    -append(586(std::remove),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::rename)
+    -append(586(std::rename),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::rewind)
+    -append(586(std::rewind),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::scanf)
+    -append(586(std::scanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::setbuf)
+    -append(586(std::setbuf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::setvbuf)
+    -append(586(std::setvbuf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::snprintf)
+    -append(586(std::snprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::sprintf)
+    -append(586(std::sprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::sscanf)
+    -append(586(std::sscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::swprintf)
+    -append(586(std::swprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::swscanf)
+    -append(586(std::swscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::tmpfile)
+    -append(586(std::tmpfile),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::tmpnam)
+    -append(586(std::tmpnam),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::ungetc)
+    -append(586(std::ungetc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::ungetwc)
+    -append(586(std::ungetwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vfprintf)
+    -append(586(std::vfprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vfscanf)
+    -append(586(std::vfscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vfwprintf)
+    -append(586(std::vfwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vfwscanf)
+    -append(586(std::vfwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vprintf)
+    -append(586(std::vprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vscanf)
+    -append(586(std::vscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vsnprintf)
+    -append(586(std::vsnprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vsprintf)
+    -append(586(std::vsprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vsscanf)
+    -append(586(std::vsscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vswprintf)
+    -append(586(std::vswprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vswscanf)
+    -append(586(std::vswscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vwprintf)
+    -append(586(std::vwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::vwscanf)
+    -append(586(std::vwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::wprintf)
+    -append(586(std::wprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(function, std::wscanf)
+    -append(586(std::wscanf),[MISRA C++:2023 Rule 30.0.1, required])
+
+    -deprecate(macro, clearerr)
+    -append(586(clearerr),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fclose)
+    -append(586(fclose),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, feof)
+    -append(586(feof),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, ferror)
+    -append(586(ferror),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fflush)
+    -append(586(fflush),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fgetc)
+    -append(586(fgetc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fgets)
+    -append(586(fgets),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fgetpos)
+    -append(586(fgetpos),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fgetwc)
+    -append(586(fgetwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fgetws)
+    -append(586(fgetws),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fopen)
+    -append(586(fopen),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fprintf)
+    -append(586(fprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fputc)
+    -append(586(fputc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fputs)
+    -append(586(fputs),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fputwc)
+    -append(586(fputwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fputws)
+    -append(586(fputws),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fread)
+    -append(586(fread),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fscanf)
+    -append(586(fscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fseek)
+    -append(586(fseek),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fsetpos)
+    -append(586(fsetpos),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, freopen)
+    -append(586(freopen),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, ftell)
+    -append(586(ftell),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fwide)
+    -append(586(fwide),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fwprintf)
+    -append(586(fwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fwrite)
+    -append(586(fwrite),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, fwscanf)
+    -append(586(fwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, getc)
+    -append(586(getc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, getchar)
+    -append(586(getchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, gets)
+    -append(586(gets),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, getwc)
+    -append(586(getwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, getwchar)
+    -append(586(getwchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, perror)
+    -append(586(perror),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, printf)
+    -append(586(printf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, putc)
+    -append(586(putc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, putchar)
+    -append(586(putchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, puts)
+    -append(586(puts),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, putwc)
+    -append(586(putwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, putwchar)
+    -append(586(putwchar),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, remove)
+    -append(586(remove),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, rename)
+    -append(586(rename),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, rewind)
+    -append(586(rewind),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, scanf)
+    -append(586(scanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, setbuf)
+    -append(586(setbuf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, setvbuf)
+    -append(586(setvbuf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, snprintf)
+    -append(586(snprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, sprintf)
+    -append(586(sprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, sscanf)
+    -append(586(sscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, swprintf)
+    -append(586(swprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, swscanf)
+    -append(586(swscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, tmpfile)
+    -append(586(tmpfile),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, tmpnam)
+    -append(586(tmpnam),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, ungetc)
+    -append(586(ungetc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, ungetwc)
+    -append(586(ungetwc),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vfprintf)
+    -append(586(vfprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vfscanf)
+    -append(586(vfscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vfwprintf)
+    -append(586(vfwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vfwscanf)
+    -append(586(vfwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vprintf)
+    -append(586(vprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vscanf)
+    -append(586(vscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vsnprintf)
+    -append(586(vsnprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vsprintf)
+    -append(586(vsprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vsscanf)
+    -append(586(vsscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vswprintf)
+    -append(586(vswprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vswscanf)
+    -append(586(vswscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vwprintf)
+    -append(586(vwprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, vwscanf)
+    -append(586(vwscanf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, wprintf)
+    -append(586(wprintf),[MISRA C++:2023 Rule 30.0.1, required])
+    -deprecate(macro, wscanf)
+    -append(586(wscanf),[MISRA C++:2023 Rule 30.0.1, required])
+
+
+/**** Rule 30.0.2 (Req) ************/
+/* Reads and writes on the same file stream shall be separated by a positioning operation */
+
+    /* not currently supported */
