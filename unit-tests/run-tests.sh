@@ -6,7 +6,7 @@ set -euo pipefail
 . ci/functions.sh
 
 # shellcheck source=/dev/null
-. unit-tests/.dev-env
+. unit-tests/.testenv
 
 # shellcheck source=/dev/null
 . .env

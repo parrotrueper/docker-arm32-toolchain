@@ -27,7 +27,7 @@ info "on pipeline and on the host"
 run ./scripts/build-docker-image.sh
 
 run docker compose -f docker-compose.test.yml -f docker-compose.override.yml down
-run docker compose -f docker-compose.test.yml -f docker-compose.override.yml build
+run docker compose -f docker-compose.test.yml -f docker-compose.override.yml build --no-cache sut
 run docker compose -f docker-compose.test.yml -f docker-compose.override.yml run --rm sut
 
 run scripts/get-readme-versions.sh

@@ -70,7 +70,7 @@ function funcNinja(){
     build_type=$3
 
 	# shellcheck source=/dev/null
-	. unit-tests/.dev-env
+	. unit-tests/.testenv
     compiler_path="${ST_ARM_NONE_EABI_PATH:?}"
 
     pushd "${cmakelist_dir}"
