@@ -1,4 +1,4 @@
-# Docker Container for Firmware Development for arm32
+# Docker Container with GNU ARM None EABI toolchain
 
 image name `parrotrueper/arm32_fw_tchain:v1`
 
