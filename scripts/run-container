@@ -72,6 +72,7 @@ function funcRunContainer() {
 	run_cmd+=" --rm"
 	run_cmd+=" --tty"
 	run_cmd+=" --interactive"
+	run_cmd+=" --env TERM=xterm-256color"
 	run_cmd+=" --volume ${start_location}:/workspace/"
 	run_cmd+=" ${RESULT_IMAGE:?}" # name of the image to use
 	run_cmd+=" /bin/bash"           # our preferred shell

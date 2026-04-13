@@ -31,6 +31,7 @@ docker pull parrotrueper/arm32_fw_tchain:v1
 | pyYAML | 6.0.3 | PC-lint dependency |
 | regex | 2026.3.32 | PC-lint dependency |
 | requests | 2.33.1 | firmware version number increment |
+| openocd | 0.12.0 | debugging |
 | openpyxl | 3.1.5 | PC-lint dependency |
 | | | |
 | build-essential | | |
