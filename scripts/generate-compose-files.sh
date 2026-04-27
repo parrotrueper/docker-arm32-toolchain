@@ -29,6 +29,7 @@ services:
         PYTHON_VERSION: "${DKR_PYTHON_VERSION:?}"
         GTEST_HASH: ${DKR_GTEST_HASH:?}
         GTEST_PARALLEL_HASH: ${DKR_GTEST_PARALLEL_HASH:?}
+        FUZZTEST_HASH: ${DKR_FUZZTEST_HASH:?}
 
     volumes:
       - ./:/workspace/

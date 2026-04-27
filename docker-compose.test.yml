@@ -16,6 +16,7 @@ services:
         PYTHON_VERSION: "3.13"
         GTEST_HASH: 52eb810
         GTEST_PARALLEL_HASH: cd488bd
+        FUZZTEST_HASH: b73724d
 
     volumes:
       - ./:/workspace/

@@ -35,6 +35,7 @@ bld_cmd+=" --build-arg ARM_NONE_EABI_TARBALL=${DKR_ARM_NONE_EABI_TARBALL:?}"
 bld_cmd+=" --build-arg ARM_TARBALL_URL=${ARM_TARBALL_URL:?}"
 bld_cmd+=" --build-arg GTEST_HASH=${DKR_GTEST_HASH:?}"
 bld_cmd+=" --build-arg GTEST_PARALLEL_HASH=${DKR_GTEST_PARALLEL_HASH:?}"
+bld_cmd+=" --build-arg FUZZTEST_HASH=${DKR_FUZZTEST_HASH:?}"
 bld_cmd+=" --build-arg GCC_VER=${DKR_GCC_VERSION:?}"
 bld_cmd+=" -t ${RESULT_IMAGE:?}"
 # build context

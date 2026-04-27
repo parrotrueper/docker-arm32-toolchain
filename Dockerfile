@@ -5,7 +5,7 @@ ARG ARM_NONE_EABI_TARBALL=arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.x
 ARG ARM_TARBALL_URL="https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz"
 
 # set the toolchain path
-ARG USER_PATH="${PATH}:${ARM_NONE_EABI_PATH}/bin:/opt/pclp"
+ARG USER_PATH="${PATH}:${ARM_NONE_EABI_PATH}/bin:/opt/pclp:/usr/local/rust/bin"
 
 # base image has python 3.12
 ARG PYTHON_VERSION="3.13"
@@ -14,6 +14,7 @@ ARG PYTHON_VERSION="3.13"
 # release-v1.17.0
 ARG GTEST_HASH=52eb810
 ARG GTEST_PARALLEL_HASH=cd488bd
+ARG FUZZTEST_HASH=b73724d
 # GCC version
 ARG GCC_VER=14
 
@@ -22,6 +23,9 @@ ARG DKR_USER_UID=1000
 ARG DKR_USER_GID=${DKR_USER_UID}
 # default user
 ARG DKR_USER_NAME=rabbit
+
+ENV RUSTUP_HOME=/usr/local/rust
+ENV CARGO_HOME=/usr/local/rust
 
 
 WORKDIR /
@@ -98,6 +102,8 @@ RUN DEBIAN_FRONTEND=noninteractive \
     && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-${GCC_VER} 60 \
         --slave /usr/bin/g++ g++ /usr/bin/g++-${GCC_VER}     \
         --slave /usr/bin/gcov gcov /usr/bin/gcov-${GCC_VER} \
+    # install rustup
+    && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path \
     # clear out the cache
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /var/tmp/* /requirements.txt \
@@ -124,7 +130,12 @@ RUN git clone https://github.com/google/googletest.git \
     && cd /opt/ \
     && git clone https://github.com/google/gtest-parallel.git \
     && cd gtest-parallel \
-    && git reset --hard ${GTEST_PARALLEL_HASH}
+    && git reset --hard ${GTEST_PARALLEL_HASH} \
+# Install Google fuzztest
+    && cd /opt/ \
+    && git clone https://github.com/google/fuzztest.git \
+    && cd fuzztest \
+    && git reset --hard ${FUZZTEST_HASH}
 
 # allow anyone to write to the pclint directory to add in a license file
 USER root
@@ -135,6 +146,8 @@ RUN git config --global --add safe.directory /opt/googletest \
 USER ${DKR_USER_NAME}
 WORKDIR /workspace
 SHELL ["/usr/bin/bash", "-c"]
+ENV RUSTUP_HOME=/usr/local/rust
+ENV CARGO_HOME=/usr/local/rust
 ENV PATH="${USER_PATH}"
 ENV CLICOLOR=1
 ENV CLICOLOR_FORCE=1

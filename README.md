@@ -12,50 +12,48 @@ docker pull parrotrueper/arm32_fw_tchain:v1
 
 ## Docker Image applications
 
-| **Applications** | **Version** | **Notes** |
-| :--- | :---: | :--- |
-| GoogleTest | 1.17.0 | TDD |
-| Gtest-parallel | cd488bd | TDD |
-| clang-format | 21.1.2 | lint |
-| cmake | 4.3.1 | build |
-| cpplint | 2.0.2 | lint |
-| cppcheck | 2.17.1 | lint |
-| flawfinder | 2.0.19 | lint |
-| gcovr | 8.6 | test coverage |
-| lizard | 1.21.3 | cyclomatic complexity |
-| ninja | 1.12.4 | build |
-| numpy | 2.4.4 | cmake dependency |
-| paho-mqtt | 2.1.0 | mqtt dependency |
-| pytest | 9.0.2 | TDD |
-| pytest-mqtt | 0.7.0 | TDD |
-| pyYAML | 6.0.3 | PC-lint dependency |
-| regex | 2026.3.32 | PC-lint dependency |
-| requests | 2.33.1 | firmware version number increment |
-| openocd | 0.12.0 | debugging |
-| openpyxl | 3.1.5 | PC-lint dependency |
-| | | |
-| build-essential | | |
-| ccze | | |
-| curl | | |
-| doctest | | |
-| doctest-dev | | |
-| doxygen | | |
-| git-all | | |
-| libglib2.0-dev | | |
-| graphviz | | Doxygen dependency |
-| lcov | | Doxygen dependency |
-| ninja-build | | Doxygen dependency |
-| nlohmann-json3-dev | | Doxygen dependency |
-| parallel | | |
-| shellcheck | 0.11.0 | linter |
-| shfmt | 3.8.0 | shell formatter |
-| ssh | OpenSSH_10.0p2 | |
-| st-util | 1.8.0 | gdb server for st |
-| tar | 1.35 | |
-| wget | 1.25.0 | |
-| xvfb | | |
-| zip | | |
-| PC-Lint | 2025-03-31 SP1 | requires valid license |
+**Applications**  | **Version**
+---               | ---
+arm-none-eabi-gcc | 15.2.1
+build-essential   | 12.12
+cargo             | 1.95.0
+ccze              | 0.2.1
+clang-format      | 22.1.2
+cmake             | 4.3.1
+cpplint           | 2.0.2
+cppcheck          | 2.17.1
+curl              | 8.14.1
+doctest           | 0.22.6
+doxygen           | 1.9.8
+flawfinder        | 2.0.19
+gcovr             | 8.6
+git               | 2.47.3
+graphviz          | 2.42.4
+FuzzTest          | b73724d
+GoogleTest        | 52eb8108
+Gtest-parallel    | cd488bd
+lcov              | 2.0-1
+lizard            | 1.21.3
+ninja             | 1.12.1
+nlohmann-json     | 3.11.3
+numpy             | 2.4.4
+openocd           | 0.12.0
+openpyxl          | 3.1.5
+paho-mqtt         | 2.1.0
+PC-Lint           | 2025 SP1
+pytest            | 9.0.2
+pytest-mqtt       | 0.7.0
+PyYAML            | 6.0.3
+regex             | 2026.3.32
+requests          | 2.33.1
+rust              | 1.95.0
+shellcheck        | 0.11.0
+shfmt             | 3.8.0
+ssh               | 10.0p2
+tar               | 1.35
+st-util           | 1.8.0
+wget              | 1.25.0
+zip               | 3.0
 
 ## Building on local host
 
