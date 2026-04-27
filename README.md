@@ -1,13 +1,9 @@
 # Docker Container with GNU ARM None EABI toolchain
 
-image name `parrotrueper/arm32_fw_tchain:v1`
-
-Contains arm GNU toolchain none eabi version 15.2
-
 ## Using the Docker Hub image
 
 ```shell
-docker pull parrotrueper/arm32_fw_tchain:v1
+docker pull parrotrueper/arm32_fw_tchain:1.1.0
 ```
 
 ## Docker Image applications
