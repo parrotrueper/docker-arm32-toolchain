@@ -69,6 +69,7 @@ RUN DEBIAN_FRONTEND=noninteractive \
     ninja-build \
     nlohmann-json3-dev \
     openocd \
+    parallel \
     pkg-config \
     python${PYTHON_VERSION} \
     python3-pip \

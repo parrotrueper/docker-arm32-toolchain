@@ -36,6 +36,7 @@ numpy             | 2.4.4
 openocd           | 0.12.0
 openpyxl          | 3.1.5
 paho-mqtt         | 2.1.0
+parralel          | 20240222
 PC-Lint           | 2025 SP1
 pytest            | 9.0.2
 pytest-mqtt       | 0.7.0
