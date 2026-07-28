@@ -99,3 +99,7 @@ run unit-tests/test-run-off-target-tests.sh -t common
 
 info "gtest-parallel"
 run /opt/gtest-parallel/gtest-parallel --help
+
+info "Test for markdown linter"
+run mdl --version
+
