@@ -1,11 +1,11 @@
 FROM debian:trixie-slim AS base_installer
 
 ARG ARM_NONE_EABI_PATH=/opt/gcc-arm-none-eabi
-ARG ARM_NONE_EABI_TARBALL=arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz
-ARG ARM_TARBALL_URL="https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz"
+ARG ARM_NONE_EABI_TARBALL=arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi.tar.xz
+ARG ARM_TARBALL_URL="https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel1/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi.tar.xz"
 
 # set the toolchain path
-ARG USER_PATH="${PATH}:${ARM_NONE_EABI_PATH}/bin:/opt/pclp:/usr/local/rust/bin"
+ARG USER_PATH="${PATH}:${ARM_NONE_EABI_PATH}/bin:/opt/pclp"
 
 # base image has python 3.12
 ARG PYTHON_VERSION="3.13"
@@ -23,9 +23,6 @@ ARG DKR_USER_UID=1000
 ARG DKR_USER_GID=${DKR_USER_UID}
 # default user
 ARG DKR_USER_NAME=rabbit
-
-ENV RUSTUP_HOME=/usr/local/rust
-ENV CARGO_HOME=/usr/local/rust
 
 
 WORKDIR /
@@ -66,6 +63,7 @@ RUN DEBIAN_FRONTEND=noninteractive \
     libusb-1.0 \
     libusb-1.0-0 \
     libusb-dev \
+    markdownlint \
     ninja-build \
     nlohmann-json3-dev \
     openocd \
@@ -103,8 +101,6 @@ RUN DEBIAN_FRONTEND=noninteractive \
     && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-${GCC_VER} 60 \
         --slave /usr/bin/g++ g++ /usr/bin/g++-${GCC_VER}     \
         --slave /usr/bin/gcov gcov /usr/bin/gcov-${GCC_VER} \
-    # install rustup
-    && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path \
     # clear out the cache
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /var/tmp/* /requirements.txt \
@@ -147,8 +143,6 @@ RUN git config --global --add safe.directory /opt/googletest \
 USER ${DKR_USER_NAME}
 WORKDIR /workspace
 SHELL ["/usr/bin/bash", "-c"]
-ENV RUSTUP_HOME=/usr/local/rust
-ENV CARGO_HOME=/usr/local/rust
 ENV PATH="${USER_PATH}"
 ENV CLICOLOR=1
 ENV CLICOLOR_FORCE=1
