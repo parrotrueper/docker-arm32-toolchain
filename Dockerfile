@@ -51,6 +51,8 @@ COPY docker-data/pclint/ /opt/
 # entrypoint script
 COPY docker-data/entrypoint.sh /usr/local/bin/entrypoint.sh
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
 RUN DEBIAN_FRONTEND=noninteractive \
     apt -y update \
     && apt-get install -y --no-install-recommends \
@@ -71,8 +73,8 @@ RUN DEBIAN_FRONTEND=noninteractive \
     gosu \
     jq \
     lcov \
+    pkg-config \
     python${PYTHON_VERSION} \
-    python3-pip \
     shfmt \
     ssh \
     tar \
@@ -96,7 +98,7 @@ RUN DEBIAN_FRONTEND=noninteractive \
     && usermod -a -G tty ${DKR_USER_NAME} \
     # make python latest version the default
     && ln -sf /usr/bin/python${PYTHON_VERSION} /usr/bin/python \
-    && PIP_BREAK_SYSTEM_PACKAGES=1 pip install --no-cache-dir --no-input -r requirements.txt \
+    && uv pip install --system --break-system-packages -r requirements.txt \
     # set to the latest versions of the toolchain
     && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-${GCC_VER} 60 \
         --slave /usr/bin/g++ g++ /usr/bin/g++-${GCC_VER}     \
