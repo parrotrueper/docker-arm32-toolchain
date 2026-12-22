@@ -12,18 +12,20 @@ set -euo pipefail
 #----------------------------------
 start_location="./"
 
+rebuild="no"
+
 # Help function
 #--------------
 # shellcheck disable=SC2317  # Don't warn about unreachable commands in this function
-function usage() {
+usage() {
 	cat <<Endofmessage
 
     Build docker image and run a container
 
-    Use: $0 [-c] [-p <start path>] [-v] [-h]
+    Use: $0 [-r] [-p <start path>] [-v] [-h]
 
     optional arguments:
-        -c  clean build, cache will not be used
+        -r  rebuild the image before starting
 
         -p  path where the container should start default is the current
             directory
@@ -37,7 +39,7 @@ Endofmessage
 
 # parse input arguments
 #----------------------
-function funcParseArgs() {
+parseArgs() {
 	while [[ $# -gt 0 ]]; do
 		arg="$1"
 		case ${arg} in
@@ -48,6 +50,9 @@ function funcParseArgs() {
 		-h)
 			usage
 			exit 0
+			;;
+		-r)
+			rebuild="yes"
 			;;
 		-*)
 			usage
@@ -61,18 +66,20 @@ function funcParseArgs() {
 
 # build the base image
 #---------------------
-function funcBuildBaseImg() {
+buildBaseImage() {
 	run ci/test
 }
 
 # run container
 #--------------
-function funcRunContainer() {
+runContainer() {
 	run_cmd="exec docker run"
 	run_cmd+=" --rm"
 	run_cmd+=" --tty"
 	run_cmd+=" --interactive"
 	run_cmd+=" --env TERM=xterm-256color"
+	run_cmd+=" --env HOST_UID=$(id -u)"
+	run_cmd+=" --env HOST_GID=$(id -g)"
 	run_cmd+=" --volume ${start_location}:/workspace/"
 	run_cmd+=" ${RESULT_IMAGE:?}" # name of the image to use
 	run_cmd+=" /bin/bash"           # our preferred shell
@@ -81,10 +88,12 @@ function funcRunContainer() {
 	run eval "${run_cmd}"
 }
 
-function main() {
-	funcParseArgs "$@"
-	#funcBuildBaseImg
-	funcRunContainer
+main() {
+	parseArgs "$@"
+	if [[ "${rebuild}" = "yes" ]]; then
+		buildBaseImage
+	fi
+	runContainer
 }
 
 main "$@"

@@ -31,17 +31,8 @@ run cmake --version
 info "Test for ninja"
 run ninja --version
 
-info "Test for stlink tools"
-run st-flash --version
-run st-info --version
-run st-trace --version
-run st-util --version
-
 info "Test for gdb"
 run gdb --version
-
-info "Test for openocd"
-run openocd --version
 
 info "Test for linter"
 # check if PCLint is available, if not skip the test
@@ -57,8 +48,6 @@ else
     info "skipping PCLint version test"
 fi
 
-run cpplint --version
-run cppcheck --version
 run clang-format --version
 run flawfinder --version
 
@@ -69,13 +58,11 @@ info "Test for gcov"
 run gcovr --version
 
 info "Test shellcheck version match"
-run shellcheck -V | grep "${SHELLCHECK_VERSION:?}"
+run shellcheck -V
+run shellcheck -V | grep "${DKR_SHELLCHECK_VERSION:?}"
 
 info "Test python version match"
 run python --version | grep "${DKR_PYTHON_VERSION:?}"
-
-info "Doxygen"
-run unit-tests/test-doxygen.sh
 
 info "Test STM32 build"
 info "Clean build dir ..."
@@ -97,9 +84,11 @@ run mkdir ./unit-tests/modules/template/test/build
 run unit-tests/test-run-off-target-tests.sh -t template
 run unit-tests/test-run-off-target-tests.sh -t common
 
-info "gtest-parallel"
-run /opt/gtest-parallel/gtest-parallel --help
-
 info "Test for markdown linter"
-run mdl --version
+run rumdl --version
+
+info "Test for conventional commit cli"
+run convco --version
+
+    
 

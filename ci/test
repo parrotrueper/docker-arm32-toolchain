@@ -28,10 +28,17 @@ fi
 info "Test that runs on the pipeline and on local host"
 info "on pipeline and on the host"
 
+info "Build Docker image"
 run ./scripts/build-docker-image.sh
 
+info "Tear down any existing test containers"
 run docker compose -f docker-compose.test.yml -f docker-compose.override.yml down
+
+info "Build Docker image for SUT"
 run docker compose -f docker-compose.test.yml -f docker-compose.override.yml build --no-cache sut
+
+info "Run tests in the SUT container"
 run docker compose -f docker-compose.test.yml -f docker-compose.override.yml run --rm sut
 
-run scripts/get-readme-versions.sh
+info "Get README versions"
+run scripts/generate-readme.sh

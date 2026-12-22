@@ -7,6 +7,12 @@ unit-tests/reports
 unit-tests/modules/template/test/build
 doxygen.log
 
+docker-compose.test.yml
+
+docker-data/requirements.txt
+.user-ids
+
+unit-tests/.testenv
 
 arm-gnu-toolchain-*
 
