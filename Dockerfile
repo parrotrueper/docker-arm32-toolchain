@@ -8,22 +8,36 @@ ARG ARM_TARBALL_URL="https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolch
 ARG USER_PATH="${PATH}:${ARM_NONE_EABI_PATH}/bin:/opt/pclp"
 
 # base image has python 3.12
-ARG PYTHON_VERSION="3.13"
+ARG PYTHON_VERSION="3.14"
 
 # GoogleTest
 # release-v1.17.0
 ARG GTEST_HASH=52eb810
-ARG GTEST_PARALLEL_HASH=cd488bd
-ARG FUZZTEST_HASH=b73724d
+
 # GCC version
 ARG GCC_VER=14
 
+# shell linter
+ARG SHELLCHECK_VERSION="0.12.0"
+ARG SHELLCHECK_TARBALL="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+ARG SHELLCHECK_URL="https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/${SHELLCHECK_TARBALL}"
+
+# markdown linter
+ARG RUMDL_VERSION="v0.4.2"
+ARG RUMDL_TAR_GZ="rumdl-${RUMDL_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+ARG RUMDL_URL="https://github.com/rvben/rumdl/releases/download/${RUMDL_VERSION}/${RUMDL_TAR_GZ}"
+
+# conventional commit CLI
+ARG DKR_CONVCO_VERSION="v0.7.2"
+ARG DKR_CONVCO_TARGET="x86_64-unknown-linux-musl"
+ARG DKR_CONVCO_TAR_GZ="convco-${DKR_CONVCO_VERSION}-${DKR_CONVCO_TARGET}.tar.gz"
+ARG DKR_CONVCO_URL="https://github.com/convco/convco/releases/download/${DKR_CONVCO_VERSION}/${DKR_CONVCO_TAR_GZ}"
+
 # Defaults for base image
 ARG DKR_USER_UID=1000
-ARG DKR_USER_GID=${DKR_USER_UID}
+ARG DKR_USER_GID=1000
 # default user
 ARG DKR_USER_NAME=rabbit
-
 
 WORKDIR /
 # arm toolchain
@@ -34,8 +48,8 @@ COPY docker-data/.bashrc /etc/bash.bashrc
 COPY docker-data/requirements.txt ./
 # pc-lint
 COPY docker-data/pclint/ /opt/
-# shellcheck
-COPY docker-data/shellcheck-v0.11.0/shellcheck /usr/bin/
+# entrypoint script
+COPY docker-data/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 RUN DEBIAN_FRONTEND=noninteractive \
     apt -y update \
@@ -44,11 +58,9 @@ RUN DEBIAN_FRONTEND=noninteractive \
     ca-certificates \
     ccze \
     colorized-logs \
-    cppcheck \
     curl \
     doctest \
     doctest-dev \
-    doxygen \
     # gcc
     gcc-${GCC_VER} \
     g++-${GCC_VER} \
@@ -56,29 +68,17 @@ RUN DEBIAN_FRONTEND=noninteractive \
     git \
     gnupg2 \
     gpg-agent \
-    graphviz \
+    gosu \
     jq \
     lcov \
-    libglib2.0-dev \
-    libusb-1.0 \
-    libusb-1.0-0 \
-    libusb-dev \
-    markdownlint \
-    ninja-build \
-    nlohmann-json3-dev \
-    openocd \
-    parallel \
-    pkg-config \
     python${PYTHON_VERSION} \
     python3-pip \
     shfmt \
     ssh \
-    stlink-tools \
     tar \
     udev \
     usbutils \
     wget \
-    xvfb \
     xz-utils \
     zip  \
     && echo "export PATH=${USER_PATH}" >> /etc/bash.bashrc \
@@ -103,6 +103,22 @@ RUN DEBIAN_FRONTEND=noninteractive \
         --slave /usr/bin/gcov gcov /usr/bin/gcov-${GCC_VER} \
     # clear out the cache
     && apt-get clean \
+    # install shellcheck
+    && cd /tmp \
+    && wget ${SHELLCHECK_URL} \
+    && tar -xf ${SHELLCHECK_TARBALL} \
+    && mv shellcheck-v${SHELLCHECK_VERSION}/shellcheck /usr/bin/ \
+    # install rumdl
+    && cd /tmp \
+    && wget ${RUMDL_URL} \
+    && tar -xzf ${RUMDL_TAR_GZ} \
+    && mv rumdl /usr/bin/ \
+    # install convco
+    && cd /tmp \
+    && wget ${DKR_CONVCO_URL} \
+    && tar -xzf ${DKR_CONVCO_TAR_GZ} --strip-components=1 "convco-${DKR_CONVCO_VERSION}-${DKR_CONVCO_TARGET}/convco" \
+    && install -m 755 convco /usr/local/bin/convco \
+    && cd / \
     && rm -rf /var/lib/apt/lists/* /var/tmp/* /requirements.txt \
     && chmod a+rx /etc/bash.bashrc \
     # install the arm toolchain
@@ -111,8 +127,14 @@ RUN DEBIAN_FRONTEND=noninteractive \
     && mkdir -p ${ARM_NONE_EABI_PATH} \
     && tar -xf ${ARM_NONE_EABI_TARBALL} --strip-components=1 -C ${ARM_NONE_EABI_PATH} \
     && rm -rf ${ARM_NONE_EABI_TARBALL} \
+    && rm -rf /opt/gcc-arm-none-eabi/share/doc \
+    && rm -rf /opt/gcc-arm-none-eabi/share/info \
+    && rm -rf /opt/gcc-arm-none-eabi/share/man \
+    && rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* \
+    && rm -rf /tmp/* \
     # /opt and /tmp writable by anyone
-    && chmod a+rw /opt /tmp
+    && chmod a+rw /opt /tmp \
+    && chmod +x /usr/local/bin/entrypoint.sh
 
 
 WORKDIR /opt/
@@ -121,30 +143,20 @@ USER ${DKR_USER_NAME}
 RUN git clone https://github.com/google/googletest.git \
     && cd googletest \
     && git reset --hard ${GTEST_HASH} \
-# Install GoogleTest Parallel
-##############################
-# Latest main as of July 2025 (no version, release or tags available)
-    && cd /opt/ \
-    && git clone https://github.com/google/gtest-parallel.git \
-    && cd gtest-parallel \
-    && git reset --hard ${GTEST_PARALLEL_HASH} \
-# Install Google fuzztest
-    && cd /opt/ \
-    && git clone https://github.com/google/fuzztest.git \
-    && cd fuzztest \
-    && git reset --hard ${FUZZTEST_HASH}
+    && rm -rf .git
 
 # allow anyone to write to the pclint directory to add in a license file
 USER root
 RUN git config --global --add safe.directory /opt/googletest \
-&& git config --global --add safe.directory /opt/gtest-parallel \
 && chmod -R a+rw /opt/pclp
 
-USER ${DKR_USER_NAME}
+#USER ${DKR_USER_NAME}
 WORKDIR /workspace
 SHELL ["/usr/bin/bash", "-c"]
 ENV PATH="${USER_PATH}"
+ENV DKR_USER_NAME=${DKR_USER_NAME}
+ENV HOME="/home/${DKR_USER_NAME}"
 ENV CLICOLOR=1
 ENV CLICOLOR_FORCE=1
-CMD ["source /etc/bash.bashrc"]
-
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["/usr/bin/bash"]
