@@ -64,7 +64,7 @@ run shellcheck -V | grep "${DKR_SHELLCHECK_VERSION:?}"
 info "Test python version match"
 run python --version | grep "${DKR_PYTHON_VERSION:?}"
 
-info "Test STM32 build"
+info "Test arm build"
 info "Clean build dir ..."
 run rm -rf ./unit-tests/blinky/build
 run mkdir ./unit-tests/blinky/build
@@ -89,6 +89,9 @@ run rumdl --version
 
 info "Test for conventional commit cli"
 run convco --version
+
+info "Test for uv"
+run uv --version
 
     
 
