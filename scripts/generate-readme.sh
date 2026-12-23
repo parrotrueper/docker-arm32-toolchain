@@ -91,6 +91,7 @@ get_app_versions(){
   fetch "shfmt" "shfmt --version | head -n1 | sed -E 's/^[^0-9]*([0-9]+([.][0-9A-Za-z_-]+)*).*$/\1/'"
   fetch "ssh" "ssh -V 2>&1 | sed -nE 's/^OpenSSH_([0-9]+([.][0-9A-Za-z_-]+)*).*$/\1/p'"
   fetch "tar" "tar --version 2>/dev/null | head -n1 | sed -E 's/^[^0-9]*([0-9]+([.][0-9A-Za-z_-]+)*).*$/\1/'"
+  fetch "uv" "uv --version 2>/dev/null | head -n1 | sed -E 's/^[^0-9]*([0-9]+([.][0-9A-Za-z_-]+)*).*$/\1/'"
   fetch "wget" "wget --version 2>/dev/null | head -n1 | sed -E 's/^[^0-9]*([0-9]+([.][0-9A-Za-z_-]+)*).*$/\1/'"
   fetch "zip" "zip --version 2>/dev/null | grep 'This is Zip' | sed -E 's/.*Zip ([0-9]+([.][0-9A-Za-z_-]+)*).*$/\1/'"
   
