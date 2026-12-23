@@ -3,7 +3,7 @@
 ## Using the Docker Hub image
 
 ```shell
-docker pull parrotrueper/arm32_fw_tchain:1.2.0
+docker pull parrotrueper/arm32_fw_tchain:1.3.0
 ```
 
 ## Docker Image applications
@@ -38,6 +38,7 @@ shellcheck       | 0.12.0
 shfmt            | 3.8.0
 ssh              | 10.0p2
 tar              | 1.35
+uv               | 0.14.0
 wget             | 1.25.0
 zip              | 3.0
 ## Building on local host
@@ -59,7 +60,7 @@ For PC-Lint you need a valid license to include it in your image
 `Dockerfile-pclint` file example:
 
 ```text
-FROM parrotrueper/arm32_fw_tchain:1.2.0
+FROM parrotrueper/arm32_fw_tchain:1.3.0
 
 COPY ./your-license-file.lic /opt/pclp/
 ```
