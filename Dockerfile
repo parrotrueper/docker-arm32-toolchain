@@ -41,8 +41,6 @@ ARG DKR_USER_NAME=rabbit
 
 WORKDIR /
 # arm toolchain
-# PRECOMMIT comment out next statement
-#COPY docker-data/${ARM_NONE_EABI_TARBALL} ./
 COPY docker-data/.bashrc /etc/bash.bashrc
 # Python packages
 COPY docker-data/requirements.txt ./
@@ -50,8 +48,8 @@ COPY docker-data/requirements.txt ./
 COPY docker-data/pclint/ /opt/
 # entrypoint script
 COPY docker-data/entrypoint.sh /usr/local/bin/entrypoint.sh
-
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+# uv
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 RUN DEBIAN_FRONTEND=noninteractive \
     apt -y update \
@@ -152,7 +150,6 @@ USER root
 RUN git config --global --add safe.directory /opt/googletest \
 && chmod -R a+rw /opt/pclp
 
-#USER ${DKR_USER_NAME}
 WORKDIR /workspace
 SHELL ["/usr/bin/bash", "-c"]
 ENV PATH="${USER_PATH}"
